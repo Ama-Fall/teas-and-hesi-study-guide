@@ -59,6 +59,11 @@ button:disabled{cursor:not-allowed}
 .stat::before{content:"";width:7px;height:7px;flex:none;border-radius:50%;background:var(--chip)}
 .stat-label{color:var(--muted);font-weight:650;font-size:.76rem}
 .stat-xp{--chip:var(--sky)}.stat-coins{--chip:var(--amber)}.stat-streak{--chip:var(--coral)}.stat-days{--chip:var(--mint)}
+.sound-toggle{display:inline-flex;align-items:center;min-height:36px;padding:4px 12px;
+  background:var(--surface-2);border:1px solid var(--line);border-radius:999px;
+  color:var(--ink);font:inherit;font-size:.82rem;font-weight:800;white-space:nowrap;cursor:pointer}
+.sound-toggle:hover{border-color:var(--accent)}
+.sound-toggle[aria-pressed="false"]{color:var(--muted)}
 .level-track{height:5px;background:rgba(220,188,178,.18)}
 .level-fill{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--mint) 55%,var(--amber));transition:width .55s ease}
 .tab-bar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;justify-content:center;gap:6px;
@@ -476,3 +481,12 @@ body.reduced-motion .flashcard-inner{transition:none}
 .worked-traps li{margin:7px 0;line-height:1.5}
 .worked-remember{border-top:1px dashed var(--line);padding-top:10px;color:var(--amber)}
 @media (max-width:480px){.worked{padding:11px 12px}.worked-steps{padding-left:20px}}
+.td-choice{width:100%;text-align:left;cursor:pointer;font:inherit;color:inherit}
+.td-on{outline:2px solid var(--accent,#8ec9e8)}
+.td-numeric{display:flex;gap:.6rem;align-items:center;margin:1rem 0;font-weight:700}
+.td-numeric input{font:inherit;font-size:1.2rem;padding:.6rem .8rem;border-radius:10px;max-width:10rem}
+.td-hotspot{position:relative;max-width:340px;margin:1rem auto;aspect-ratio:1}
+.td-hotspot svg{width:100%;height:100%;display:block}
+.td-marker{position:absolute;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;border:2px solid #f8edd8;background:rgba(42,11,22,.85);color:#f8edd8;font-weight:800;cursor:pointer}
+.td-marker.td-on{background:#8ec9e8;color:#2a0b16}
+.td-marker.td-right{background:#8fe0bd;color:#2a0b16}

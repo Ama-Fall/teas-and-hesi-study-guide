@@ -263,7 +263,11 @@
       }
     });
     document.addEventListener('keydown', function (e) {
-      if (!open.calculator || !lastAccess || !lastAccess.calculator) return;
+      /* Only while the tools are actually on screen: an open calculator
+         keeps its display across tab switches, and keys typed on
+         Flashcards or the Shop must never type into it unseen. */
+      if (!open.calculator || !lastAccess || !lastAccess.calculator ||
+          !document.querySelector('.exam-tools')) return;
       var tag = (e.target && e.target.tagName) || '';
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || e.metaKey || e.ctrlKey || e.altKey) return;
       var map = { Enter: '=', '=': '=', Backspace: 'back', Escape: 'C', '%': '%', '.': '.',

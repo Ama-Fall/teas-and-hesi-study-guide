@@ -256,7 +256,10 @@
       { label: 'Scottsdale Community College Testing Center, HESI A2 (on-screen calculator when allowed; one college example)', url: 'https://www.scottsdalecc.edu/students/testing-center' },
       { label: 'University of the Incarnate Word, Bachelor of Science in Nursing tracks and admission requirements', url: 'https://nursing-and-health-professions.uiw.edu/admissions/undergraduate-programs/nursing.html' },
       { label: 'University of the Incarnate Word, ABSN Admission Requirements', url: 'https://absn.uiw.edu/admissions/requirements/' },
-      { label: 'PubChem, Periodic Table of Elements: Atomic Weight (U.S. National Library of Medicine)', url: 'https://pubchem.ncbi.nlm.nih.gov/periodic-table/atomic-mass/' }
+      { label: 'PubChem, Periodic Table of Elements: Atomic Weight (U.S. National Library of Medicine)', url: 'https://pubchem.ncbi.nlm.nih.gov/periodic-table/atomic-mass/' },
+      { label: 'OpenStax, free peer-reviewed textbooks (Anatomy and Physiology, Biology, Chemistry, Elementary Algebra used as fact references)', url: 'https://openstax.org/blog/k12-science-collection' },
+      { label: 'Purdue OWL, Grammar (grammar and punctuation rules)', url: 'https://owl.purdue.edu/owl/general_writing/grammar' },
+      { label: 'Susan Mac Leod, Human Physiology: A Student\'s Open Path to Understanding the Body, LibreTexts (Creative Commons Attribution 4.0; standard physiology facts changed and restated as original practice)', url: 'https://bio.libretexts.org/Workbench/Human_Physiology%3A_A_Students_Open_Path_to_Understanding_the_Body/00%3A_Front_Matter/04%3A_Licensing' }
     ]
   };
 })(typeof window !== 'undefined' ? window : globalThis);

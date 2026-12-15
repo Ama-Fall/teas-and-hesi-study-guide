@@ -288,7 +288,7 @@
   var formulaByQuestion = formulaData.byQuestion || {};
   var solutionByQuestion = root.QUIZ_SOLUTIONS || {};
   var exams = canonExams(ref.exams || ref.taxonomy || ref.examTaxonomy);
-  var parts = [root.TEAS_CONTENT_VERBAL, root.TEAS_CONTENT_MATH, root.TEAS_CONTENT_SCIENCE]
+  var parts = [root.TEAS_CONTENT_VERBAL, root.TEAS_CONTENT_MATH, root.TEAS_CONTENT_SCIENCE, root.TEAS_CONTENT_EXPANSION, root.TEAS_CONTENT_FREE_GUIDES]
     .filter(function (p) { return p && typeof p === 'object'; });
 
   var questions = dedupeById(parts.reduce(function (all, p) { return all.concat(arr(p.questions)); }, []))
@@ -298,7 +298,7 @@
       out.exam = examTags(q);
       out.subcategory = str(pick(q, ['subcategory', 'subCategory', 'sub', 'topic']));
       out.visual = str(q.visual) || undefined;
-      out.formulaId = str(formulaByQuestion[out.id]) || undefined;
+      out.formulaId = str(formulaByQuestion[out.id]) || str(q.formulaId) || undefined;
       /* Worked solution, shown only after a final answer (solutions.js). */
       out.solution = solutionByQuestion[out.id] || undefined;
       out.examMap = {};

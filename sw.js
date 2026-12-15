@@ -8,10 +8,10 @@
    on activate. Adding questions to the content files does NOT need a version bump,
    because content is network-first. All paths are relative so this works
    under any project subpath. */
-const VERSION = 'teas-hesi-quiz-v6';
+const VERSION = 'teas-hesi-quiz-v7';
 const PRECACHE = [
   '.', 'index.html', 'styles.css', 'app.js', 'data.js',
-  'content-verbal.js', 'content-math.js', 'content-science.js',
+  'content-verbal.js', 'content-math.js', 'content-science.js', 'content-expansion.js', 'content-free-guides.js',
   'reference.js', 'visuals.js', 'formulas.js', 'solutions.js', 'exam-tools.js', 'manifest.webmanifest', 'icon.svg',
   'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'icon-maskable-512.png'
 ];

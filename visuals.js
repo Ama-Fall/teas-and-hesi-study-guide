@@ -160,8 +160,8 @@
     poly('42,-7 66,-1.4 66,1.4 42,7','#dcbd96')+
     P('M44 -4 L62 -1 M44 3 L60 1','rgba(120,82,48,.55)',1.3,'none')+
     poly('60,-2.2 72,0 60,2.2','#33363b')+'</g>'; }
-  function personI(fill){ return circ(0,-132,24,C.paper2)+
-    P('M-24 -140 C-22 -162 22 -162 24 -140 C12 -150 -12 -150 -24 -140 Z','none',0,'#24101a')+
+  function personI(fill){ return ell(0,-132,15,19,C.paper2)+
+    P('M-15 -138 C-14 -154 14 -154 15 -138 C8 -146 -8 -146 -15 -138 Z','none',0,'#24101a')+
     P('M-13 -108 C-30 -104 -38 -94 -40 -76 L-46 6 C-47 16 -34 18 -32 8 L-26 -34 L-24 34 '+
       'L-20 138 C-19 150 -5 150 -4 138 L0 48 L4 138 C5 150 19 150 20 138 L24 34 L26 -34 '+
       'L32 8 C34 18 47 16 46 6 L40 -76 C38 -94 30 -104 13 -108 C6 -102 -6 -102 -13 -108 Z',
@@ -570,6 +570,15 @@
         P('M204 170 L224 192 L244 170 M224 192 L218 228 M224 192 L236 224',C.cream,3,'none')+
         P('M282 170 L302 192 L322 168 M302 192 L296 230 M302 192 L312 226',C.cream,3,'none')+
         P('M232 104 L244 118 L256 104 M272 104 L282 118 L294 104',C.cream,2.8,'none');
+      /* coronary arteries on the surface, trabeculae and papillary
+         muscles inside, moist sheen on the myocardium */
+      s+=P('M258 150 C250 190 254 240 266 292 M254 196 C238 206 226 220 220 238 M256 232 C272 240 284 254 290 272 M252 170 C236 174 222 184 212 198',
+          L?'#a8453e':C.wine,3.4,'none')+
+        P('M206 214 C218 206 232 210 240 220 M204 246 C218 238 234 242 242 252 M282 214 C296 206 310 210 318 220 M280 250 C294 242 308 246 314 256',
+          'rgba(248,220,200,.35)',2.6,'none')+
+        P('M214 262 C218 240 222 224 224 206 C228 224 230 244 230 264 Z','none',0,wall)+
+        P('M292 266 C296 242 300 224 302 206 C307 226 308 248 307 268 Z','none',0,wall)+
+        P('M192 128 C188 180 196 240 222 284','rgba(255,230,210,.20)',10,'none');
       if(L){
         s+=arrow(196,40,196,84,C.sky,3.5)+arrow(236,84,216,64,C.sky,3.5)+
           arrow(348,90,326,106,C.coral,3.5)+arrow(362,110,362,140,C.coral,3.5)+
@@ -611,9 +620,19 @@
       /* trachea with cartilage rings, carina, bronchi and branches */
       s+=rect(203,22,26,92,8,air,'none',0);
       for(i=0;i<6;i++) s+=ln(204,34+i*14,228,34+i*14,'rgba(42,11,22,.35)',3.5);
-      s+=P('M216 110 C196 128 178 138 156 148 M216 110 C238 130 258 140 282 148',air,15,'none')+
-        P('M162 146 C140 160 124 178 114 204 M164 150 C158 182 160 214 170 246 M158 148 C132 148 112 140 98 128',air,7,'none')+
-        P('M276 146 C300 160 316 180 326 206 M272 150 C278 182 276 212 266 240 M280 148 C304 146 322 138 336 126',air,7,'none');
+      s+=P('M216 110 C198 126 180 136 164 144 M216 110 C236 128 254 138 272 146',air,14,'none');
+      /* Bronchial tree: generations of branching airways, narrower
+         and paler toward the periphery, as in a real cast. */
+      (function(){ function branch(x,y,ang,len,w,depth){
+          var x2=x+Math.cos(ang)*len, y2=y+Math.sin(ang)*len;
+          s+=ln(x,y,x2,y2,depth>2?air:'rgba(232,213,180,.55)',w);
+          if(!depth) return;
+          branch(x2,y2,ang-0.52,len*0.74,Math.max(1.4,w*0.68),depth-1);
+          branch(x2,y2,ang+0.44,len*0.78,Math.max(1.4,w*0.68),depth-1); }
+        branch(168,146,2.55,34,7,4); branch(168,148,1.85,38,7,4); branch(172,150,1.15,34,6,4);
+        branch(268,148,0.55,34,7,4); branch(268,150,1.25,38,7,4); branch(264,152,1.95,30,6,4); })();
+      s+=P('M84 120 C72 170 72 240 86 292','rgba(255,225,210,.22)',9,'none')+
+        P('M348 118 C360 168 358 238 344 288','rgba(255,225,210,.18)',8,'none');
       if(L){
         /* alveoli inset */
         s+=circ(452,252,62,C.panel,C.mint,3)+ln(326,206,398,224,C.mint,2,'5 5');
@@ -658,6 +677,15 @@
           'rgba(42,11,22,.42)',3,'none')+
         P('M158 178 C174 206 182 246 180 300 L150 300 C146 254 140 212 128 190 Z','none',0,brain)+
         ell(158,198,19,13,brain);
+      /* dense gyri and sulci across the cortex, lateral fissure */
+      (function(){ var rows=[[58,66],[52,92],[50,118],[56,144],[72,168]], r,c;
+        for(r=0;r<rows.length;r++) for(c=0;c<5;c++){
+          var x=rows[r][0]+c*38+(r%2)*14, y=rows[r][1];
+          if(x>232) continue;
+          s+=P('M'+x+' '+y+' C'+(x+10)+' '+(y-11)+' '+(x+26)+' '+(y-9)+' '+(x+28)+' '+y+
+               ' C'+(x+30)+' '+(y+10)+' '+(x+14)+' '+(y+13)+' '+(x+8)+' '+(y+6),'rgba(70,30,34,.5)',2.6,'none')+
+             P('M'+(x+4)+' '+(y-4)+' C'+(x+12)+' '+(y-11)+' '+(x+22)+' '+(y-10)+' '+(x+26)+' '+(y-4),'rgba(255,230,215,.35)',2.2,'none'); }
+        s+=P('M62 156 C110 140 168 138 216 150','rgba(50,18,24,.65)',4,'none'); })();
       /* neuron */
       s+=P('M342 92 C322 74 306 70 288 74 M344 84 C336 60 322 48 304 42 M352 80 C354 54 364 40 380 32 '+
           'M362 88 C378 70 394 64 412 68 M340 104 C318 104 304 112 294 126 M366 104 C386 108 398 118 404 132',
@@ -688,53 +716,69 @@
     blankAlt:'Unlabeled front skeleton.',
     caption:'Long bones grow at their ends, flat bones protect, and red marrow inside many bones makes blood cells. The femur is the longest and strongest.',
     svg:function(L){
-      var s=open(), i, b=C.bone, sh='rgba(42,11,22,.35)';
-      function longBone(x1,y1,x2,y2,w){ return ln(x1,y1,x2,y2,b,w)+
-        circ(x1,y1,w*0.8,b)+circ(x2,y2,w*0.8,b); }
-      /* skull: cranium, orbits, nasal cavity, teeth, mandible */
-      s+=P('M238 42 C238 20 248 10 260 10 C272 10 282 20 282 42 C282 54 277 58 276 64 '+
-          'L244 64 C243 58 238 54 238 42 Z','none',0,b)+
-        ell(250,46,6,7,C.dark)+ell(270,46,6,7,C.dark)+
-        poly('260,50 255,62 265,62',C.dark)+
-        P('M246 68 L274 68 C274 80 268 85 260 85 C252 85 246 80 246 68 Z','none',0,b);
-      for(i=0;i<5;i++) s+=ln(250+i*5,68,250+i*5,77,sh,1.8);
-      /* spine, neck to sacrum */
-      for(i=0;i<12;i++) s+=rect(252,90+i*7.6,16,5.6,2.5,b,'none',0);
-      /* clavicles, sternum, rib cage narrowing at the waist */
-      s+=P('M258 96 C238 89 218 90 204 99 M262 96 C282 89 302 90 316 99',b,5.5,'none')+
-        rect(254,97,12,42,6,b,'none',0);
-      for(i=0;i<6;i++){ var y=104+i*9, w=38+Math.sin(i/5*Math.PI)*20;
-        s+=P('M255 '+y+' C'+(255-w*0.6)+' '+(y-3)+' '+(260-w)+' '+(y+5)+' '+(262-w)+' '+(y+15),b,4.5,'none')+
-           P('M265 '+y+' C'+(265+w*0.6)+' '+(y-3)+' '+(260+w)+' '+(y+5)+' '+(258+w)+' '+(y+15),b,4.5,'none'); }
-      /* arms: humerus, radius and ulna, hand beside the thigh */
+      /* Redrawn at adult proportion: about seven and a half heads
+         tall, small cranium, long femora angled to knees under the
+         hips, rib cage wider than the pelvis, hands at mid-thigh. */
+      var s=open(), i, b=C.bone, sh='rgba(90,70,50,.45)';
+      function bone(x1,y1,x2,y2,w){ /* shaft with flared ends and shade */
+        return ln(x1+2,y1+2,x2+2,y2+2,'rgba(0,0,0,.35)',w+2)+ln(x1,y1,x2,y2,b,w)+
+          ell(x1,y1,w*0.95,w*0.8,b)+ell(x2,y2,w*1.05,w*0.85,b)+
+          ln(x1-w*0.18,y1,x2-w*0.18,y2,'rgba(255,252,240,.65)',Math.max(1.4,w*0.3)); }
+      /* skull: cranium, brow, orbits, nasal aperture, maxilla, mandible */
+      s+=P('M260 6 C274 6 282 16 281 30 C280 38 277 41 276 46 L244 46 C243 41 240 38 239 30 C238 16 246 6 260 6 Z','none',0,b)+
+        P('M243 20 C250 14 270 14 277 20','rgba(90,70,50,.35)',1.6,'none')+
+        ell(251,34,5,6,'#241118')+ell(269,34,5,6,'#241118')+
+        poly('260,36 256,47 264,47','#241118')+
+        P('M247 47h26l-2 6h-22z','none',0,b)+
+        P('M246 54 C246 66 252 71 260 71 C268 71 274 66 274 54 L268 58 C264 61 256 61 252 58 Z','none',0,b);
+      for(i=0;i<6;i++) s+=ln(250+i*4,47,250+i*4,53,sh,1.2);
+      /* cervical spine, then vertebrae to sacrum */
+      for(i=0;i<3;i++) s+=rect(255,73+i*5,10,3.6,1.8,b,'none',0);
+      for(i=0;i<13;i++) s+=rect(253,89+i*6.4,14,4.6,2,b,'none',0)+ln(253,91+i*6.4,247,94+i*6.4,b,2.4)+ln(267,91+i*6.4,273,94+i*6.4,b,2.4);
+      /* clavicles, scapulae, sternum with manubrium and xiphoid */
+      s+=P('M258 90 C240 84 222 85 208 92 M262 90 C280 84 298 85 312 92',b,4.5,'none')+
+        P('M212 94 C204 104 204 122 212 134 C218 120 218 104 212 94 Z','none',0,'rgba(239,224,196,.55)')+
+        P('M308 94 C316 104 316 122 308 134 C302 120 302 104 308 94 Z','none',0,'rgba(239,224,196,.55)')+
+        P('M252 88h16l-2 10h-12z','none',0,b)+rect(255,98,10,34,4,b,'none',0)+poly('256,132 264,132 260,142',b);
+      /* twelve rib pairs: true ribs to sternum, floating below */
+      for(i=0;i<9;i++){ var y=94+i*7.5, w=34+Math.sin(Math.min(1,i/6)*Math.PI*0.72)*26-(i>6?(i-6)*5:0);
+        [-1,1].forEach(function(d){
+          s+=P('M'+(260+d*6)+' '+y+' C'+(260+d*w*0.55)+' '+(y-4)+' '+(260+d*w)+' '+(y+2)+' '+(260+d*(w-3))+' '+(y+14)+
+            (i<7?' C'+(260+d*(w-12))+' '+(y+22)+' '+(260+d*18)+' '+(y+24)+' '+(260+d*7)+' '+(y+20):''),b,i<7?3.6:3,'none'); }); }
+      /* arms hanging clear: humerus, radius/ulna, carpals, fingers */
       [-1,1].forEach(function(d){
-        s+=longBone(260+d*58,104,260+d*70,152,9)+
-           longBone(260+d*67,159,260+d*73,202,5.5)+longBone(260+d*76,159,260+d*82,202,5.5);
-        for(i=0;i<4;i++) s+=ln(260+d*(70+i*4.5),207,260+d*(68+i*5.5),224,b,3.2);
+        s+=bone(260+d*54,96,260+d*64,150,7.5)+
+           bone(260+d*61,157,260+d*66,204,4.6)+bone(260+d*69,157,260+d*74,202,4.2)+
+           ell(260+d*70,210,8,6,b);
+        for(i=0;i<5;i++){ var fx=260+d*(62+i*4.2);
+          s+=ln(fx,214,fx+d*(i-2)*1.6,228+(i===2?6:i===0||i===4?-4:2),b,2.6); }
       });
-      /* pelvis: iliac wings, sacrum, obturator foramina, pubic arch */
-      s+=P('M260 176 C240 167 218 170 212 186 C208 202 222 212 236 211 C227 221 233 233 247 233 '+
-          'C256 233 258 225 260 218 C262 225 264 233 273 233 C287 233 293 221 284 211 '+
-          'C298 212 312 202 308 186 C302 170 280 167 260 176 Z','none',0,b)+
-        ell(238,206,8,10,C.dark)+ell(282,206,8,10,C.dark)+
-        poly('249,174 271,174 260,202','rgba(42,11,22,.28)');
-      /* legs: femur angled in to the knee, patella, tibia, fibula, foot */
+      /* pelvis: iliac crests, sacrum, acetabula, pubic arch */
+      s+=P('M260 176 C244 166 222 166 214 178 C208 188 214 198 226 202 C218 210 222 222 236 224 C248 226 254 218 260 210 '+
+          'C266 218 272 226 284 224 C298 222 302 210 294 202 C306 198 312 188 306 178 C298 166 276 166 260 176 Z','none',0,b)+
+        P('M220 176 C234 170 248 172 256 178 M300 176 C286 170 272 172 264 178',sh,2,'none')+
+        ell(240,206,7,9,'#241118')+ell(280,206,7,9,'#241118')+
+        poly('250,172 270,172 260,202','rgba(90,70,50,.4)');
+      /* legs: femoral head and neck, shaft to condyles, patella,
+         tibia with crest, fibula, tarsals and toes */
       [-1,1].forEach(function(d){
-        s+=longBone(260+d*34,216,260+d*22,272,11)+circ(260+d*22,276,7.5,b)+
-           longBone(260+d*19,283,260+d*19,330,8)+longBone(260+d*29,285,260+d*28,328,4)+
-           P('M'+(260+d*19)+' 334 L'+(260+d*38)+' 338',b,6,'none');
+        s+=circ(260+d*30,202,8,b)+bone(260+d*36,210,260+d*22,268,9)+
+           ell(260+d*22,274,7,8,b)+bone(260+d*20,282,260+d*20,334,7)+
+           bone(260+d*29,286,260+d*28,332,3.4)+
+           ell(260+d*22,340,9,5,b)+P('M'+(260+d*16)+' 344 L'+(260+d*40)+' 347',b,4.5,'none');
+        for(i=0;i<4;i++) s+=ln(260+d*(36+i*2),346,260+d*(42+i*2.4),348,b,2.2);
       });
-      if(L) s+=lab(240,32,190,30,'Skull','end')+
-        lab(216,94,168,80,'Clavicle','end')+
-        lab(210,132,162,128,'Ribs','end',C.cream,'protect heart, lungs')+
-        lab(188,182,150,186,'Radius + ulna','end')+
-        lab(224,200,168,238,'Pelvis','end')+
-        lab(238,306,182,310,'Tibia + fibula','end')+
-        lab(266,118,330,84,'Sternum','start')+
-        lab(322,126,366,120,'Humerus','start')+
-        lab(268,164,348,166,'Spine','start',C.cream,'vertebrae')+
-        lab(290,244,348,238,'Femur','start',C.mint,'longest bone')+
-        lab(288,278,348,284,'Patella','start');
+      if(L) s+=lab(242,26,192,26,'Skull','end')+
+        lab(220,88,172,76,'Clavicle','end')+
+        lab(206,128,164,126,'Ribs','end',C.cream,'protect heart, lungs')+
+        lab(192,182,152,186,'Radius + ulna','end')+
+        lab(226,194,172,232,'Pelvis','end')+
+        lab(238,308,184,312,'Tibia + fibula','end')+
+        lab(265,112,332,82,'Sternum','start')+
+        lab(318,124,366,118,'Humerus','start')+
+        lab(267,158,348,162,'Spine','start',C.cream,'vertebrae')+
+        lab(288,240,348,234,'Femur','start',C.mint,'longest bone')+
+        lab(288,274,348,282,'Patella','start');
       return close(s);
     }
   };
@@ -785,41 +829,52 @@
     blankAlt:'Unlabeled digestive organs in neutral tones.',
     caption:'Most digestion and nearly all absorption happen in the small intestine. The large intestine mainly reclaims water and salts.',
     svg:function(L){
+      /* Redrawn from the organs themselves: wedge liver under the
+         diaphragm, J-shaped stomach with rugae, haustrated colon
+         framing many true coils of small intestine. */
       var s=open(), i;
-      var gut=L?'#c97a6b':C.card2, gut2=L?'#a86a72':C.wine;
-      /* head profile hint, mouth, esophagus behind the liver */
-      s+=P('M262 22 C258 52 258 86 262 118',gut,13,'none')+
-        P('M250 22 C254 12 270 12 274 22 C270 34 254 34 250 22 Z','none',0,gut);
-      /* large intestine frame: ascending, transverse, descending */
-      s+=P('M196 318 L196 218 C196 196 212 186 234 188 L306 192 C330 194 340 206 340 228 L340 300',
-          gut2,26,'none');
-      for(i=0;i<7;i++) s+=ln(184,222+i*15,208,222+i*15,'rgba(42,11,22,.35)',3)+
-        ln(328,222+i*13,352,222+i*13,'rgba(42,11,22,.35)',3);
-      for(i=0;i<6;i++) s+=ln(222+i*20,178,222+i*20,202,'rgba(42,11,22,.35)',3);
-      /* small intestine coils */
-      for(i=0;i<5;i++){ var y=228+i*19;
-        s+=P('M226 '+y+' C248 '+(y-13)+' 268 '+(y+11)+' 288 '+y+' C300 '+(y-7)+' 310 '+(y-4)+' 318 '+y,
-          gut,13,'none'); }
-      s+=P('M340 300 C336 322 312 326 300 338',gut2,18,'none')+ /* sigmoid, rectum */
-        P('M196 318 C188 332 180 336 172 334',gut2,7,'none');   /* appendix */
-      /* liver with gallbladder, stomach, pancreas */
-      s+=P('M186 116 C186 92 226 80 268 84 C310 88 340 100 336 118 C332 134 296 136 272 142 '+
-          'C248 148 236 164 214 160 C192 156 186 140 186 116 Z','none',0,L?'#8a3d44':C.card2)+
-        P('M262 84 C266 108 264 128 272 142','rgba(42,11,22,.4)',3.5,'none')+
-        ell(246,158,10,15,L?C.mintDeep:C.wine)+
-        P('M300 118 C322 108 348 118 350 142 C352 170 330 190 304 188 C284 186 278 170 288 158 '+
-          'C296 148 292 130 300 118 Z','none',0,gut)+
-        P('M306 132 C322 128 336 138 334 154 M300 162 C314 158 328 164 326 176','rgba(42,11,22,.35)',3,'none')+
-        P('M238 178 C262 168 296 170 312 180 C296 192 258 194 238 190 Z','none',0,L?C.paper2:C.wine);
-      if(L) s+=lab(258,72,196,58,'Esophagus','end')+
-        lab(216,112,158,104,'Liver','end',C.coral,'bile, metabolism')+
-        lab(240,162,158,168,'Gallbladder','end',C.mint)+
-        lab(196,262,150,262,'Large intestine','end',C.cream,'reclaims water')+
-        lab(182,332,142,330,'Appendix','end')+
-        lab(338,132,386,118,'Stomach','start',C.coral,'acid, churning')+
-        lab(300,184,386,182,'Pancreas','start',C.cream,'enzymes, insulin')+
-        lab(312,266,386,258,'Small intestine','start',C.mint,'absorption')+
-        lab(322,322,386,322,'Rectum','start');
+      var gut=L?'#b97064':C.card2, gut2=L?'#96606a':C.wine, dk='rgba(50,16,20,.45)';
+      s+=P('M264 18 C260 48 260 78 266 104',gut,11,'none')+
+        P('M252 20 C256 8 274 8 278 20 C274 32 256 32 252 20 Z','none',0,gut);
+      /* colon: cecum, ascending, hepatic flexure, transverse sag,
+         splenic flexure, descending, sigmoid, rectum, appendix */
+      var colon='M198 322 L194 224 C193 200 204 188 226 190 C258 184 300 188 326 196 C344 200 348 214 346 236 L342 298 C340 318 322 322 306 330 C296 335 294 344 296 352';
+      s+=P(colon,'rgba(0,0,0,.35)',30,'none')+P(colon,gut2,25,'none');
+      for(i=0;i<26;i++){ var t=i/25, x,y,a;
+        if(t<0.34){ x=196-t*6; y=318-t*380; a=0; }
+        else if(t<0.66){ x=202+(t-0.34)*430; y=192+Math.sin((t-0.34)*9.8)*7; a=90; }
+        else { x=346-(t-0.66)*12; y=220+(t-0.66)*260; a=0; }
+        s+='<g transform="translate('+x.toFixed(0)+' '+y.toFixed(0)+') rotate('+a+')">'+ln(-11,0,11,0,dk,3)+'</g>'; }
+      s+=P('M198 322 C186 334 176 338 166 336',gut2,6,'none');
+      /* small intestine: continuous serpentine coils, two tones */
+      for(i=0;i<7;i++){ var y=224+i*16, d=i%2?1:-1;
+        s+=P('M222 '+y+' C240 '+(y-12*d)+' 254 '+(y+12*d)+' 272 '+y+' C290 '+(y-12*d)+' 304 '+(y+10*d)+' 322 '+(y-2),
+          'rgba(0,0,0,.3)',15,'none')+
+          P('M222 '+y+' C240 '+(y-12*d)+' 254 '+(y+12*d)+' 272 '+y+' C290 '+(y-12*d)+' 304 '+(y+10*d)+' 322 '+(y-2),
+          i%2?gut:(L?'#c48272':C.card2),12,'none')+
+          P('M226 '+(y-3)+' C244 '+(y-13*d-3)+' 258 '+(y+9*d)+' 274 '+(y-3),'rgba(255,230,210,.28)',3,'none'); }
+      /* liver: large right lobe, tapering left, falciform line */
+      s+=P('M178 128 C172 98 200 76 248 72 C292 69 330 80 344 96 C322 104 300 106 282 112 C258 120 246 140 222 144 C196 148 182 144 178 128 Z','none',0,L?'#7c3640':C.card2)+
+        P('M186 104 C210 84 262 76 306 86','rgba(255,220,200,.30)',7,'none')+
+        P('M268 74 C272 92 270 104 282 112',dk,3,'none')+
+        P('M238 140 C232 152 234 166 244 170 C254 166 256 150 250 138 Z','none',0,L?'#4f7a62':C.wine)+
+        P('M250 138 C262 132 272 132 282 138',L?'#4f7a62':C.wine,4,'none');
+      /* stomach J with fundus, greater curvature, pylorus, rugae */
+      s+=P('M286 100 C306 88 332 96 340 118 C348 142 338 172 314 184 C296 193 276 188 272 174 C269 162 280 156 286 146 C292 134 282 112 286 100 Z','none',0,gut)+
+        P('M296 112 C312 106 326 116 326 134 M292 140 C306 134 322 142 320 158 M288 166 C300 160 314 164 312 176',dk,2.6,'none')+
+        P('M272 174 C258 180 248 178 240 170',gut,10,'none');
+      /* pancreas: head in duodenal C, body, tail */
+      s+=P('M232 186 C252 174 292 174 318 186 C300 198 258 202 238 198 C228 196 226 192 232 186 Z','none',0,L?'#c9a06a':C.wine);
+      for(i=0;i<9;i++) s+=circ(244+i*8,186+(i%3)*4,2.4,dk);
+      if(L) s+=lab(258,66,196,54,'Esophagus','end')+
+        lab(208,108,158,100,'Liver','end',C.coral,'bile, metabolism')+
+        lab(238,160,158,166,'Gallbladder','end',C.mint)+
+        lab(192,262,150,262,'Large intestine','end',C.cream,'reclaims water')+
+        lab(176,334,142,332,'Appendix','end')+
+        lab(336,126,386,114,'Stomach','start',C.coral,'acid, churning')+
+        lab(306,190,386,184,'Pancreas','start',C.cream,'enzymes, insulin')+
+        lab(316,266,386,258,'Small intestine','start',C.mint,'absorption')+
+        lab(308,330,386,326,'Rectum','start');
       return close(s);
     }
   };

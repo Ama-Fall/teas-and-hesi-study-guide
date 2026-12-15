@@ -923,6 +923,21 @@
     var sections = [], missing = [];
     exam.sections.forEach(function (s) {
       var pool = shuffle(examPool(data, examId, s.id), rng);
+      /* Blueprint first: when the publisher gives scored subcategory
+         counts (ATI TEAS 7), take exactly those counts per subcategory
+         before filling the remaining official slots (the unscored
+         pretest share, whose subcategories ATI does not publish) from
+         what is left. HESI publishes no counts, so it stays a shuffle. */
+      if ((s.subcategories || []).some(function (x) { return x.questions; })) {
+        var picked = [], used = {};
+        s.subcategories.forEach(function (sub) {
+          pool.filter(function (q) { var m = mappingOf(q, examId);
+            return m && m.subcategoryId === sub.id; })
+            .slice(0, sub.questions || 0)
+            .forEach(function (q) { picked.push(q); used[q.id] = 1; });
+        });
+        pool = shuffle(picked, rng).concat(pool.filter(function (q) { return !used[q.id]; }));
+      }
       var t = sectionTiming(s, pool.length, s.questions ? s.questions : 25);
       if (!t.questions) { missing.push(s.title); return; }
       sections.push({ id: s.id, title: s.title, items: pool.slice(0, t.questions),
@@ -1195,18 +1210,38 @@
       '<circle cx="282" cy="34" r="86" fill="#ffb59d" opacity=".14"/>' +
       '<ellipse cx="160" cy="452" rx="118" ry="17" fill="#000" opacity=".28"/>';
     function shelves(top, rows) {
-      var out = '';
+      /* A real bookcase: side uprights, back panel in shadow, thick
+         shelves with a lit front edge, and books of varied height,
+         width and cloth colour, some leaning into a gap, some lying
+         in stacks. No identical clip-art spines. */
+      var out = '<rect x="6" y="' + (top - 14) + '" width="308" height="' + (rows * 92 + 18) + '" fill="#2e1a12"/>' +
+        '<rect x="6" y="' + (top - 14) + '" width="10" height="' + (rows * 92 + 18) + '" fill="#4a2f20"/>' +
+        '<rect x="304" y="' + (top - 14) + '" width="10" height="' + (rows * 92 + 18) + '" fill="#3a2417"/>' +
+        '<rect x="6" y="' + (top - 14) + '" width="308" height="8" fill="#5a3b26"/>';
+      var cloth = ['#6e3540','#8a4a3a','#3d5a6e','#33584e','#b3a284','#4a2c38','#74513a','#2f4858','#7d6a4a','#5c3a4a'];
       for (var r = 0; r < rows; r++) {
-        var sy = top + r * 92;
-        out += '<rect x="10" y="' + (sy + 68) + '" width="300" height="9" fill="#6b4a2f"/>';
-        for (var b = 0; b < 14; b++) {
-          if (b > 5 && b < 9) continue;
-          var bx = 18 + b * 21, bc = ['#7a3442','#b8503e','#3d6f92','#2f7d66','#cdb894','#542334'][(b + r) % 6];
-          var lean = (b + r) % 7 === 3 ? ' transform="rotate(6 ' + bx + ' ' + (sy + 68) + ')"' : '';
-          out += '<g' + lean + '><rect x="' + bx + '" y="' + (sy + ((b * 7 + r * 3) % 12)) +
-            '" width="15" height="' + (68 - ((b * 7 + r * 3) % 12)) + '" rx="2" fill="' + bc + '"/>' +
-            '<path d="M' + (bx + 3) + ' ' + (sy + 14) + 'h9M' + (bx + 3) + ' ' + (sy + 52) + 'h9" stroke="#f3e5cb" stroke-width="2.5"/></g>';
+        var sy = top + r * 92, base = sy + 68, x = 20, b = 0;
+        while (x < 292) {
+          var w = 9 + ((b * 7 + r * 5) % 9), h = 52 + ((b * 11 + r * 7) % 17);
+          var bc = cloth[(b * 3 + r * 4) % cloth.length];
+          if ((b + r * 2) % 11 === 7) { /* horizontal stack */
+            for (var k = 0; k < 3; k++)
+              out += '<rect x="' + (x + k * 2) + '" y="' + (base - 10 - k * 10) + '" width="34" height="9" rx="1.5" fill="' + cloth[(b + k * 3 + r) % cloth.length] + '"/>' +
+                '<rect x="' + (x + k * 2 + 3) + '" y="' + (base - 8 - k * 10) + '" width="28" height="4" fill="#d8c9a8" opacity=".8"/>';
+            x += 42; b++; continue;
+          }
+          var lean = (b + r) % 13 === 5 ? ' transform="rotate(7 ' + x + ' ' + base + ')"' : '';
+          out += '<g' + lean + '><rect x="' + (x + 1.5) + '" y="' + (base - h + 2) + '" width="' + w + '" height="' + h + '" fill="#000" opacity=".35"/>' +
+            '<rect x="' + x + '" y="' + (base - h) + '" width="' + w + '" height="' + h + '" rx="1.5" fill="' + bc + '"/>' +
+            '<rect x="' + x + '" y="' + (base - h) + '" width="2.4" height="' + h + '" fill="#fff" opacity=".14"/>' +
+            '<rect x="' + (x + w - 2.4) + '" y="' + (base - h) + '" width="2.4" height="' + h + '" fill="#000" opacity=".28"/>' +
+            '<path d="M' + (x + 2) + ' ' + (base - h + 7) + 'h' + (w - 4) + 'M' + (x + 2) + ' ' + (base - h + 11) + 'h' + (w - 4) +
+            'M' + (x + 2) + ' ' + (base - 9) + 'h' + (w - 4) + '" stroke="#d8c9a8" stroke-width="1.4" opacity=".75"/></g>';
+          x += w + 1.6 + ((b + r) % 9 === 4 ? 7 : 0); b++;
         }
+        out += '<rect x="10" y="' + base + '" width="300" height="7" fill="#5a3b26"/>' +
+          '<rect x="10" y="' + base + '" width="300" height="2" fill="#7a5638"/>' +
+          '<rect x="10" y="' + (base + 7) + '" width="300" height="6" fill="#000" opacity=".35"/>';
       }
       return out;
     }
@@ -1223,7 +1258,7 @@
         '<circle cx="' + cx + '" cy="' + cy + '" r="4" fill="#b8503e"/>';
     }
     if (kind === 'library') {
-      extra = shelves(58, 4) + clock(160, 34, 24);
+      extra = shelves(58, 4) + clock(288, 26, 17); /* clock clear of the student's head */
     } else if (kind === 'desk') {
       extra = shelves(36, 2) +
         '<rect x="8" y="352" width="304" height="18" rx="6" fill="#6b4a2f"/>' +
@@ -1309,8 +1344,8 @@
         out += '<rect x="' + (x-5) + '" y="' + (y-3) + '" width="10" height="6" rx="2" fill="' + c + '" transform="rotate(' + (i*37%160-80) + ' ' + x + ' ' + y + ')"/>';
       else if (item.art === 'burst')
         out += '<path d="M' + x + ' ' + y + 'l' + (Math.cos(ang)*16) + ' ' + (Math.sin(ang)*16) + '" stroke="' + c + '" stroke-width="4" stroke-linecap="round"/>';
-      else
-        out += '<path d="M' + x + ' ' + (y-8) + 'q2 6 8 8q-6 2-8 8q-2-6-8-8q6-2 8-8z" fill="' + c + '"/>';
+      else /* dust motes drifting in the light, not cartoon sparkles */
+        out += '<circle cx="' + x + '" cy="' + y + '" r="' + (1.2 + (i % 3) * 0.8) + '" fill="' + c + '" opacity=".5"/>';
     }
     return out;
   }
@@ -1472,7 +1507,7 @@
        the trousers instead of sitting on them as a patch, and the gap
        between the legs (crotch y 307) is never filled. */
     var trousers = geo.legacy
-      ? 'M102 238h116l8 196q0 10-11 10h-34q-9 0-10-9l-11-128-11 128q-1 9-10 9h-34q-11 0-11-10z'
+      ? 'M104 238h112C222 262 220 296 214 330C210 366 208 404 209 436q0 8-9 8h-25q-8 0-9-8L160 308L154 436q-1 8-9 8h-25q-9 0-9-8C112 404 110 366 106 330C100 296 98 262 104 238z'
       : 'M102 238h116C' + at(63, 250) + ' ' + at(P.hip, 262) + ' ' + at(P.hip, 286) +
         'C' + at(P.hip, 314) + ' ' + at(P.leg + 5, 344) + ' ' + at(P.leg + 2, 382) +
         'L' + at(P.leg, 434) + 'q0 10-11 10H181q-9 0-10-9L160 307L149 435q-1 9-10 9H' +
@@ -1504,18 +1539,25 @@
         '" fill="none" stroke="' + bot.c2 + '" stroke-width="5"/>';
     if (bot.art === 'geo') part += geoPattern(bot.c2, 108, 280, 108, 140, 26);
 
-    fig += scaleX(part, geo.legs); part = '';
+    fig += scaleX(part, geo.legs * 0.84); part = ''; /* adult proportions: legs narrower than the old slab silhouette */
 
     /* shoes: shifted to the leg stance, never stretched with it */
     [0, 1].forEach(function (side) {
-      var x = side ? 168 : 96, dir = side ? 1 : -1, shoe = '';
-      shoe += '<path d="M' + (x+4) + ' 448q-2-20 14-24h16q16 2 24 12q6 8-4 12z" fill="' + shoes.c1 + '"/>' +
-        '<path d="M' + (x+2) + ' 452h56" stroke="#f8edd8" stroke-width="8" stroke-linecap="round"/>' +
-        '<path d="M' + (x+16) + ' 430l16 4M' + (x+18) + ' 438l16 3" stroke="' + shoes.c2 + '" stroke-width="3.4" stroke-linecap="round"/>';
+      var x = side ? 172 : 112, dir = side ? 1 : -1, shoe = '';
+      /* A real trainer seen from the front three-quarter: heel counter
+         under the ankle, tongue and crossed laces, toe box curving
+         away, midsole and a darker outsole. Adult size, not clown shoes. */
+      shoe += '<ellipse cx="' + (x+23) + '" cy="458" rx="27" ry="4.5" fill="#000" opacity=".35"/>' +
+        '<path d="M' + (x+6) + ' 452q-2-12 2-18q3-5 10-6h7q6 1 8 5q6 3 7 10q1 6-3 9q-15 4-31 0z" fill="' + shoes.c1 + '"/>' +
+        '<path d="M' + (x+11) + ' 430q7-3 14 0l2 9q-9 3-18 0z" fill="#000" opacity=".24"/>' +
+        '<path d="M' + (x+12) + ' 434l12 4M' + (x+24) + ' 434l-12 4M' + (x+11) + ' 441l14 4M' + (x+25) + ' 441l-14 4" stroke="' + shoes.c2 + '" stroke-width="2" stroke-linecap="round"/>' +
+        '<path d="M' + (x+5) + ' 446q13 5 28 2q5-1 7-4q2 6-3 8q-16 4-32 0q-3-3 0-6z" fill="#000" opacity=".18"/>' +
+        '<path d="M' + (x+3) + ' 452h36q5 0 5 4q0 4-6 4h-34q-6 0-6-4q0-4 5-4z" fill="#e8e0d0"/>' +
+        '<path d="M' + x + ' 458h42" stroke="#8a7a68" stroke-width="2.6" stroke-linecap="round"/>';
       if (shoes.art === 'cushion' || shoes.art === 'honours')
-        shoe += '<path d="M' + (x+6) + ' 446h48" stroke="' + shoes.c2 + '" stroke-width="5" stroke-linecap="round" stroke-dasharray="7 6"/>';
+        shoe += '<path d="M' + (x+8) + ' 454h40" stroke="' + shoes.c2 + '" stroke-width="3.4" stroke-linecap="round" stroke-dasharray="6 5"/>';
       if (shoes.art === 'pulse')
-        shoe += '<path d="' + pulsePath(x+8, 440, 44, 13) + '" fill="none" stroke="' + shoes.c2 + '" stroke-width="2.6"/>';
+        shoe += '<path d="' + pulsePath(x+10, 446, 34, 10) + '" fill="none" stroke="' + shoes.c2 + '" stroke-width="2.2"/>';
       var dx = dir * 36 * (geo.legs - 1);
       part += dx === 0 ? shoe : '<g transform="translate(' + num(dx) + ' 0)">' + shoe + '</g>';
     });
@@ -1605,7 +1647,10 @@
       '<path d="M148 120v34M172 120v34" stroke="' + top.c2 + '" stroke-width="5" stroke-linecap="round"/>' +
       '<circle cx="148" cy="158" r="4" fill="' + top.c2 + '"/><circle cx="172" cy="158" r="4" fill="' + top.c2 + '"/>' +
       detail + '<path d="M118 150q6 44 2 84M202 150q-6 44-2 84M132 238q28 7 56 0" fill="none" stroke="#000" stroke-width="3" opacity=".13" stroke-linecap="round"/>' +
-      '<path d="M126 148q5 42 1 80" fill="none" stroke="#fff" stroke-width="3" opacity=".12" stroke-linecap="round"/>' + pockets;
+      '<path d="M126 148q5 42 1 80" fill="none" stroke="#fff" stroke-width="3" opacity=".12" stroke-linecap="round"/>' +
+      /* cloth drape: folds falling from chest and elbows, hem shadow */
+      '<path d="M138 132q-4 40 2 78M182 132q4 40-2 78M160 170q-2 30 0 58M112 190q14 8 24 6M208 190q-14 8-24 6M118 236q42 10 84 0" fill="none" stroke="#000" stroke-width="2.6" opacity=".16" stroke-linecap="round"/>' +
+      '<path d="M142 134q-3 38 2 74M186 134q3 38-2 74" fill="none" stroke="#fff" stroke-width="2.2" opacity=".10" stroke-linecap="round"/>' + pockets;
 
     /* Coat or layer, worn open over the hoodie. Off the launch
        silhouette each panel is cut to the same profile with a loose
@@ -1654,7 +1699,7 @@
         '<path d="M126 104q34-14 68 0l-8 18q-26-10-52 0z" fill="' + coat.c1 + '"/>';
     }
 
-    fig += scaleX(part, geo.torso); part = '';
+    fig += scaleX(part, geo.torso * 0.88); part = '';
 
     /* Neck, head, hair, face. Eyes, brows, nose and mouth never change;
        off the launch silhouette only the neck width, cheek, jaw and
@@ -1731,7 +1776,9 @@
       if (head.art === 'honourscap') part += '<circle cx="160" cy="34" r="9" fill="' + head.c2 + '"/><path d="M160 29v10M155 34h10" stroke="#3a1220" stroke-width="3" stroke-linecap="round"/>';
     }
 
-    fig += part; part = '';
+    /* Adult head: drawn large for detail, then placed at true
+       proportion, about one seventh of the standing height. */
+    fig += '<g transform="translate(160 98) scale(0.76) translate(-160 -108)">' + part + '</g>'; part = '';
 
     /* study kit: ID card, pencils, headphones, notebook */
     function badge(x, y) {
@@ -1767,12 +1814,12 @@
         '<path d="M57 258h38M57 274h38M57 290h26" stroke="#b7a58e" stroke-width="4" stroke-linecap="round"/>' +
         '<path d="' + pulsePath(55,318,42,20) + '" fill="none" stroke="#7a3442" stroke-width="3"/></g>',
         geo.shift.clipboard);
-    fig += part; part = '';
+    fig += scaleX(part, 0.9); part = '';
     if (bag.art === 'pack' || bag.art === 'geopack')
       part += '<path d="M204 118q22 42 10 104" fill="none" stroke="' + bag.c1 + '" stroke-width="13"/>' +
            '<path d="M204 118q22 42 10 104" fill="none" stroke="' + bag.c2 + '" stroke-width="3.4" stroke-dasharray="8 7"/>';
 
-    fig += scaleX(part, geo.torso);
+    fig += scaleX(part, geo.torso * 0.88);
     /* Height: one uniform scale about the soles, so a shorter student is
        the same student smaller, never a squashed one, feet on the floor. */
     s += geo.height === 1 ? fig
@@ -1827,7 +1874,7 @@
   var TERM_INDEX = buildTermIndex(DATA.glossary);
   var MATCHER = termMatcher(TERM_INDEX);
   var app = document.getElementById('app');
-  var screen = 'home', quiz = null, shopSlot = 'top', lastRound = null, levelFilter = 'all';
+  var screen = 'home', quiz = null, td = { i: 0, sel: [], order: [], hot: -1, checked: null, score: 0, done: false }, shopSlot = 'top', lastRound = null, levelFilter = 'all';
   var examFilter = 'both', currentExam = 'TEAS';
   var fc = { category: 'all', level: 'all', exam: 'both', onlyLearning: false, shuffled: false,
              order: null, index: 0, flipped: false };
@@ -1840,6 +1887,80 @@
   var save = loadSave();
   function persist() {
     try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) { /* private mode: play on */ }
+  }
+  /* Sound effects (Dec 14, 2026): short synthesized Web Audio tones
+     only, no audio files and no assets. The on/off choice lives under
+     its own localStorage key, so the saved-progress format and every
+     stable identifier are untouched. The AudioContext is created or
+     resumed only in unlockSound, which runs from the click handler
+     (a user gesture), never on load; playSound never creates one and
+     is a silent no-op when sound is off or Web Audio is unavailable.
+     One sound per event: a final answer plays level-up, else a streak
+     milestone, else correct or wrong, never a stack of them.
+     Timed TEAS/HESI note: this UI shows feedback as you go even in a
+     timed section or simulation (renderQuiz says so and marks the
+     answer at once), so an answer sound reveals nothing the screen
+     withholds. There is no withheld-feedback mode to stay silent in;
+     if one is ever added, its answers must not call answerSound.
+     Notes are [frequency, delay, length, waveform, gain]; gains stay
+     modest and every tone fades in and out, so nothing clicks. */
+  var SOUND_KEY = 'teas-hesi-study-guide-sound-v1';
+  var soundOn = true;
+  try { soundOn = localStorage.getItem(SOUND_KEY) !== 'off'; } catch (err) { /* private mode: default on */ }
+  var audioCtx = null;
+  var SOUNDS = {
+    correct: [[659.25, 0, 0.13], [880, 0.08, 0.2]],
+    wrong: [[220, 0, 0.17, 'sine', 0.08], [174.61, 0.1, 0.24, 'sine', 0.08]],
+    power: [[523.25, 0, 0.11], [659.25, 0.06, 0.11], [783.99, 0.12, 0.18]],
+    streak: [[587.33, 0, 0.12], [739.99, 0.07, 0.12], [880, 0.14, 0.12], [1174.66, 0.21, 0.24]],
+    levelup: [[523.25, 0, 0.13], [659.25, 0.09, 0.13], [783.99, 0.18, 0.13],
+              [1046.5, 0.27, 0.3], [1318.51, 0.27, 0.3, 'sine', 0.05]],
+    purchase: [[987.77, 0, 0.1, 'sine'], [1318.51, 0.07, 0.18, 'sine']],
+    finish: [[523.25, 0, 0.16], [659.25, 0.12, 0.16], [783.99, 0.24, 0.16],
+             [1046.5, 0.36, 0.38], [783.99, 0.36, 0.38, 'sine', 0.05],
+             [659.25, 0.36, 0.38, 'sine', 0.05]]
+  };
+  function unlockSound() {
+    if (!soundOn) return;
+    try {
+      if (!audioCtx) {
+        var AC = root.AudioContext || root.webkitAudioContext;
+        if (!AC) return;
+        audioCtx = new AC();
+      }
+      if (audioCtx.state === 'suspended' && audioCtx.resume) {
+        var p = audioCtx.resume();
+        if (p && p.catch) p.catch(function () {});
+      }
+    } catch (err) { audioCtx = null; }
+  }
+  function playSound(name) {
+    if (!soundOn || !audioCtx || !SOUNDS[name]) return;
+    try {
+      var start = audioCtx.currentTime;
+      SOUNDS[name].forEach(function (note) {
+        var osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+        var at = start + note[1];
+        osc.type = note[3] || 'triangle';
+        osc.frequency.setValueAtTime(note[0], at);
+        gain.gain.setValueAtTime(0.0001, at);
+        gain.gain.exponentialRampToValueAtTime(note[4] || 0.09, at + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, at + note[2]);
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        osc.start(at); osc.stop(at + note[2] + 0.02);
+      });
+    } catch (err) { /* sound is a bonus, never a blocker */ }
+  }
+  function answerSound(correct, result) {
+    if (correct && result && result.levelUp) return 'levelup';
+    if (correct && (save.streak === 3 || save.streak === 5 ||
+                    (save.streak >= 10 && save.streak % 5 === 0))) return 'streak';
+    return correct ? 'correct' : 'wrong';
+  }
+  function soundToggleHTML() {
+    return '<button type="button" class="sound-toggle" data-action="sound-toggle" aria-pressed="' +
+      soundOn + '" aria-label="' + (soundOn ? 'Mute sound effects' : 'Turn sound effects on') +
+      '">' + (soundOn ? 'Sound on' : 'Sound off') + '</button>';
   }
   function terms(text, suppressed) { return linkTerms(text, TERM_INDEX, MATCHER, suppressed); }
   function rich(text) { return richText(text, TERM_INDEX, MATCHER); }
@@ -1897,7 +2018,7 @@
       '<span class="stat stat-xp" title="Lifetime experience points"><span class="stat-label">Experience points</span>' + save.lifetimeXP + '</span>' +
       '<span class="stat stat-coins"><span class="stat-label">Coins</span>' + save.coins + '</span>' +
       '<span class="stat stat-streak"><span class="stat-label">Streak</span>' + save.streak + '</span>' +
-      '<span class="stat stat-days"><span class="stat-label">Days</span>' + effectiveDailyStreak(save) + '</span>';
+      '<span class="stat stat-days"><span class="stat-label">Days</span>' + effectiveDailyStreak(save) + '</span>' + soundToggleHTML();
     document.getElementById('level-fill').style.width = Math.round(li.fraction * 100) + '%';
     var cardsTab = document.getElementById('tab-cards');
     if (cardsTab) cardsTab.hidden = !DATA.flashcards.length;
@@ -1994,6 +2115,9 @@
         ? '<button type="button" class="mode-card" style="--card-accent:#9ad6c9" data-action="nav" data-screen="cards">' +
           '<span class="mode-title">Flashcards</span><span class="mode-desc">The same material as flip cards. Mark what you know and what you are still learning.</span>' +
           '<span class="mode-count">' + DATA.flashcards.length + ' cards</span></button>' : '') +
+      '<button type="button" class="mode-card" style="--card-accent:#8ec9e8" data-action="nav" data-screen="types">' +
+      '<span class="mode-title">Real TEAS question types</span><span class="mode-desc">The alternate formats ATI actually uses, graded as themselves with no partial credit: select all that apply, type the numeric answer, tap an order, and click a hot spot on an unlabelled diagram.</span>' +
+      '<span class="mode-count">' + (root.TEAS_TYPE_DRILLS || []).length + ' drills</span></button>' +
       '</div></section>';
 
     html += '<section class="section"><h2>Practice by category</h2><div class="module-grid">';
@@ -2031,7 +2155,7 @@
     if (!exam) return '<p class="notice">That exam taxonomy is not in the data yet.</p>';
     var plan = simulationPlan(DATA, exam.id);
     var html = '<section class="quiz-head"><button type="button" class="btn btn-ghost" data-action="nav" ' +
-      'data-screen="home">All rounds</button><p class="muted">' +
+      'data-screen="home" data-force="1">All rounds</button><p class="muted">' +
       (exam.id === 'TEAS' ? 'Primary exam' : 'Backup exam') + '</p></section>' +
       '<p class="eyebrow">' + esc(exam.id) + ' mode</p><h1>' + esc(exam.title) + '</h1>';
     if (exam.questions) {
@@ -2041,7 +2165,7 @@
         esc(exam.orderNote || '') + ' ' + esc(exam.breakNote || '') + '</p>' +
         '<p class="notice"><strong>St. Philip\'s target: 70 percent overall composite</strong> for the Generic ' +
         'nursing AAS, checked Dec 11, 2026. A percent here is a study signal, not a predicted official score, ' +
-        'and this quiz is multiple choice only. Confirm the requirement with the program.</p>';
+        'alternate TEAS formats are drilled in labelled four-choice form. Confirm the requirement with the program.</p>';
     } else {
       html += '<p class="notice"><strong>Elsevier does not publish per-section counts, timing or official ' +
         'subcategories</strong> in the public pages checked Dec 11, 2026, and says delivery is set up to meet ' +
@@ -2183,7 +2307,7 @@
       }),
       index: 0, score: 0, answered: false, chosen: -1, result: null, answers: [],
       plan: plan, planIndex: 0, timedNote: timedNote, expired: false, expiredSections: [],
-      deadline: plan.length ? Date.now() + plan[0].seconds * 1000 : 0,
+      deadline: plan.length ? Date.now() + plan[0].seconds * 1000 : 0, pausedMs: null,
       removed: [], crossed: [], eliminationUsed: false, message: '',
       xpEarned: 0, coinsEarned: 0, earned: [], finished: false
     };
@@ -2428,7 +2552,7 @@
       save.activeEffects.secondChance = false;
       quiz.crossed.push(display);
       quiz.message = 'Second Chance caught that attempt. It was not recorded. Answer the same question again.';
-      persist(); render(); return;
+      persist(); render(); playSound('power'); return;
     }
     quiz.answered = true; quiz.chosen = display; quiz.message = '';
     if (correct) quiz.score++;
@@ -2439,6 +2563,7 @@
     quiz.coinsEarned += quiz.result.coins;
     quiz.earned = quiz.earned.concat(quiz.result.earned);
     persist(); render();
+    playSound(answerSound(correct, quiz.result));
     if (correct) celebrate();
   }
   function nextQuestion() {
@@ -2470,7 +2595,7 @@
                     expiredSections: quiz.expiredSections,
                     score: quiz.score, total: quiz.items.length, xp: quiz.xpEarned,
                     coins: quiz.coinsEarned, earned: quiz.earned };
-      persist();
+      persist(); playSound('finish');
     }
     screen = 'results'; render(); root.scrollTo(0, 0);
   }
@@ -2517,7 +2642,7 @@
       (r.examId ? '<button type="button" class="btn btn-ghost" data-action="exam" data-exam="' + r.examId +
         '">' + r.examId + ' sections</button>' : '') +
       '<button type="button" class="btn btn-ghost" data-action="nav" data-screen="shop">Open the shop</button>' +
-      '<button type="button" class="btn btn-ghost" data-action="nav" data-screen="home">All rounds</button></div></div>' +
+      '<button type="button" class="btn btn-ghost" data-action="nav" data-screen="home" data-force="1">All rounds</button></div></div>' +
       '<div class="hero-art">' + characterSVG(save.equipped, { uid: 'results', appearance: save.appearance }) + '</div></section>' +
       breakdownCard('By section', bySection.length > 1 ? bySection : []) +
       breakdownCard(r.mode === 'diagnostic' ? 'Diagnostic, by category' : 'By category',
@@ -2913,12 +3038,81 @@
     setTimeout(function () { layer.remove(); }, 1600);
   }
 
+  /* Alternate TEAS formats graded as themselves: multiple select
+     (exact set, no partial credit), typed numeric, ordered response
+     (tap sequence), hot spot (marker on an unlabelled diagram). */
+  function tdScene(scene) {
+    var art = {
+      heart: '<path d="M50 92C20 70 14 48 18 30 21 14 38 8 50 20 62 8 79 14 82 30 86 48 80 70 50 92Z" fill="#7a3442"/><path d="M50 18v70M20 46h60" stroke="#2a0b16" stroke-width="3"/><path d="M42 18c0-10 16-10 16 0" fill="none" stroke="#ff8a73" stroke-width="6"/>',
+      cell: '<ellipse cx="50" cy="50" rx="46" ry="42" fill="#24382f" stroke="#8fe0bd" stroke-width="3"/><circle cx="50" cy="50" r="17" fill="#6b2d40" stroke="#f3e5cb" stroke-width="2"/><ellipse cx="82" cy="24" rx="10" ry="6" fill="#f4a940" transform="rotate(-25 82 24)"/><ellipse cx="18" cy="78" rx="10" ry="6" fill="#8ec9e8" transform="rotate(20 18 78)"/><circle cx="28" cy="26" r="2.5" fill="#f3e5cb"/><circle cx="74" cy="74" r="2.5" fill="#f3e5cb"/>',
+      lungs: '<path d="M50 4v26M50 30 32 44M50 30l18 14" stroke="#f3e5cb" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M34 36C14 40 10 66 16 82c8 6 24 4 28-2V44Z" fill="#a85a55"/><path d="M66 36c20 4 24 30 18 46-8 6-24 4-28-2V44Z" fill="#a85a55"/><path d="M8 94c14-10 70-10 84 0" stroke="#8ec9e8" stroke-width="6" fill="none" stroke-linecap="round"/>'
+    };
+    return '<svg viewBox="0 0 100 100" aria-hidden="true">' + (art[scene] || art.cell) + '</svg>';
+  }
+  function renderTypes() {
+    var drills = root.TEAS_TYPE_DRILLS || [];
+    if (!drills.length) return '<p class="notice">No question-type drills loaded.</p>';
+    if (td.done) return '<section class="section"><h1>Real TEAS question types</h1><div class="card">' +
+      '<p><strong>' + td.score + ' of ' + drills.length + ' correct.</strong> No partial credit, just like ATI: ' +
+      'a select-all set or an order is right only when it is exactly right.</p>' +
+      '<div class="button-row"><button type="button" class="btn btn-primary" data-action="td-restart">Run them again</button>' +
+      '<button type="button" class="btn btn-ghost" data-action="nav" data-screen="home" data-force="1">All rounds</button></div></div></section>';
+    var d = drills[td.i], html = '<section class="quiz-head">' +
+      '<button type="button" class="btn btn-ghost" data-action="nav" data-screen="home" data-force="1">All rounds</button>' +
+      '<p class="muted">Question types · ' + (td.i + 1) + ' of ' + drills.length + ' · score ' + td.score + '</p></section>' +
+      '<article class="card question-card"><p class="eyebrow">' + esc(d.label) + '</p>' +
+      '<h2 class="question">' + esc(d.q) + '</h2>';
+    if (d.type === 'multi') {
+      html += '<p class="small muted">Select every correct answer. One extra or one missing makes the whole question wrong.</p><div class="choices">' +
+        d.options.map(function (o, i) {
+          var on = td.sel.indexOf(i) >= 0;
+          return '<button type="button" class="choice td-choice' + (on ? ' td-on' : '') +
+            (td.checked !== null && d.correct.indexOf(i) >= 0 ? ' correct' : '') +
+            '" data-action="td-toggle" data-index="' + i + '" aria-pressed="' + on + '"' +
+            (td.checked !== null ? ' disabled' : '') + '><span class="choice-letter">' + (on ? '✓' : '□') +
+            '</span><span class="choice-text">' + esc(o) + '</span></button>';
+        }).join('') + '</div>';
+    } else if (d.type === 'numeric') {
+      html += '<label class="td-numeric">Your answer <input id="td-value" type="text" inputmode="decimal" ' +
+        'aria-label="Type the numeric answer" autocomplete="off"' + (td.checked !== null ? ' disabled' : '') +
+        '> ' + esc(d.unit || '') + '</label>';
+    } else if (d.type === 'ordered') {
+      html += '<p class="small muted">Tap the items in order. Tap Clear to start the sequence over.</p><div class="choices">' +
+        d.options.map(function (o, i) {
+          var at = td.order.indexOf(i);
+          return '<button type="button" class="choice td-choice' + (at >= 0 ? ' td-on' : '') +
+            '" data-action="td-order" data-index="' + i + '"' + (td.checked !== null || at >= 0 ? ' disabled' : '') +
+            '><span class="choice-letter">' + (at >= 0 ? at + 1 : '·') + '</span><span class="choice-text">' + esc(o) + '</span></button>';
+        }).join('') + '</div>' +
+        (td.checked === null ? '<button type="button" class="btn btn-ghost" data-action="td-clear">Clear order</button>' : '');
+    } else if (d.type === 'hotspot') {
+      html += '<div class="td-hotspot">' + tdScene(d.scene) + d.markers.map(function (m, i) {
+        return '<button type="button" class="td-marker' + (td.hot === i ? ' td-on' : '') +
+          (td.checked !== null && d.correct === i ? ' td-right' : '') +
+          '" style="left:' + m[0] + '%;top:' + m[1] + '%" data-action="td-hot" data-index="' + i +
+          '" aria-label="Marker ' + (i + 1) + '" aria-pressed="' + (td.hot === i) + '"' +
+          (td.checked !== null ? ' disabled' : '') + '>' + (i + 1) + '</button>';
+      }).join('') + '</div><p class="small muted">Unlabelled on purpose, like the real hot spot. The explanation names every marker after you check.</p>';
+    }
+    if (td.checked === null) {
+      html += '<button type="button" class="btn btn-primary btn-wide" data-action="td-check">Check answer</button>';
+    } else {
+      html += '<p class="notice" aria-live="polite"><strong>' + (td.checked ? 'Correct.' : 'Not quite.') +
+        '</strong> ' + esc(d.why) + '</p>' +
+        '<button type="button" class="btn btn-primary btn-wide" data-action="td-next">' +
+        (td.i + 1 >= drills.length ? 'See results' : 'Next drill') + '</button>';
+    }
+    return html + '</article>';
+  }
+  function tdResetItem() { td.sel = []; td.order = []; td.hot = -1; td.checked = null; }
+
   function render() {
     applyTheme();
     app.innerHTML = screen === 'shop' ? renderShop()
       : screen === 'profile' ? renderProfile()
       : screen === 'cards' && DATA.flashcards.length ? renderCards()
       : screen === 'reference' ? renderReference()
+      : screen === 'types' ? renderTypes()
       : screen === 'exam' ? renderExam()
       : screen === 'quiz' && quiz ? renderQuiz()
       : screen === 'results' ? renderResults() : renderHome();
@@ -2931,7 +3125,36 @@
       toast(rm.checked ? 'Motion reduced.' : 'Motion back on.');
     });
   }
-  function go(next) { screen = next; render(); root.scrollTo(0, 0); }
+  /* Tab switches never lose a place (Dec 14, 2026). The round, the
+     question-type drills, the flashcards and the shop section already
+     live in quiz / td / fc / shopSlot (and the calculator in
+     exam-tools.js) and render() rebuilds them from that state, so
+     navigation must only pick the right screen and put the scroll
+     back: Practice ('home') returns to the exact question, drill,
+     exam or results screen it was left on, and only Leave round,
+     finishing, an explicit All rounds, or starting a new round ends
+     it. A section clock is an absolute deadline, so leaving the quiz
+     banks the time left and returning re-arms that same remainder:
+     the clock never resets, burns, or expires on another tab. It
+     still runs normally while the quiz is on screen. */
+  var scrollByScreen = {}, practiceScreen = 'home';
+  function go(next, force) {
+    scrollByScreen[screen] = root.scrollY || 0;
+    if (['home','quiz','results','exam','types'].indexOf(screen) >= 0) practiceScreen = screen;
+    if (force) practiceScreen = next;
+    if (!force && next === 'home' && practiceScreen !== 'home' &&
+        (practiceScreen !== 'quiz' || quiz)) next = practiceScreen;
+    if (quiz && quiz.plan.length && !quiz.finished) {
+      if (screen === 'quiz' && next !== 'quiz' && quiz.pausedMs == null)
+        quiz.pausedMs = Math.max(0, quiz.deadline - Date.now());
+      else if (next === 'quiz' && quiz.pausedMs != null) {
+        quiz.deadline = Date.now() + quiz.pausedMs;
+        quiz.pausedMs = null;
+      }
+    }
+    screen = next; render();
+    root.scrollTo(0, scrollByScreen[screen] || 0);
+  }
 
   var lastTermFocus = null;
   function openTerm(key, trigger) {
@@ -2972,6 +3195,7 @@
   }
 
   document.addEventListener('click', function (e) {
+    unlockSound(); /* a click is the user gesture Web Audio needs */
     if (e.target.id === 'term-scrim') { closeTerm(); return; }
     var el = e.target.closest('[data-action]');
     if (!el) {
@@ -2991,7 +3215,13 @@
     }
     if (el.disabled) return;
     var action = el.dataset.action, id = el.dataset.id, result;
-    if (action === 'nav') go(el.dataset.screen);
+    if (action === 'sound-toggle') {
+      soundOn = !soundOn;
+      try { localStorage.setItem(SOUND_KEY, soundOn ? 'on' : 'off'); } catch (err) { /* private mode */ }
+      if (soundOn) unlockSound();
+      renderHeader(); /* header only: screen, scroll and any clock stay exactly as they were */
+    }
+    else if (action === 'nav') go(el.dataset.screen, el.dataset.force === '1');
     else if (action === 'exam') { currentExam = el.dataset.exam; go('exam'); }
     else if (action === 'exam-filter') { examFilter = el.dataset.exam; render(); }
     else if (action === 'fc-exam') { fc.exam = el.dataset.exam; fc.index = 0; fc.flipped = false; render(); }
@@ -3053,24 +3283,24 @@
             : 'That power-up is not available right now.');
         else toast(POWER_UP_BY_ID[id].name + ' is ready.');
       }
-      persist(); render();
+      persist(); render(); if (result && result.ok) playSound('power');
     }
     else if (action === 'buy') {
       result = buyItem(save, id);
       toast(result.ok ? result.item.name + ' bought and worn.' : 'Not enough coins yet.');
-      persist(); render();
+      persist(); render(); if (result && result.ok) playSound('purchase');
     }
     else if (action === 'equip') { toggleEquip(save, id); persist(); render(); }
     else if (action === 'buy-power') {
       result = buyPowerUp(save, id);
       toast(result.ok ? result.item.name + ' added. You have ' + result.count + '.' : 'Not enough coins yet.');
-      persist(); render();
+      persist(); render(); if (result && result.ok) playSound('purchase');
     }
     else if (action === 'exchange') {
       result = exchangeXP(save, el.dataset.amount === 'all' ? 'all' : Number(el.dataset.amount));
       toast(result.ok ? 'Exchanged ' + result.xp + ' experience points for ' + result.coins + ' coins.'
                       : 'Not enough spendable experience points for that exchange.');
-      persist(); render();
+      persist(); render(); if (result && result.ok) playSound('purchase');
     }
     else if (action === 'copy-backup') {
       var box = document.getElementById('backup-out');
@@ -3084,6 +3314,39 @@
       if (!restored) { toast('That is not a backup code from this quiz. Nothing changed.'); return; }
       save = restored; quiz = null; persist(); go('profile'); toast('Backup restored.');
     }
+    else if (action === 'td-toggle') {
+      var ti = Number(el.dataset.index), at = td.sel.indexOf(ti);
+      if (at >= 0) td.sel.splice(at, 1); else td.sel.push(ti);
+      render();
+    }
+    else if (action === 'td-order') { td.order.push(Number(el.dataset.index)); render(); }
+    else if (action === 'td-clear') { td.order = []; render(); }
+    else if (action === 'td-hot') { td.hot = Number(el.dataset.index); render(); }
+    else if (action === 'td-check') {
+      var d = (root.TEAS_TYPE_DRILLS || [])[td.i];
+      if (!d) return;
+      if (d.type === 'multi') td.checked = td.sel.length === d.correct.length &&
+        d.correct.every(function (i) { return td.sel.indexOf(i) >= 0; });
+      else if (d.type === 'numeric') {
+        var v = document.getElementById('td-value');
+        var num = v ? Number(String(v.value).replace(/,/g, '').trim()) : NaN;
+        if (!v || String(v.value).trim() === '' || !isFinite(num)) { toast('Type a number first.'); return; }
+        td.checked = Math.abs(num - d.answer) < 0.001;
+      }
+      else if (d.type === 'ordered') {
+        if (td.order.length !== d.correct.length) { toast('Tap every item into the order first.'); return; }
+        td.checked = d.correct.every(function (x, i) { return td.order[i] === x; });
+      }
+      else { if (td.hot < 0) { toast('Click a marker first.'); return; } td.checked = td.hot === d.correct; }
+      if (td.checked) td.score++;
+      render(); playSound(td.checked ? 'correct' : 'wrong');
+    }
+    else if (action === 'td-next') {
+      td.i++; tdResetItem();
+      if (td.i >= (root.TEAS_TYPE_DRILLS || []).length) td.done = true;
+      render(); if (td.done) playSound('finish');
+    }
+    else if (action === 'td-restart') { td = { i: 0, sel: [], order: [], hot: -1, checked: null, score: 0, done: false }; render(); }
     else if (action === 'reset') {
       if (!root.confirm('Erase all progress for this quiz on this device? A backup code can restore it later.')) return;
       save = defaultSave(); quiz = null; lastRound = null; persist(); go('home');
