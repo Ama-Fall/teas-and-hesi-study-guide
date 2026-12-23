@@ -109,6 +109,12 @@ button:disabled{cursor:not-allowed}
 
 /* modes and modules */
 .mode-grid,.module-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:13px}
+.daily-row{display:flex;gap:10px;margin:0 0 18px}
+.daily-row .daily-card{flex:1 1 0;min-height:48px;text-align:left}
+@media (max-width:380px){.daily-row{flex-direction:column}}
+.td-key{margin:12px 0 4px;padding-left:22px;line-height:1.5;text-align:left}
+.td-key li{margin:5px 0}
+.td-key .td-key-flag{font-weight:800}
 .mode-card,.module-card{--card-accent:var(--accent);position:relative;text-align:left;color:var(--ink);
   background:var(--card-grad);border:1px solid rgba(220,188,178,.3);border-radius:19px;
   padding:18px 18px 16px 22px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:5px;min-height:128px;
@@ -155,6 +161,10 @@ button:disabled{cursor:not-allowed}
 .teaching{margin-top:18px;border-radius:17px;padding:17px;border:1px solid var(--line);background:rgba(42,11,22,.58)}
 .teaching.good{border-color:rgba(79,214,160,.6)}.teaching.bad{border-color:rgba(255,122,92,.65)}
 .teaching details{margin:10px 0}.teaching summary{cursor:pointer;font-weight:830;color:var(--accent);padding:6px 0}
+.teaching h3{outline:none}
+.teach-pair{margin:0 0 12px;line-height:1.5}
+.teach-pair .teach-answer{display:block;font-size:1rem}
+.teach-pair .teach-why{display:block;margin-top:2px}
 .teaching ul{margin:8px 0;padding-left:20px}.teaching li{margin:7px 0}
 .reward-line{color:var(--amber);font-weight:850;margin:12px 0 0}
 

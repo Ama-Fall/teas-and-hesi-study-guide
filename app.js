@@ -1874,10 +1874,10 @@
   var TERM_INDEX = buildTermIndex(DATA.glossary);
   var MATCHER = termMatcher(TERM_INDEX);
   var app = document.getElementById('app');
-  var screen = 'home', quiz = null, td = { i: 0, sel: [], order: [], hot: -1, checked: null, score: 0, done: false }, shopSlot = 'top', lastRound = null, levelFilter = 'all';
+  var screen = 'home', quiz = null, td = { i: 0, sel: [], order: [], hot: -1, draft: '', checked: null, score: 0, done: false }, shopSlot = 'top', lastRound = null, levelFilter = 'all';
   var examFilter = 'both', currentExam = 'TEAS';
   var fc = { category: 'all', level: 'all', exam: 'both', onlyLearning: false, shuffled: false,
-             order: null, index: 0, flipped: false };
+             order: null, index: 0, flipped: false, faceScroll: {} };
   var ACCENTS = ['#ff9a82', '#8ec9e8', '#8fe0bd', '#f3e5cb', '#ffb59d', '#9ad6c9'];
 
   function loadSave() {
@@ -2065,7 +2065,26 @@
     var all = poolForMode(DATA, 'full', null, save.missed, levelFilter, examFilter).length;
     var missed = poolForMode(DATA, 'missed', null, save.missed).length;
     var teas = examOf(DATA, 'TEAS'), hesi = examOf(DATA, 'HESI');
-    var html = '<section class="hero"><div class="hero-copy">' +
+    /* The daily actions sit above the hero (Round 6, T3): Quick 10 and
+       Retry Missed are the first thing on the page, with the current
+       exam, level and available count stated beside Quick 10. Retry
+       Missed always covers every miss, whatever the filters say, and
+       its zero-count state is a disabled button that says so. */
+    var examLabel = examFilter === 'both' ? 'TEAS and HESI' : examFilter + ' only';
+    var levelText = levelFilter === 'all' ? 'all levels' : levelLabel(levelFilter);
+    var html = '<section class="daily-row" aria-label="Daily practice">' +
+      '<button type="button" class="mode-card daily-card" style="--card-accent:#f3e5cb" data-action="start" data-mode="quick"' +
+      (all ? '' : ' disabled') + '><span class="mode-title">Quick 10</span>' +
+      '<span class="mode-desc">Ten mixed questions. The normal daily session.</span>' +
+      '<span class="mode-count">' + examLabel + ' · ' + levelText + ' · ' +
+      Math.min(10, all) + ' of ' + all + ' available</span></button>' +
+      '<button type="button" class="mode-card daily-card" style="--card-accent:#8ec9e8" data-action="start" data-mode="missed"' +
+      (missed ? '' : ' disabled') + '><span class="mode-title">Retry Missed</span>' +
+      '<span class="mode-desc">Only questions you have missed. Get one right and it leaves the list. ' +
+      'Always includes everything you have missed, whatever the filters say.</span>' +
+      '<span class="mode-count">' + (missed ? missed + (missed === 1 ? ' question' : ' questions') : 'Nothing missed right now') +
+      '</span></button></section>';
+    html += '<section class="hero"><div class="hero-copy">' +
       '<p class="eyebrow">TEAS and HESI Study Guide</p>' +
       '<h1>TEAS first, one quiet section at a time.</h1>' +
       '<p class="muted">Original practice for the ATI TEAS and the Elsevier HESI Admission Assessment, ' +
@@ -2106,11 +2125,9 @@
       '<p class="small muted">The exam and level filters shape the rounds below except Retry Missed, which always ' +
       'includes everything you have missed. For the real section structure, use TEAS or HESI above.</p>' +
       '<div class="mode-grid">' +
-      modeCard('quick', 'Quick 10', 'Ten mixed questions. The normal daily session.', Math.min(10, all), '#f3e5cb') +
       modeCard('diagnostic', 'Diagnostic', 'Up to 30 questions balanced across categories, with results by category so you can see what to study next.',
                Math.min(30, poolForMode(DATA, 'full', null, [], 'all', examFilter).length), '#8fe0bd') +
       modeCard('full', 'Full Bank', 'Every question at this filter, shuffled. A long morning.', all, '#ff9a82') +
-      modeCard('missed', 'Retry Missed', 'Only questions you have missed. Get one right and it leaves the list.', missed, '#8ec9e8') +
       (DATA.flashcards.length
         ? '<button type="button" class="mode-card" style="--card-accent:#9ad6c9" data-action="nav" data-screen="cards">' +
           '<span class="mode-title">Flashcards</span><span class="mode-desc">The same material as flip cards. Mark what you know and what you are still learning.</span>' +
@@ -2309,10 +2326,18 @@
       plan: plan, planIndex: 0, timedNote: timedNote, expired: false, expiredSections: [],
       deadline: plan.length ? Date.now() + plan[0].seconds * 1000 : 0, pausedMs: null,
       removed: [], crossed: [], eliminationUsed: false, message: '',
-      xpEarned: 0, coinsEarned: 0, earned: [], finished: false
+      xpEarned: 0, coinsEarned: 0, earned: [], finished: false,
+      openDetails: {}
     };
     screen = 'quiz';
     render();
+    /* A fresh start begins at the top of the round (Round 6, T3):
+       scroll to the top and put focus on the question. Tab-switch
+       restoration in go() is a different path and stays untouched. */
+    scrollByScreen.quiz = 0;
+    root.scrollTo(0, 0);
+    var firstQ = document.querySelector('.question');
+    if (firstQ) { firstQ.setAttribute('tabindex', '-1'); firstQ.focus({ preventScroll: true }); }
   }
   /* Section clocks. Expiry never records an answer the student did
      not give: unanswered questions simply stay unanswered in the
@@ -2415,24 +2440,38 @@
   function answerTeaching(entry) {
     var item = entry.item, chosenOriginal = entry.order[quiz.chosen];
     var correct = chosenOriginal === item.answer;
+    var correctLetter = 'ABCD'[entry.order.indexOf(item.answer)];
     var html = '<div class="teaching ' + (correct ? 'good' : 'bad') + '" aria-live="polite">' +
-      '<h3>' + (correct ? 'Correct' : 'Not quite') + '</h3>';
+      '<h3 tabindex="-1">' + (correct ? 'Correct' : 'Not quite') + '</h3>';
+    /* Each reason sits with the answer it belongs to, letter and text,
+       inside the panel (Round 6, T2): comparing a reason to its answer
+       never means scrolling back up to the choice rows. */
     if (!correct) {
       var reason = wrongReasonFor(item, chosenOriginal);
-      html += '<p><strong>Why your answer is wrong:</strong> ' +
-        (reason ? terms(reason) : 'It does not fit what this question asks.') + '</p>';
+      html += '<p class="teach-pair"><strong class="teach-answer">Your answer · ' +
+        'ABCD'[quiz.chosen] + ' — ' + terms(item.choices[chosenOriginal]) + '</strong>' +
+        '<span class="teach-why"><strong>Why your answer is wrong:</strong> ' +
+        (reason ? terms(reason) : 'It does not fit what this question asks.') + '</span></p>';
     }
-    html += '<p><strong>Why the correct answer is right:</strong> ' + terms(item.why) + '</p>';
+    html += '<p class="teach-pair"><strong class="teach-answer">' +
+      (correct ? 'Your answer' : 'Correct answer') + ' · ' + correctLetter + ' — ' +
+      terms(item.choices[item.answer]) + '</strong>' +
+      '<span class="teach-why"><strong>Why the correct answer is right:</strong> ' +
+      terms(item.why) + '</span></p>';
     if (item.solution)
       html += correct
-        ? '<details class="worked-details"><summary>See the full worked solution</summary>' +
+        ? '<details class="worked-details"' +
+          (quiz.openDetails[item.id + ':worked'] ? ' open' : '') +
+          '><summary>See the full worked solution</summary>' +
           workedSolution(entry) + '</details>'
         : '<h4 class="worked-title">Full worked solution, step by step</h4>' + workedSolution(entry);
     var others = item.solution ? [] : entry.order.filter(function (orig) {
       return orig !== item.answer && orig !== chosenOriginal && wrongReasonFor(item, orig);
     });
     if (others.length) {
-      html += '<details class="others"><summary>Why the other choices are wrong</summary><ul>';
+      html += '<details class="others"' +
+        (quiz.openDetails[item.id + ':others'] ? ' open' : '') +
+        '><summary>Why the other choices are wrong</summary><ul>';
       others.forEach(function (orig) {
         html += '<li><strong>' + terms(item.choices[orig]) + ':</strong> ' + terms(wrongReasonFor(item, orig)) + '</li>';
       });
@@ -2563,6 +2602,17 @@
     quiz.coinsEarned += quiz.result.coins;
     quiz.earned = quiz.earned.concat(quiz.result.earned);
     persist(); render();
+    /* Land on the verdict, not past the teaching (Round 6, T2): focus
+       the panel heading without scrolling, then nudge only if the
+       sticky header would cover it. Second Chance returned above, so
+       this never runs before a recorded final answer. */
+    var verdict = document.querySelector('.teaching h3');
+    if (verdict) {
+      verdict.focus({ preventScroll: true });
+      var header = document.querySelector('.site-header');
+      var hh = header ? header.offsetHeight : 0, vTop = verdict.getBoundingClientRect().top;
+      if (vTop < hh + 12) root.scrollBy(0, vTop - hh - 12);
+    }
     playSound(answerSound(correct, quiz.result));
     if (correct) celebrate();
   }
@@ -2662,7 +2712,20 @@
     fc.index = Math.max(0, Math.min(fc.index, Math.max(0, deck.length - 1)));
     return deck;
   }
+  /* A long card face scrolls inside itself; that inner scroll is part
+     of the reader's place (Round 6, Astra's closing note), remembered
+     per card and face and restored after any rebuild. */
+  function captureFaceScroll() {
+    if (screen !== 'cards') return;
+    var deck = fcDeck(), card = deck[fc.index];
+    if (!card) return;
+    var front = document.querySelector('.flashcard-front');
+    var back = document.querySelector('.flashcard-back');
+    if (front) fc.faceScroll[card.id + ':front'] = front.scrollTop;
+    if (back) fc.faceScroll[card.id + ':back'] = back.scrollTop;
+  }
   function fcMove(step) {
+    captureFaceScroll();
     var deck = fcDeck();
     if (!deck.length) return;
     fc.index = (fc.index + step + deck.length) % deck.length;
@@ -2673,13 +2736,13 @@
     var deck = fcDeck();
     var overall = cardStats(DATA.flashcards, save.cardMarks);
     var inFilter = cardStats(filterFlashcards(DATA.flashcards, save.cardMarks,
-      { category: fc.category, level: fc.level }), save.cardMarks);
+      { category: fc.category, level: fc.level, exam: fc.exam }), save.cardMarks);
     var html = '<p class="eyebrow">Flashcards</p><h1>The material, as cards.</h1>' +
       '<p class="muted">Tap a card to flip it. Dotted words open their definition without flipping. ' +
       'Keyboard: space flips, arrow keys move, K marks Know it, L marks Still learning.</p>' +
       '<p class="fc-stats"><strong>' + overall.known + ' known</strong> · ' + overall.learning +
       ' still learning · ' + overall.unmarked + ' unmarked, of ' + overall.total + ' cards' +
-      (fc.category !== 'all' || fc.level !== 'all'
+      (fc.category !== 'all' || fc.level !== 'all' || fc.exam !== 'both'
         ? ' <span class="muted">(this filter: ' + inFilter.known + ' known, ' + inFilter.learning +
           ' still learning, ' + inFilter.unmarked + ' unmarked)</span>' : '') + '</p>' +
       '<div class="fc-filters"><label>Category <select id="fc-category">' +
@@ -2755,6 +2818,13 @@
     });
     var card = document.getElementById('flashcard');
     if (!card) return;
+    var deck = fcDeck(), currentCard = deck[fc.index];
+    if (currentCard) {
+      var front = card.querySelector('.flashcard-front');
+      var back = card.querySelector('.flashcard-back');
+      if (front) front.scrollTop = fc.faceScroll[currentCard.id + ':front'] || 0;
+      if (back) back.scrollTop = fc.faceScroll[currentCard.id + ':back'] || 0;
+    }
     var startX = null;
     card.addEventListener('pointerdown', function (e) { startX = e.clientX; });
     card.addEventListener('pointerup', function (e) {
@@ -3074,7 +3144,8 @@
         }).join('') + '</div>';
     } else if (d.type === 'numeric') {
       html += '<label class="td-numeric">Your answer <input id="td-value" type="text" inputmode="decimal" ' +
-        'aria-label="Type the numeric answer" autocomplete="off"' + (td.checked !== null ? ' disabled' : '') +
+        'aria-label="Type the numeric answer" autocomplete="off" value="' + esc(td.draft || '') + '"' +
+        (td.checked !== null ? ' disabled' : '') +
         '> ' + esc(d.unit || '') + '</label>';
     } else if (d.type === 'ordered') {
       html += '<p class="small muted">Tap the items in order. Tap Clear to start the sequence over.</p><div class="choices">' +
@@ -3090,21 +3161,35 @@
         return '<button type="button" class="td-marker' + (td.hot === i ? ' td-on' : '') +
           (td.checked !== null && d.correct === i ? ' td-right' : '') +
           '" style="left:' + m[0] + '%;top:' + m[1] + '%" data-action="td-hot" data-index="' + i +
-          '" aria-label="Marker ' + (i + 1) + '" aria-pressed="' + (td.hot === i) + '"' +
+          '" aria-label="Marker ' + (i + 1) +
+          (td.checked !== null && d.names ? ': ' + d.names[i] : '') +
+          '" aria-pressed="' + (td.hot === i) + '"' +
           (td.checked !== null ? ' disabled' : '') + '>' + (i + 1) + '</button>';
       }).join('') + '</div><p class="small muted">Unlabelled on purpose, like the real hot spot. The explanation names every marker after you check.</p>';
+      /* After Check only, a numbered key pairs each marker number with
+         its name (Round 6, T4 part 1), so the review names what the
+         numbers were without anything leaking before the answer. The
+         names carry tappable definitions like everywhere else. */
+      if (td.checked !== null && d.names) {
+        html += '<ol class="td-key">' + d.markers.map(function (m, i) {
+          return '<li>' + terms(d.names[i]) +
+            (i === d.correct ? ' · <span class="td-key-flag">Correct</span>' : '') +
+            (i !== d.correct && td.hot === i ? ' · <span class="td-key-flag">Your pick</span>' : '') +
+            '</li>';
+        }).join('') + '</ol>';
+      }
     }
     if (td.checked === null) {
       html += '<button type="button" class="btn btn-primary btn-wide" data-action="td-check">Check answer</button>';
     } else {
       html += '<p class="notice" aria-live="polite"><strong>' + (td.checked ? 'Correct.' : 'Not quite.') +
-        '</strong> ' + esc(d.why) + '</p>' +
+        '</strong> ' + terms(d.why) + '</p>' +
         '<button type="button" class="btn btn-primary btn-wide" data-action="td-next">' +
         (td.i + 1 >= drills.length ? 'See results' : 'Next drill') + '</button>';
     }
     return html + '</article>';
   }
-  function tdResetItem() { td.sel = []; td.order = []; td.hot = -1; td.checked = null; }
+  function tdResetItem() { td.sel = []; td.order = []; td.hot = -1; td.draft = ''; td.checked = null; }
 
   function render() {
     applyTheme();
@@ -3139,6 +3224,7 @@
      still runs normally while the quiz is on screen. */
   var scrollByScreen = {}, practiceScreen = 'home';
   function go(next, force) {
+    captureFaceScroll();
     scrollByScreen[screen] = root.scrollY || 0;
     if (['home','quiz','results','exam','types'].indexOf(screen) >= 0) practiceScreen = screen;
     if (force) practiceScreen = next;
@@ -3174,10 +3260,11 @@
   function closeTerm() {
     document.getElementById('term-panel').hidden = true;
     document.getElementById('term-scrim').hidden = true;
-    if (lastTermFocus && document.contains(lastTermFocus)) lastTermFocus.focus();
+    if (lastTermFocus && document.contains(lastTermFocus)) lastTermFocus.focus({ preventScroll: true });
     lastTermFocus = null;
   }
   function fcMark(mark) {
+    captureFaceScroll();
     var deck = fcDeck();
     if (!deck.length) return;
     var card = deck[fc.index];
@@ -3346,7 +3433,7 @@
       if (td.i >= (root.TEAS_TYPE_DRILLS || []).length) td.done = true;
       render(); if (td.done) playSound('finish');
     }
-    else if (action === 'td-restart') { td = { i: 0, sel: [], order: [], hot: -1, checked: null, score: 0, done: false }; render(); }
+    else if (action === 'td-restart') { td = { i: 0, sel: [], order: [], hot: -1, draft: '', checked: null, score: 0, done: false }; render(); }
     else if (action === 'reset') {
       if (!root.confirm('Erase all progress for this quiz on this device? A backup code can restore it later.')) return;
       save = defaultSave(); quiz = null; lastRound = null; persist(); go('home');
@@ -3356,6 +3443,10 @@
      no full render, so the drag (and keyboard focus) is never broken.
      Every step saves, so a closed tab mid-drag keeps the student shown. */
   document.addEventListener('input', function (e) {
+    /* The typed numeric drill answer is draft state, kept on td as it
+       is typed, so a re-render (Check) or a tab detour restores it
+       exactly instead of rebuilding an empty field (Round 6, T1). */
+    if (e.target && e.target.id === 'td-value') { td.draft = e.target.value; return; }
     var key = e.target && e.target.dataset && e.target.dataset.appearanceSlider;
     if (!key || !setAppearance(save, key, Number(e.target.value)).ok) return;
     persist();
@@ -3368,8 +3459,26 @@
     if (shopArt) shopArt.innerHTML =
       characterSVG(save.equipped, { uid: 'shop', appearance: save.appearance });
   });
+  /* Disclosure state is place, too (Round 6, N3 family): an expanded
+     worked solution or other-choices panel on the quiz screen is
+     remembered per question, so a re-render or a tab detour reopens it
+     exactly as it was left. The toggle event does not bubble, so this
+     listens in the capture phase. */
+  document.addEventListener('toggle', function (e) {
+    var t = e.target;
+    if (!t || !t.classList || screen !== 'quiz' || !quiz || !quiz.answered) return;
+    var entry = current();
+    if (!entry) return;
+    if (t.classList.contains('worked-details')) quiz.openDetails[entry.item.id + ':worked'] = t.open;
+    else if (t.classList.contains('others')) quiz.openDetails[entry.item.id + ':others'] = t.open;
+  }, true);
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') { closeTerm(); return; }
+    /* While a definition panel is open, card shortcuts stay out of the
+       way entirely (Round 6, N5 twin): arrows must not move the card
+       behind the panel and strand focus on the hidden close button. */
+    var termPanel = document.getElementById('term-panel');
+    if (termPanel && !termPanel.hidden) return;
     if (screen !== 'cards') return;
     var tag = (e.target && e.target.tagName) || '';
     if (tag === 'SELECT' || tag === 'TEXTAREA' || tag === 'INPUT') return;

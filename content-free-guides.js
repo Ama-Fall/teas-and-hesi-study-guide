@@ -607,9 +607,9 @@
       options:['Alveoli','Trachea','Bronchi','Nasal cavity'],
       correct:[3,1,2,0], why:'Nasal cavity, trachea, bronchi, then alveoli where exchange happens.' },
     { type:'hotspot', label:'Hot spot · Lungs', scene:'lungs', q:'Click the marker on the branching airways that carry air into the lungs.',
-      markers:[[50,12],[50,34],[24,58],[50,90]], correct:1, why:'Marker 2 is the branching bronchi. Marker 1 is the trachea, 3 is lung tissue, and 4 is the diaphragm.' },
+      markers:[[50,12],[50,34],[24,58],[50,90]], names:['Trachea','Bronchi','Lung tissue','Diaphragm'], correct:1, why:'Marker 2 is the branching bronchi. Marker 1 is the trachea, 3 is lung tissue, and 4 is the diaphragm.' },
     { type:'hotspot', label:'Hot spot · Cell', scene:'cell', q:'Click the marker on the cell boundary that controls what enters and leaves.',
-      markers:[[50,50],[82,24],[18,78],[50,8]], correct:3, why:'Marker 4 sits on the cell membrane. Marker 1 is the nucleus; the others are internal structures.' }
+      markers:[[50,50],[82,24],[18,78],[50,8]], names:['Nucleus','Mitochondrion','Cytoplasm','Cell membrane'], correct:3, why:'Marker 4 sits on the cell membrane. Marker 1 is the nucleus; the others are internal structures.' }
   ];
   g.TEAS_TYPE_DRILLS = (g.TEAS_TYPE_DRILLS || []).concat(drills);
 

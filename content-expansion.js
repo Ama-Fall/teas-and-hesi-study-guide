@@ -724,12 +724,12 @@
       options:['Small intestine','Esophagus','Large intestine','Stomach'],
       correct:[1,3,0,2], why:'Esophagus, stomach, small intestine where most absorption happens, then large intestine.' },
     { type:'hotspot', label:'Hot spot · Heart', scene:'heart', q:'Click the marker on the chamber that pumps oxygenated blood into the aorta. (Front view: the heart\'s left side is on your right.)',
-      markers:[[35,30],[65,30],[35,72],[65,72]], correct:3, why:'Marker 4 is the left ventricle, lower right as you look at it. Markers 1 and 2 are atria; marker 3 is the right ventricle, which pumps to the lungs.' },
+      markers:[[35,30],[65,30],[35,72],[65,72]], names:['Right atrium','Left atrium','Right ventricle','Left ventricle'], correct:3, why:'Marker 4 is the left ventricle, lower right as you look at it. Markers 1 and 2 are atria; marker 3 is the right ventricle, which pumps to the lungs.' },
     { type:'hotspot', label:'Hot spot · Cell', scene:'cell', q:'Click the marker on the structure that contains most of the cell\'s DNA.',
-      markers:[[50,50],[82,24],[18,78],[50,8]], correct:0, why:'Marker 1 is the nucleus at the center. The others sit on a mitochondrion, cytoplasm structures, and the membrane.' },
+      markers:[[50,50],[82,24],[18,78],[50,8]], names:['Nucleus','Mitochondrion','Cytoplasm','Cell membrane'], correct:0, why:'Marker 1 is the nucleus at the center. The others sit on a mitochondrion, cytoplasm structures, and the membrane.' },
     { type:'hotspot', label:'Hot spot · Lungs', scene:'lungs', q:'Click the marker on the muscle that drives quiet inhalation.',
-      markers:[[50,12],[50,34],[24,58],[50,90]], correct:3, why:'Marker 4 is the diaphragm below the lungs. Above it are the trachea, the branching bronchi, and lung tissue.' },
+      markers:[[50,12],[50,34],[24,58],[50,90]], names:['Trachea','Bronchi','Lung tissue','Diaphragm'], correct:3, why:'Marker 4 is the diaphragm below the lungs. Above it are the trachea, the branching bronchi, and lung tissue.' },
     { type:'hotspot', label:'Hot spot · Heart', scene:'heart', q:'Click the marker on the chamber that first receives oxygen-poor blood returning from the body.',
-      markers:[[35,30],[65,30],[35,72],[65,72]], correct:0, why:'Marker 1 is the right atrium. Blood then goes to the right ventricle, lungs, left atrium, and left ventricle.' }
+      markers:[[35,30],[65,30],[35,72],[65,72]], names:['Right atrium','Left atrium','Right ventricle','Left ventricle'], correct:0, why:'Marker 1 is the right atrium. Blood then goes to the right ventricle, lungs, left atrium, and left ventricle.' }
   ];
 })(typeof window !== 'undefined' ? window : globalThis);
