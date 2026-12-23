@@ -412,39 +412,27 @@
       ]
     },
     "math-11": {
-      "ask": "Divide 7.2 by 0.09. The number you are dividing by is a decimal smaller than 1, so the answer should come out larger than 7.2.",
-      "check": "Multiply back: 80 × 0.09 = 7.2, the number we started with.",
-      "remember": "Dividing by a decimal: move both decimal points the same number of places until the divisor is whole.",
-      "setup": "Multiply both numbers by 100: 7.2 ÷ 0.09 = 720 ÷ 9.",
-      "steps": [
-        "Look at the divisor, the number you are dividing by: 0.09 has two decimal places, so multiply both numbers by 100 to make it a whole number.",
-        "Multiply the divisor: 0.09 × 100 = 9.",
-        "Multiply the other number by the same 100: 7.2 × 100 = 720. This is allowed because scaling both numbers by the same amount does not change how many times one fits into the other.",
-        "Now divide the whole numbers: 720 ÷ 9 = 80, so the answer is 80."
-      ],
-      "verify": [
-        [
-          "0.09*100",
-          "9"
-        ],
-        [
-          "7.2*100",
-          "720"
-        ],
-        [
-          "720/9",
-          "80"
-        ],
-        [
-          "7.2/0.09",
-          "80"
-        ],
-        [
-          "80*0.09",
-          "7.2"
-        ]
-      ]
-    },
+  "ask": "What is 6.3 divided by 0.07?",
+  "setup": "6.3 ÷ 0.07 = 630 ÷ 7",
+  "steps": [
+    "Multiply both numbers by 100 so the divisor becomes a whole number: 6.3 × 100 = 630 and 0.07 × 100 = 7.",
+    "Now the problem is 630 ÷ 7.",
+    "Check 7 × 90 = 630, so the quotient is 90.",
+    "The answer is 90."
+  ],
+  "check": "90 × 0.07 = 6.3, the number we started with.",
+  "remember": "Move the decimal the same number of places in both numbers.",
+  "verify": [
+    [
+      "630/7",
+      "90"
+    ],
+    [
+      "90*0.07",
+      "6.3"
+    ]
+  ]
+},
     "math-12": {
       "ask": "Work out 6 + 3 × (8 − 5)², doing the parts in the agreed order instead of simply going left to right.",
       "check": "Work backward: 33 − 6 = 27, and 27 ÷ 3 = 9, which is 3², the squared parentheses.",
@@ -488,86 +476,49 @@
       ]
     },
     "math-13": {
-      "ask": "Multiply 2³ by 2⁴. Both powers have the same base, 2, which makes the exponents easy to combine.",
-      "check": "Work each power out on its own: 2³ = 8 and 2⁴ = 16, and 8 × 16 = 128, the same answer.",
-      "remember": "Same base and multiplying: keep the base and add the exponents.",
-      "setup": "2³ × 2⁴ = 2 raised to (3 + 4), because the base 2 is the same in both powers.",
-      "steps": [
-        "Add the exponents: 3 + 4 = 7, giving 2⁷. This is allowed because 2³ is three 2s multiplied and 2⁴ is four more 2s, which is seven 2s in all.",
-        "Start working out the power: 2⁴ = 2 × 2 × 2 × 2 = 16.",
-        "One more factor of 2: 2⁵ = 16 × 2 = 32.",
-        "One more factor of 2: 2⁶ = 32 × 2 = 64.",
-        "One more factor of 2: 2⁷ = 64 × 2 = 128, so the answer is 128."
-      ],
-      "verify": [
-        [
-          "3+4",
-          "7"
-        ],
-        [
-          "2*2*2*2",
-          "16"
-        ],
-        [
-          "16*2",
-          "32"
-        ],
-        [
-          "32*2",
-          "64"
-        ],
-        [
-          "64*2",
-          "128"
-        ],
-        [
-          "2**3*2**4",
-          "128"
-        ],
-        [
-          "8*16",
-          "128"
-        ]
-      ]
-    },
+  "ask": "Find 3² × 3³.",
+  "setup": "3^2 × 3^3 = 3^(2+3) = 3^5",
+  "steps": [
+    "The bases are the same, so add the exponents: 2 + 3 = 5.",
+    "Write the power out: 3^5 = 3 × 3 × 3 × 3 × 3.",
+    "Multiply in stages: 3 × 3 = 9, 9 × 3 = 27, 27 × 3 = 81.",
+    "81 × 3 = 243."
+  ],
+  "check": "243 ÷ 27 = 9, and 27 is 3^3 while 9 is 3^2, so the parts multiply back to 243.",
+  "remember": "Same base multiplied: add the exponents, never multiply them.",
+  "verify": [
+    [
+      "3*3*3*3*3",
+      "243"
+    ],
+    [
+      "243/27",
+      "9"
+    ]
+  ]
+},
     "math-14": {
-      "ask": "Work out √144 + 3². One part is a square root and the other is a square, and each is finished before adding.",
-      "check": "21 − 9 = 12, and 12² = 144, so 12 really is the square root of 144.",
-      "remember": "Finish the square root and the exponent first, then add or subtract.",
-      "setup": "√144 + 3² = 12 + 9, once the square root and the exponent are worked out.",
-      "steps": [
-        "The square root of 144 asks which number multiplied by itself gives 144: 12 × 12 = 144.",
-        "So √144 = 12. Squaring and taking a square root undo each other.",
-        "Work out the exponent part: 3² means 3 × 3 = 9.",
-        "Now add the two finished parts: 12 + 9 = 21, so the answer is 21."
-      ],
-      "verify": [
-        [
-          "12*12",
-          "144"
-        ],
-        [
-          "Math.sqrt(144)",
-          "12"
-        ],
-        [
-          "3*3",
-          "9"
-        ],
-        [
-          "12+9",
-          "21"
-        ],
-        [
-          "Math.sqrt(144)+3**2",
-          "21"
-        ],
-        [
-          "21-9",
-          "12"
-        ]
-      ]
-    },
+  "ask": "Evaluate √169 + 4².",
+  "setup": "√169 + 4 × 4",
+  "steps": [
+    "Find the square root first: 13 × 13 = 169, so √169 = 13.",
+    "Square the 4: 4² = 4 × 4 = 16.",
+    "Add the two parts: 13 + 16.",
+    "13 + 16 = 29."
+  ],
+  "check": "29 − 16 = 13, and 13² = 169, so both parts check out.",
+  "remember": "Roots and powers come before addition.",
+  "verify": [
+    [
+      "13+16",
+      "29"
+    ],
+    [
+      "13*13",
+      "169"
+    ]
+  ]
+},
     "math-15": {
       "ask": "Choose the best estimate of 19.8 × 4.1. An estimate is a close, easy answer, not the exact product.",
       "check": "The exact product is 19.8 × 4.1 = 81.18, which is only 1.18 away from the estimate of 80, so 80 is close.",
@@ -855,35 +806,27 @@
       ]
     },
     "math-23": {
-      "ask": "Find the value of the variable x in the equation x/4 + 3 = 11. Here x is the numerator and 4 is the denominator.",
-      "check": "Put 32 back in: 32 ÷ 4 = 8, and 8 + 3 = 11, which matches the original equation.",
-      "remember": "Remove the added number first, then multiply by the denominator under the variable.",
-      "setup": "Undo the + 3 first, then multiply by the denominator: x/4 + 3 − 3 = 11 − 3, then multiply both sides by 4.",
-      "steps": [
-        "Subtract 3 from both sides, because subtracting 3 undoes adding 3 and keeps the equation balanced: x/4 + 3 − 3 = 11 − 3.",
-        "Simplify the right side: 11 − 3 = 8, so x/4 = 8.",
-        "Multiply both sides by 4, because x is being divided by 4 and multiplication undoes that division: x/4 × 4 = 8 × 4.",
-        "Work out the multiplication: 8 × 4 = 32, so the answer is x = 32."
-      ],
-      "verify": [
-        [
-          "11-3",
-          "8"
-        ],
-        [
-          "8*4",
-          "32"
-        ],
-        [
-          "32/4",
-          "8"
-        ],
-        [
-          "32/4+3",
-          "11"
-        ]
-      ]
-    },
+  "ask": "Solve x/5 + 2 = 9.",
+  "setup": "x = 5 × (9 − 2)",
+  "steps": [
+    "Subtract 2 from both sides: x/5 = 9 − 2 = 7.",
+    "Multiply both sides by 5 to undo the division.",
+    "x = 7 × 5.",
+    "x = 35."
+  ],
+  "check": "35/5 + 2 = 7 + 2 = 9, the value we started with.",
+  "remember": "Undo the addition before undoing the division.",
+  "verify": [
+    [
+      "7*5",
+      "35"
+    ],
+    [
+      "35/5+2",
+      "9"
+    ]
+  ]
+},
     "math-24": {
       "ask": "Solve the inequality −2x < 14. The answer will describe many possible values of the variable x, not just one number.",
       "check": "Test x = 0, which is greater than −7: −2 × 0 = 0, and 0 < 14, so it works. At the boundary x = −7, −2 × (−7) = 14, which is not less than 14.",
@@ -1004,44 +947,27 @@
       ]
     },
     "math-28": {
-      "ask": "At the same strength, 250 units are in 5 mL. Find how many milliliters contain 375 units.",
-      "check": "The strength matches both ways: 250 units ÷ 5 mL = 50 units per mL, and 375 units ÷ 7.5 mL = 50 units per mL.",
-      "remember": "Same strength means equal ratios, so match the units, cross multiply, then divide.",
-      "setup": "Write a proportion with matching units in matching places: 250 units / 5 mL = 375 units / x mL.",
-      "steps": [
-        "Set up the proportion so units are in both numerators and milliliters are in both denominators: 250/5 = 375/x.",
-        "Cross multiply, which is allowed because the two ratios are equal: 250 × x = 5 × 375.",
-        "Work out the right side: 5 × 375 = 1,875, so 250x = 1,875.",
-        "Divide both sides by 250 to get the variable x by itself: x = 1,875 ÷ 250 = 7.5.",
-        "Keep the unit from the denominator of the ratio, so the answer is 7.5 mL."
-      ],
-      "verify": [
-        [
-          "5*375",
-          "1875"
-        ],
-        [
-          "1875/250",
-          "7.5"
-        ],
-        [
-          "250/5",
-          "50"
-        ],
-        [
-          "375/7.5",
-          "50"
-        ],
-        [
-          "375/250",
-          "1.5"
-        ],
-        [
-          "5*1.5",
-          "7.5"
-        ]
-      ]
-    },
+  "ask": "Five liters of paint cover 60 m². At this rate, what volume covers 75 m²?",
+  "setup": "5 × 75/60",
+  "steps": [
+    "Find the rate: 60 ÷ 5 = 12 m² covered per liter.",
+    "Divide the new area by that rate: 75 ÷ 12.",
+    "75 ÷ 12 = 6.25.",
+    "So the volume needed is 6.25 L."
+  ],
+  "check": "6.25 × 12 = 75 m², the target area.",
+  "remember": "More area needs more paint; keep the ratio pointing the same way.",
+  "verify": [
+    [
+      "75/12",
+      "6.25"
+    ],
+    [
+      "6.25*12",
+      "75"
+    ]
+  ]
+},
     "math-29": {
       "ask": "Convert 2.4 liters into milliliters.",
       "check": "Go backward: 2,400 mL ÷ 1,000 mL per L = 2.4 L, the amount you started with.",
@@ -1340,40 +1266,23 @@
       ]
     },
     "math-37": {
-      "ask": "Find the median, the middle value, of 4, 8, 3, 11, 8, and 15.",
-      "check": "In the sorted list, 3 values are at or below the first 8 and 3 values are at or above the second 8, so 8 really is the center. The repeat of 8 still counts as two separate values.",
-      "remember": "Sort first, then take the middle value, or the average of the two middle values if the count is even.",
-      "setup": "Sort first: 3, 4, 8, 8, 11, 15. With 6 values, the median is the average of the two middle values.",
-      "steps": [
-        "Sort the values from smallest to largest, because the median is about position in order: 3, 4, 8, 8, 11, 15.",
-        "Count the values. There are 6, an even count, so there is no single middle value.",
-        "Find the two middle positions: 6 ÷ 2 = 3, so the middle pair is the 3rd value and the next one, the 4th value.",
-        "Read those two values off the sorted list. The 3rd is 8 and the 4th is 8.",
-        "Average the pair, which is what you do whenever the count is even: (8 + 8) ÷ 2 = 16 ÷ 2 = 8, so the answer is a median of 8."
-      ],
-      "verify": [
-        [
-          "6/2",
-          "3"
-        ],
-        [
-          "3+1",
-          "4"
-        ],
-        [
-          "8+8",
-          "16"
-        ],
-        [
-          "16/2",
-          "8"
-        ],
-        [
-          "(8+8)/2",
-          "8"
-        ]
-      ]
-    },
+  "ask": "Find the median of 9, 2, 16, 4, 7 and 10.",
+  "setup": "(7 + 9) / 2",
+  "steps": [
+    "Sort the values first: 2, 4, 7, 9, 10, 16.",
+    "There are six values, so the median is the average of the 3rd and 4th values.",
+    "The middle pair is 7 and 9.",
+    "(7 + 9) / 2 = 16 / 2 = 8."
+  ],
+  "check": "In the sorted list, three values sit below 8 and three sit above it.",
+  "remember": "Sort first; with an even count, average the middle pair.",
+  "verify": [
+    [
+      "(7+9)/2",
+      "8"
+    ]
+  ]
+},
     "math-38": {
       "ask": "Find the mode, the value that appears most often, in 4, 6, 6, 9, 11, 6, 15, and 18.",
       "check": "The counts add back up to the whole list: 3 sixes + 5 single values = 8 values, and the list has 8 numbers.",
@@ -1436,51 +1345,31 @@
       ]
     },
     "math-40": {
-      "ask": "A value of 100 is added to numbers that are all near 10. Decide which measure moves the most: the mean, the median, the mode, or the minimum.",
-      "check": "The outlier added 100 to a total of 51, almost tripling it to 151, so the mean had to jump. The middle of the sorted list barely shifted, from 10 to 10.5.",
-      "remember": "An outlier pulls the mean the most, because the mean is the only measure that uses every value in its total.",
-      "setup": "Example only, since the question gives no full data set: use 8, 10, 10, 11, 12, then add the outlier 100 and compare each measure before and after.",
-      "steps": [
-        "Example only: before the outlier, the values 8, 10, 10, 11, 12 add up to 8 + 10 + 10 + 11 + 12 = 51.",
-        "Before the outlier, the mean is 51 ÷ 5 = 10.2, the median is the middle value 10, the mode is 10, and the minimum is 8.",
-        "Add the outlier 100. The new total is 51 + 100 = 151 and there are now 6 values.",
-        "The new mean is 151 ÷ 6, which is about 25.17, because the mean puts every value, including the 100, into its total.",
-        "So the mean moved by about 25.17 − 10.2 = 14.97, a very large jump.",
-        "The sorted list is now 8, 10, 10, 11, 12, 100, so the median is (10 + 11) ÷ 2 = 10.5. It moved only 0.5, because the median cares about position, not size.",
-        "The mode is still 10, since 10 is still the only repeat, and the minimum is still 8, since adding a large value cannot change the smallest one.",
-        "The mean moved about 14.97 while the others moved 0.5 or not at all, so the answer is the mean."
-      ],
-      "verify": [
-        [
-          "8+10+10+11+12",
-          "51"
-        ],
-        [
-          "51/5",
-          "10.2"
-        ],
-        [
-          "51+100",
-          "151"
-        ],
-        [
-          "151/6-51/5",
-          "449/30"
-        ],
-        [
-          "(10+11)/2",
-          "10.5"
-        ],
-        [
-          "10.5-10",
-          "0.5"
-        ],
-        [
-          "5+1",
-          "6"
-        ]
-      ]
-    },
+  "ask": "The set 8, 9, 10, 10, 13 gains a value of 40. How much does the mean increase?",
+  "setup": "90/6 − 50/5",
+  "steps": [
+    "Old total: 8 + 9 + 10 + 10 + 13 = 50, so the old mean is 50 / 5 = 10.",
+    "New total: 50 + 40 = 90, now across 6 values.",
+    "New mean: 90 / 6 = 15.",
+    "Increase: 15 − 10 = 5."
+  ],
+  "check": "15 × 6 = 90, the new total.",
+  "remember": "A new value changes both the total and the count.",
+  "verify": [
+    [
+      "50/5",
+      "10"
+    ],
+    [
+      "90/6",
+      "15"
+    ],
+    [
+      "15-10",
+      "5"
+    ]
+  ]
+},
     "math-41": {
       "ask": "Find how many more visitors came on Thursday than on Monday. “How many more” asks for the difference between those two days only.",
       "check": "Start with Monday and add the difference: 12 + 9 = 21, which is Thursday’s count.",
@@ -1927,36 +1816,27 @@
       ]
     },
     "math-53": {
-      "ask": "Turn the Roman numeral XCIV into an ordinary number. Read it in pairs, because a smaller letter before a larger one means subtract.",
-      "check": "94 splits into 90 + 4, which is XC + IV, exactly the letters given.",
-      "remember": "Smaller before larger means subtract; smaller after larger means add.",
-      "setup": "X = 10, C = 100, I = 1, V = 5; XCIV splits into XC and IV",
-      "steps": [
-        "First letter X = 10. It sits before C = 100, and 10 is smaller than 100.",
-        "A smaller numeral before a larger one is subtracted, so XC = 100 − 10 = 90.",
-        "Next, I = 1 sits before V = 5, and 1 is smaller than 5.",
-        "So IV = 5 − 1 = 4.",
-        "Add the two finished pairs: 90 + 4 = 94. The answer is 94."
-      ],
-      "verify": [
-        [
-          "100-10",
-          "90"
-        ],
-        [
-          "5-1",
-          "4"
-        ],
-        [
-          "90+4",
-          "94"
-        ],
-        [
-          "94-4",
-          "90"
-        ]
-      ]
-    },
+  "ask": "What value does XLIX represent?",
+  "setup": "XL + IX = 40 + 9",
+  "steps": [
+    "Read the numeral in pairs from the left: XL and IX.",
+    "XL is subtractive: 50 − 10 = 40.",
+    "IX is subtractive: 10 − 1 = 9.",
+    "40 + 9 = 49."
+  ],
+  "check": "49 written back in Roman numerals is XLIX: 40 plus 9.",
+  "remember": "A smaller numeral placed before a bigger one subtracts.",
+  "verify": [
+    [
+      "40+9",
+      "49"
+    ],
+    [
+      "50-10",
+      "40"
+    ]
+  ]
+},
     "math-54": {
       "ask": "Write 247 as a Roman numeral. Build it one place at a time: hundreds, then tens, then ones.",
       "check": "Read it back: CC = 200, XL = 40, VII = 7, and 200 + 40 + 7 = 247.",
@@ -1989,32 +1869,27 @@
       ]
     },
     "math-55": {
-      "ask": "Write 8:45 p.m. in military time, the 24-hour clock used in health care. Military time uses four digits and no colon.",
-      "check": "Go backward: 20 − 12 = 8, and the minutes are still 45, so 2045 is 8:45 p.m.",
-      "remember": "For p.m. military time, add 12 to the hour and keep the minutes.",
-      "setup": "Afternoon or evening hour in military time = 8 + 12 = 20; minutes stay 45",
-      "steps": [
-        "Notice it is p.m., so it is after noon and the hour needs 12 added.",
-        "Add 12 to the hour only: 8 + 12 = 20. This works because the 24-hour clock keeps counting past 12 instead of starting over.",
-        "Leave the minutes alone: they are still 45 minutes past the hour.",
-        "Write the two hour digits and then the two minute digits, with no colon: 20 and 45 make 2045.",
-        "The answer is 2045."
-      ],
-      "verify": [
-        [
-          "8+12",
-          "20"
-        ],
-        [
-          "20-12",
-          "8"
-        ],
-        [
-          "12+8",
-          "20"
-        ]
-      ]
-    },
+  "ask": "Which two four-digit times represent 12:20 p.m. and 12:20 a.m., in that order?",
+  "setup": "12 × 100 + 20 for p.m.; the a.m. midnight hour is 00",
+  "steps": [
+    "Military time runs from 0000 to 2359 and drops the a.m. and p.m. labels.",
+    "Noon is hour 12, so 12:20 p.m. keeps the 12: 1220.",
+    "Midnight is hour 00, so 12:20 a.m. becomes 0020.",
+    "In order, the pair is 1220 and 0020."
+  ],
+  "check": "1220 falls just after midday and 0020 just after midnight, matching p.m. then a.m.",
+  "remember": "Midnight is hour 00; noon stays hour 12.",
+  "verify": [
+    [
+      "12*100+20",
+      "1220"
+    ],
+    [
+      "1220-20",
+      "1200"
+    ]
+  ]
+},
     "biology-17": {
       "ask": "Find the chance that one baby from two Aa parents has the aa genotype. Each parent can pass on either allele, A or a.",
       "check": "The boxes add up: 1 AA + 2 Aa + 1 aa = 4 boxes, and 25% of 4 boxes is 1 box.",
@@ -2342,6 +2217,173 @@
         [
           "10/2",
           "5"
+        ]
+      ]
+    }
+,
+    "astra-teas-07": {
+      "ask": "A supply room starts with 240 labels. Staff use 25% of them, then receive a shipment equal to 20% of the remaining stock. How many labels are now on hand?",
+      "setup": "240 × (1 − 0.25) × (1 + 0.20)",
+      "steps": [
+        "Find what remains after use: 25% of 240 is 60, and 240 − 60 = 180.",
+        "The shipment is 20% of the remaining 180, not of the original 240.",
+        "20% of 180 is 36.",
+        "Add it on: 180 + 36 = 216."
+      ],
+      "check": "216 − 36 = 180, the stock after use, and 180 is 75% of 240.",
+      "remember": "Successive percents apply to the new amount each time, never both to the start.",
+      "verify": [
+        [
+          "240-60",
+          "180"
+        ],
+        [
+          "180+36",
+          "216"
+        ],
+        [
+          "240*0.75",
+          "180"
+        ]
+      ]
+    },
+    "astra-teas-08": {
+      "ask": "A dispenser fills 18 bottles with 250 mL each in 3 minutes 45 seconds. At a steady rate, how many liters does it dispense per minute?",
+      "setup": "(18 × 250 / 1000) / (3 + 45/60)",
+      "steps": [
+        "Total volume in milliliters: 18 × 250 = 4500 mL.",
+        "Convert to liters: 4500 / 1000 = 4.5 L.",
+        "Convert the time: 45 seconds is 45/60 = 0.75 of a minute, so 3.75 minutes.",
+        "Divide: 4.5 / 3.75 = 1.20 L/min."
+      ],
+      "check": "1.20 × 3.75 = 4.5 L, the total dispensed.",
+      "remember": "Convert seconds to a fraction of a minute, not to hundredths.",
+      "verify": [
+        [
+          "18*250/1000",
+          "4.5"
+        ],
+        [
+          "4.5/3.75",
+          "1.2"
+        ]
+      ]
+    },
+    "astra-teas-09": {
+      "ask": "One class of 12 students averaged 80 on a quiz. A second class of 18 students averaged 90. What was the combined mean?",
+      "setup": "(12 × 80 + 18 × 90) / (12 + 18)",
+      "steps": [
+        "Turn each mean back into a total: 12 × 80 = 960 points.",
+        "Second class total: 18 × 90 = 1620 points.",
+        "Add the totals and the students: 960 + 1620 = 2580 points over 30 students.",
+        "2580 / 30 = 86."
+      ],
+      "check": "86 × 30 = 2580, the combined point total.",
+      "remember": "Weight each mean by how many students earned it.",
+      "verify": [
+        [
+          "12*80+18*90",
+          "2580"
+        ],
+        [
+          "2580/30",
+          "86"
+        ]
+      ]
+    },
+    "astra-teas-10": {
+      "ask": "Plan L charges $18 plus $2 per visit. Plan M charges $6 plus $5 per visit. What is the smallest whole number of visits for which L costs less than M?",
+      "setup": "18 + 2v < 6 + 5v",
+      "steps": [
+        "Set the costs equal to find the break-even point: 18 + 2v = 6 + 5v.",
+        "Solve: 12 = 3v, so v = 4 visits, where both plans cost $26.",
+        "Equal is not less, so test the next whole number, 5 visits.",
+        "At 5 visits L costs 18 + 2 × 5 = $28 and M costs 6 + 5 × 5 = $31, so L is cheaper at 5 visits."
+      ],
+      "check": "At 4 visits both cost $26, confirming 4 is only the tie, not the answer.",
+      "remember": "Break-even is a tie; 'less than' needs the next whole step past it.",
+      "verify": [
+        [
+          "18+2*5",
+          "28"
+        ],
+        [
+          "6+5*5",
+          "31"
+        ],
+        [
+          "18+2*4",
+          "26"
+        ]
+      ]
+    },
+    "astra-teas-11": {
+      "ask": "A floor plan uses 1 cm for every 2 m. A rectangular room measures 4.5 cm by 3 cm on the plan. What is the actual floor area?",
+      "setup": "(4.5 × 2) × (3 × 2)",
+      "steps": [
+        "Scale the length: 4.5 × 2 = 9 m.",
+        "Scale the width: 3 × 2 = 6 m.",
+        "Multiply the real sides: 9 × 6.",
+        "9 × 6 = 54 m²."
+      ],
+      "check": "54 / 6 = 9 m, the scaled length.",
+      "remember": "Scale every side before multiplying; area scales by the square of the scale factor.",
+      "verify": [
+        [
+          "9*6",
+          "54"
+        ],
+        [
+          "4.5*2",
+          "9"
+        ]
+      ]
+    },
+    "astra-teas-12": {
+      "ask": "A drawer contains five blue and three gray folders. Two are chosen at random without replacement. What is the probability that both are gray?",
+      "setup": "(3/8) × (2/7)",
+      "steps": [
+        "First draw: 3 gray out of 8 folders, so the chance is 3/8.",
+        "The folder is not replaced, leaving 2 gray out of 7.",
+        "Second chance: 2/7.",
+        "Multiply: (3/8) × (2/7) = 6/56 = 3/28."
+      ],
+      "check": "6/56 simplifies by dividing top and bottom by 2, giving 3/28.",
+      "remember": "Without replacement, the second denominator and numerator both drop.",
+      "verify": [
+        [
+          "3*2",
+          "6"
+        ],
+        [
+          "8*7",
+          "56"
+        ]
+      ]
+    },
+    "astra-teas-13": {
+      "ask": "A display requires blue and white tiles in a 3 to 5 ratio. For 144 tiles total, the store sells white tiles in packs of eight. How many full packs of white tiles must be purchased?",
+      "setup": "144 × 5/8 = 90 white tiles; 90 / 8 rounds up",
+      "steps": [
+        "The ratio has 3 + 5 = 8 parts, and white is 5 of them.",
+        "White tiles needed: 144 × 5/8 = 90.",
+        "Divide by the pack size: 90 / 8 = 11.25 packs.",
+        "Part packs cannot be bought, so round up to 12 packs."
+      ],
+      "check": "12 packs hold 96 tiles, enough for the 90 needed; 11 packs hold only 88.",
+      "remember": "For supplies you must have enough of, always round the pack count up.",
+      "verify": [
+        [
+          "144*5/8",
+          "90"
+        ],
+        [
+          "12*8",
+          "96"
+        ],
+        [
+          "11*8",
+          "88"
         ]
       ]
     }

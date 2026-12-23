@@ -36,11 +36,11 @@
 
   /* ---- READING: passages, directions, charts, paired sources ---- */
   add(R('r01',KI,'Summary'),
-   "A city library tested three ways to cut late returns. Reminder texts two days before the due date reduced late items by 31 percent. Larger fines reduced them by 6 percent but also reduced new card sign-ups. A grace period changed almost nothing. The library kept the texts and dropped the larger fines.\n\nWhich statement best summarizes the passage?",
-   "Reminder texts worked best, so the library kept them and dropped larger fines",
-   ["Larger fines were the most effective tool the library tested that year","A grace period sharply reduced late returns across every library branch","New card sign-ups rose fastest when the fines were at their highest"],
-   "Texts cut late items most, and the library kept only that change.",
-   ["Fines cut late items by only 6 percent, far less than texts.","The passage says the grace period changed almost nothing.","Larger fines reduced sign-ups rather than raising them."]);
+   "A city library tested three ways to cut late returns. Reminder texts two days before the due date reduced late items by 31 percent. Larger fines reduced them by 6 percent but also reduced new card sign-ups. A grace period changed almost nothing. The library kept the texts and dropped the larger fines. Which summary accurately links the trial results to a decision?",
+   "The library retained texts after the largest reduction",
+   ["The library retained fines after a modest improvement", "The library dropped texts when sign-ups declined", "The library chose a grace period over a smaller fine"],
+   "Texts produced the 31% drop and were kept. Fines produced only 6% and were dropped. The fate of the grace period is unspecified.",
+   ["The larger fines were dropped, not retained, even though they gave a modest 6 percent improvement.", "The texts were kept, and it was the larger fines, not the texts, that coincided with declining new card sign-ups.", "The grace period changed almost nothing and was never chosen over a fine; the library kept the reminder texts."]);
   add(R('r02',KI,'Directions'),
    "DIRECTIONS: Shake the bottle for 10 seconds. Spray from 15 centimeters away. Wait 2 minutes, then wipe with a dry cloth. Do not use on unsealed wood. Repeat only if the surface is still sticky.\n\nAccording to the directions, when should the spray be applied a second time?",
    "Only if the surface remains sticky after wiping",
@@ -60,11 +60,11 @@
    "Steadying the reading is the step right before the final log entry.",
    ["Zeroing happened earlier, before the weight went on.","Clearing the pan was the very first step.","Recording is the final step itself, not the one before it."]);
   add(R('r05',KI,'Inference'),
-   "The bakery's owner began buying flour in smaller bags, even though the price per kilogram was higher. Spoilage dropped to nearly zero, and at the end of the quarter the bakery had spent less on flour overall.\n\nWhat can be inferred from the passage?",
-   "Wasted flour had been costing more than the bulk savings",
-   ["Smaller bags of flour always cost less per kilogram","The bakery stopped selling baked goods that quarter","Flour prices fell sharply at the end of the quarter"],
-   "Paying more per kilogram yet spending less means waste was the bigger cost.",
-   ["The passage says the smaller bags cost more per kilogram.","Nothing suggests sales stopped; spoilage is the subject.","No price drop is mentioned anywhere in the passage."]);
+   "A bakery put the same amount of flour into its products in two quarters. Smaller bags cost more per kilogram but reduced spoilage. Total spending fell. What accounts for the savings if these were the only changes?",
+   "The cost of waste avoided exceeded the price premium",
+   ["The price premium exceeded the value of avoided waste", "The bakery used less flour in its finished products", "The supplier cut the unit price for smaller bags"],
+   "Use stayed fixed and the unit cost rose. Spending can fall here only if the savings from buying less excess flour outweigh the premium.",
+   ["If the price premium had exceeded the value of the avoided waste, total spending would have risen, not fallen.", "The stem says the bakery put the same amount of flour into its products, so using less flour cannot explain the savings.", "The supplier did not cut the price; the smaller bags actually cost more per kilogram."]);
   add(R('r06',KI,'Locating information'),
    "NOTICE: The pool opens at 6 a.m. Lap lanes are reserved for adults until 9 a.m. Swim lessons run 9 to 11 a.m. on Tuesdays and Thursdays. The diving board closes whenever only one lifeguard is on duty.\n\nAccording to the notice, when is the diving board closed?",
    "Whenever only one lifeguard is on duty",
@@ -96,17 +96,17 @@
    "The narrator says I and reports only their own experience.",
    ["An outside observer would not say I chose.","Second person would be built around you.","No other character's thoughts are known."]);
   add(R('r11',CS,'Bias'),
-   "A flyer from a bottled-water company states that tap water is full of chemicals and that smart families protect themselves with its spring water. It lists no test results.\n\nWhich detail best shows bias in the flyer?",
-   "It attacks tap water without giving any test results",
-   ["It was printed and handed out to local families","It mentions that the company sells spring water","It uses the word families in its main headline"],
-   "A seller making unsupported claims against the alternative is biased.",
-   ["Printing a flyer is neutral by itself.","Naming the product is ordinary advertising.","One ordinary word does not show bias."]);
+   "A flyer from a bottled-water company states that tap water is full of chemicals and that smart families protect themselves with its spring water. It lists no test results. Which change would most directly remove the appeal to a reader’s self-image?",
+   "Delete the suggestion that smart families buy the brand",
+   ["Provide a table of independent laboratory measurements", "Identify the substances found in the local tap water", "Give the name of the spring that supplies the company"],
+   "Calling buyers smart ties the purchase to identity. Test results could add evidence while leaving that pressure intact.",
+   ["Adding laboratory measurements could add evidence, but it would leave the 'smart families' appeal to self-image in place.", "Naming the substances in tap water adds information but does nothing to remove the suggestion that smart families buy the brand.", "Naming the spring gives a source detail but leaves the 'smart families' pressure on the reader's self-image untouched."]);
   add(R('r12',IK,'Paired sources'),
-   "SOURCE A: A transit agency reports bus ridership rose 12 percent after fares were cut. SOURCE B: A rider survey the same year found most new riders cited the lower fare, while long-time riders complained buses were more crowded.\n\nWhich conclusion do both sources support?",
-   "The fare cut brought additional riders onto the buses",
-   ["Crowding caused the transit agency to raise fares","Long-time riders were the main source of growth","Ridership fell because the buses became crowded"],
-   "A shows ridership up; B's new riders credit the fare.",
-   ["Neither source mentions a fare increase.","Growth came from new riders, not long-time ones.","Ridership rose 12 percent rather than falling."]);
+   "A transit agency reports bus ridership rose 12 percent after fares were cut. A rider survey the same year found most new riders cited the lower fare, while long-time riders complained buses were more crowded. Which conclusion uses the counts and survey without overstating them?",
+   "Use rose, and many new riders credited the fare",
+   ["The fare change accounts for the full increase", "Returning riders made 12% more trips each", "The survey measured a 12% rise in crowding"],
+   "The agency measured total growth and the survey recorded reasons. Neither isolated the full effect of price.",
+   ["This overstates the evidence, because neither the counts nor the survey isolated the fare cut as the cause of the full 12 percent increase.", "The 12 percent was the growth in total ridership, not a per-rider increase in trips by returning riders.", "The survey did not measure crowding at 12 percent; the 12 percent figure was the rise in ridership."]);
   add(R('r13',IK,'Evaluating an argument'),
    "Our tutoring center must be the best in town: three of our students earned perfect scores this year. Enroll today.\n\nWhich information would best help evaluate this claim?",
    "How many students the center tutored in total",
@@ -132,11 +132,11 @@
    "Years of small repairs are why his fence stood.",
    ["The story credits attention, not old wood itself.","No punishment or spending lesson is stated.","Trust in neighbors is never the issue."]);
   add(R('r17',KI,'Select all that apply'),
-   "Which set is correct? LABEL: Store below 25 degrees Celsius. Keep away from sunlight. Shake well before use. Discard 30 days after opening.\n\nWhich set lists only instructions on the label?",
-   "Shake well; keep from sunlight; discard after 30 days",
-   ["Freeze after opening; shake well; use within a year","Keep in sunlight; store below 25 degrees; shake well","Discard after 30 days; refrigerate; never shake it"],
-   "All three items appear on the label exactly.",
-   ["Freezing and a year of use are not on the label.","The label says keep away from sunlight.","Refrigeration is not stated and shaking is required."]);
+   "A label reads “Below 25 °C. Shield from sunlight. Shake before use. Discard 30 days after first opening.” Which written reminder preserves all four directions?",
+   "Under 25 °C, shaded, shake, discard 30 days from opening",
+   ["Under 25 °C, shaded, stir, discard 30 days from opening", "Under 25 °C, shaded, shake, discard 30 days from purchase", "Up to 25 °C, shaded, shake, discard 30 days from opening"],
+   "Below excludes exactly 25 °C. The 30 days start with opening, and stirring changes the specified action.",
+   ["This changes the directed action from shaking to stirring, so it does not preserve all four directions.", "This starts the 30 days at purchase, but the label starts the count at first opening.", "Saying 'up to 25 °C' includes exactly 25 °C, while the label says below 25 °C, which excludes it."]);
   add(R('r18',IK,'Evidence'),
    "A school moved its start time 45 minutes later. First-period tardies fell by half, grades in first period rose slightly, and bus costs stayed the same. Some parents said mornings felt rushed at home.\n\nWhich evidence best supports keeping the later start?",
    "First-period tardies fell by half after the change",
@@ -151,20 +151,22 @@
    "The increase is $12, and 12 divided by the original 80 is 0.15.",
    ["That is the dollar increase, not the percent.","That divides by the new price instead of the original.","20 percent of 80 is 16, more than the $12 increase."]);
   add(M('m02',NA,'Equations','equation-balance','linear-equation'),
-   "Solve for x: 4x - 7 = 21",
-   "7",["3.5","5.5","28"],
-   "Add 7 to get 4x = 28, then divide by 4.",
-   ["That subtracts 7 instead of adding it.","That divides 21 by 4 and ignores the -7.","That stops at 4x without dividing."]);
+   "Solve 4x − 9 = 23.",
+   "8",
+   ["5.75", "3.5", "32"],
+   "Add 9 and divide 32 by 4. Ignoring the subtraction gives 23/4 = 5.75.",
+   ["This is 23 divided by 4, which ignores the −9 and never adds 9 back to both sides.", "This subtracts 9 from 23 instead of adding it, giving 14 divided by 4.", "This is only the intermediate step 23 + 9 = 32, before dividing by 4 to finish solving."]);
   add(M('m03',NA,'Proportions','equation-balance','proportion'),
    "A solution contains 3 grams of salt in 250 milliliters. How many grams of salt are in 1,000 milliliters of the same solution?",
    "12 grams",["9 grams","10 grams","15 grams"],
    "1,000 is four times 250, so the salt is 3 times 4.",
    ["That multiplies by three instead of four.","That adds instead of scaling the ratio.","That multiplies by five instead of four."]);
   add(M('m04',NA,'Fractions','fraction-bar','fraction-add-sub'),
-   "What is 7/10 - 1/4?",
-   "9/20",["6/20","3/10","11/20"],
-   "14/20 - 5/20 = 9/20.",
-   ["That subtracts numerators without common denominators.","1/4 is 5/20, not the amount this removes.","That adds part of the second fraction instead."]);
+   "Compute 4/5 − 1/3.",
+   "7/15",
+   ["17/15", "11/15", "3/15"],
+   "Use 12/15 − 5/15 = 7/15. The 11/15 error leaves the numerator of the second term unscaled.",
+   ["This adds the converted numerators 12 and 5 instead of subtracting them, giving 17/15.", "This leaves the second numerator unscaled as 1 instead of converting 1/3 to 5/15, giving 12/15 − 1/15.", "This subtracts the original numerators 4 − 1 to get 3 over 15, instead of using the converted numerators 12 and 5."]);
   add(M('m05',NA,'Ratios','fraction-bar','ratio-parts'),
    "A class has a ratio of 3 students with laptops to 2 without. If there are 35 students, how many have laptops?",
    "21",["14","20","24"],
@@ -176,10 +178,11 @@
    "Dividing by -3 flips the sign, giving x < -4.",
    ["That forgets to flip the sign when dividing by a negative.","12 divided by -3 is -4, not 4.","That misses both the negative and the flip."]);
   add(M('m07',NA,'Order of operations','equation-balance','order-of-operations'),
-   "What is 6 + 4 x 3^2 - 5?",
-   "37",["85","31","41"],
-   "3^2 is 9, 4 x 9 is 36, then 6 + 36 - 5 = 37.",
-   ["That adds 6 and 4 before multiplying.","That treats 3^2 as 6 instead of 9.","That forgets to subtract the 5 at the end."]);
+   "Evaluate 8 + 3 × 4² − 6.",
+   "50",
+   ["170", "26", "56"],
+   "Square first to get 16, then compute 8 + 48 − 6. The value 26 uses 4 × 2 in place of 4².",
+   ["This works strictly left to right, adding 8 + 3 before multiplying by 16, instead of doing the power and multiplication first.", "This replaces 4² with 4 × 2 = 8, so it computes 8 + 24 − 6 instead of using 16.", "This stops at 8 + 48 = 56 and forgets the final −6."]);
   add(M('m08',NA,'Percent of a whole','percent-grid','percent-of'),
    "A 240-question bank is 35 percent science. How many science questions are there?",
    "84",["70","96","205"],
@@ -210,11 +213,12 @@
    "86",["84","88","90"],
    "The sum is 430, and 430 divided by 5 is 86.",
    ["84 is the mode and median, not the mean.","88 x 5 is 440, ten more than the sum.","That picks a high score instead of averaging."]);
-  add(M('m14',MD,'Median','number-line','median'),
-   "What is the median of 12, 5, 19, 7, 5, 21?",
-   "9.5",["7","12","11.5"],
-   "Ordered: 5, 5, 7, 12, 19, 21. The middle pair 7 and 12 averages 9.5.",
-   ["With six values the median averages the middle two.","12 alone ignores the other middle value, 7.","That averages the wrong pair of values."]);
+  add(M('m14',MD,'Median','number-line','astra-math-37'),
+   "Find the median of 5, 8, 12, 4, 19 and 24.",
+   "10",
+   ["12", "15.5", "8"],
+   "The sorted middle pair is 8 and 12. Its average is 10. The sum 72 divided by 6 gives the mean, 12.",
+   ["This is the mean, since the sum 72 divided by 6 gives 12, not the median of the middle pair.", "This averages 12 and 19, but the sorted middle pair is 8 and 12, not 12 and 19.", "This is only the lower of the two middle values, 8 and 12, without averaging it with 12."]);
   add(M('m15',MD,'Conversions','conversions','liters-milliliters'),
    "How many milliliters are in 2.75 liters?",
    "2,750 mL",["275 mL","27,500 mL","2,075 mL"],
@@ -231,16 +235,17 @@
    "81 + 144 = 225, and the square root of 225 is 15.",
    ["13 belongs to a 5-12-13 triangle.","That adds the legs instead of using squares.","18 squared is 324, not 225."]);
   add(M('m18',MD,'Tables','bar-graph','table-total'),
-   "TABLE — Admissions by shift: Morning 34, Afternoon 47, Evening 29, Night 15. How many more admissions were there in the afternoon than at night?",
-   "32",["18","62","29"],
-   "47 - 15 = 32.",
-   ["That compares the afternoon with the evening.","That adds the two shifts instead of comparing them.","29 is the evening count, not the difference."]);
+   "Morning traffic was 38 visitors, afternoon 51 and evening 27. How many more arrived in the afternoon than evening?",
+   "24",
+   ["78", "13", "11"],
+   "Subtract 27 from 51. Comparing afternoon with morning instead gives 13.",
+   ["This adds the afternoon and evening counts, 51 + 27, instead of subtracting to find how many more arrived.", "This compares the afternoon count with the morning count, 51 − 38, instead of with the evening count.", "This compares the morning count with the evening count, 38 − 27, instead of afternoon with evening."]);
   add(M('m19',MD,'Two-variable data','coordinate','scatterplot-direction'),
-   "A scatterplot of study hours (x) against quiz score (y) rises from lower left to upper right. What relationship does it show?",
-   "More study hours tend to go with higher scores",
-   ["More study hours tend to go with lower scores","Study hours and scores show no pattern at all","Scores stay exactly the same at every hour"],
-   "Points rising to the right show a positive association.",
-   ["A falling pattern would show lower scores.","A clear rise is a pattern, not none.","A flat line would show unchanging scores."]);
+   "A line fitting a scatterplot passes through (2,66) and (6,78). What is the predicted change per extra hour studied?",
+   "Gain of 3 points",
+   ["Loss of 3 points", "Gain of 2 points", "Gain of 12 points"],
+   "The expected rise of 12 spans four hours, so the gain per hour is 3. Twelve is the full rise.",
+   ["The score rises from 66 to 78 as hours increase, so the change is a gain, not a loss of 3 points.", "This divides the 12-point rise by 6, the final hour value, instead of by the 4-hour span between the two points.", "This is the total rise over all four hours, not the gain for each single extra hour."]);
   add(M('m20',MD,'Conversions','conversions','grams-milligrams'),
    "A dose is 0.4 grams. How many milligrams is that?",
    "400",["40","4,000","4"],
@@ -257,10 +262,11 @@
    "30 x 9/5 + 32 = 54 + 32 = 86.",
    ["That forgets to add 32 at the end.","That adds 32 without converting the scale.","90 F is about 32 degrees Celsius."]);
   add(M('m23',MD,'Range','number-line','range'),
-   "Temperatures: 61, 74, 68, 80, 66. What is the range?",
-   "19",["14","12","80"],
-   "Highest 80 minus lowest 61 is 19.",
-   ["That subtracts 66 instead of the lowest, 61.","That compares two middle values.","80 is the maximum, not the spread."]);
+   "Find the range of 43, 57, 48, 61 and 51.",
+   "18",
+   ["61", "10", "13"],
+   "Subtract 43 from 61. The value 13 uses 48 in place of the minimum.",
+   ["This is just the maximum value itself, without subtracting the minimum 43.", "This subtracts 51, the last listed value, from 61 instead of subtracting the true minimum, 43.", "This uses 48 in place of the minimum, computing 61 − 48 instead of 61 − 43."]);
   add(M('m24',NA,'Expressions','equation-balance','substitution'),
    "If y = 3x - 2 and x = 6, what is y?",
    "16",["12","20","18"],
@@ -355,30 +361,38 @@
    "Antidiuretic hormone",["Insulin","Melatonin","Calcitonin"],
    "ADH makes collecting ducts reabsorb more water.",
    ["Insulin regulates glucose, not kidney water.","Melatonin relates to sleep cycles.","Calcitonin lowers blood calcium."]);
-  add(ap('a22','Muscular','muscle'),"Muscle contraction begins when calcium exposes binding sites on which filament?",
-   "Actin",["Myosin tail","Collagen","Elastin"],
-   "Calcium moves tropomyosin off actin's binding sites.",
-   ["Myosin heads do the pulling; sites are on actin.","Collagen is connective tissue, not a contractile filament.","Elastin gives stretch, not cross-bridges."]);
+  add(ap('a22','Muscular','muscle'),
+   "In a skeletal muscle fiber, calcium binds which protein to start moving tropomyosin away from myosin-binding sites?",
+   "Troponin",
+   ["Tropomyosin", "Myosin", "Actin"],
+   "Calcium binds troponin, shifting tropomyosin. The exposed sites are on actin, which is a different role.",
+   ["Tropomyosin is the protein that gets moved away from the binding sites, not the protein calcium binds to.", "Myosin is the motor protein that binds the exposed sites on actin, not the protein calcium binds to here.", "Actin carries the myosin-binding sites that get exposed, but calcium binds troponin, not actin."]);
   add(ap('a23','Immune','blood'),"Which is an example of passive immunity?",
    "Antibodies passed to a baby in breast milk",
    ["Making antibodies after a vaccination","Making antibodies during an infection","Memory cells answering a second exposure"],
    "Passive immunity receives ready-made antibodies.",
    ["Vaccination makes your own antibodies: active.","Infection also builds active immunity.","Memory responses are your own active defense."]);
-  add(ap('a24','Orientation','skeleton'),"Which plane divides the body into left and right parts?",
-   "Sagittal plane",["Frontal plane","Transverse plane","Oblique surface"],
-   "A sagittal plane runs front to back, splitting left and right.",
-   ["A frontal plane splits front and back.","A transverse plane splits top and bottom.","A surface is not one of the body planes."]);
+  add(ap('a24','Orientation','skeleton'),
+   "Which anatomical plane separates the body into equal right and left halves?",
+   "Midsagittal plane",
+   ["Transverse plane", "Coronal plane", "Parasagittal plane"],
+   "Midsagittal passes through the midline. A parasagittal cut is offset.",
+   ["The transverse plane divides the body into upper and lower parts, not right and left halves.", "The coronal plane divides the body into front and back parts, not right and left halves.", "A parasagittal plane is offset from the midline, so it divides the body into unequal right and left parts."]);
 
   /* ---- BIOLOGY ---- */
   var bi=function(id,t,v,f){return S(id,'biology','Biology',t,v,'Biology',f);};
-  add(bi('b01','Cells','cell'),"Which organelle produces most of a cell's ATP?",
-   "Mitochondrion",["Ribosome","Golgi apparatus","Lysosome"],
-   "Mitochondria run aerobic respiration and make most ATP.",
-   ["Ribosomes build proteins.","The Golgi modifies and packages products.","Lysosomes digest worn materials."]);
-  add(bi('b02','Cells','cell'),"A cell placed in a hypertonic solution will do which of the following?",
-   "Lose water and shrink",["Gain water and swell","Stay exactly the same","Make extra mitochondria"],
-   "Water leaves toward the higher solute concentration outside.",
-   ["Swelling happens in a hypotonic solution.","No net change means the solution was isotonic.","Osmosis does not create organelles."]);
+  add(bi('b01','Cells','cell'),
+   "In an oxygenated human muscle cell, where is the electron transport chain for aerobic ATP production located?",
+   "Inner mitochondrial membrane",
+   ["Rough endoplasmic reticulum", "Outer mitochondrial membrane", "Fluid portion of the cytoplasm"],
+   "The inner membrane holds the respiratory chain. The cytosol is the site of glycolysis, a separate source of ATP.",
+   ["The rough endoplasmic reticulum processes proteins, but it does not hold the electron transport chain for aerobic ATP production.", "The outer mitochondrial membrane only surrounds the mitochondrion, while the respiratory chain proteins sit in the inner membrane.", "The fluid cytoplasm is where glycolysis occurs, not where the electron transport chain is located."]);
+  add(bi('b02','Cells','cell'),
+   "An animal cell enters a hypertonic medium containing nonpenetrating solutes. Which initial change is expected?",
+   "Water exits and volume decreases",
+   ["Solute enters and volume holds", "Water enters and volume increases", "Water flow balances and volume holds"],
+   "Water moves toward the higher effective concentration outside. Isotonic conditions would preserve volume.",
+   ["The solutes are nonpenetrating, so they cannot enter to hold the volume steady while water is leaving.", "Water moves toward the higher solute concentration outside the cell, so it exits rather than enters.", "Balanced water flow and steady volume describe an isotonic medium, not a hypertonic one."]);
   add(bi('b03','Genetics','dna'),"In DNA, adenine pairs with which base?",
    "Thymine",["Cytosine","Guanine","Uracil"],
    "A pairs with T; C pairs with G in DNA.",
@@ -396,16 +410,18 @@
    ["They divide by binary fission alone","They contain ribosomes and mitochondria","They are larger than most bacteria"],
    "Viruses lack cell machinery and replicate inside hosts.",
    ["Binary fission is how bacteria divide.","Viruses have no ribosomes or mitochondria.","Viruses are generally far smaller than bacteria."]);
-  add(bi('b07','Cell division','mitosis'),"Mitosis produces which of the following?",
-   "Two genetically identical daughter cells",
-   ["Four genetically varied gametes","One cell with double chromosomes","Two cells with half the chromosomes"],
-   "Mitosis copies the genome into two identical cells.",
-   ["Four varied gametes come from meiosis.","Doubling happens in S phase, before division.","Halving the chromosome number is meiosis."]);
-  add(bi('b08','Proteins','dna'),"The sequence of amino acids in a protein is determined by which of the following?",
-   "The base sequence of its gene",
-   ["The shape of the cell membrane","The number of mitochondria present","The pH of the surrounding fluid"],
-   "Gene bases code the amino acid order through mRNA.",
-   ["Membrane shape does not code sequence.","Mitochondria supply energy, not the code.","pH can denature a protein, not rewrite it."]);
+  add(bi('b07','Cell division','mitosis'),
+   "What happens in normal mitosis of a human somatic cell after DNA replication?",
+   "Sister chromatids move to opposite poles",
+   ["Homologs pair for meiotic crossing over", "DNA is copied to form each chromatid pair", "The chromosome set is reduced to haploid"],
+   "Mitosis partitions previously replicated DNA. Replication happened during S phase.",
+   ["Pairing homologs for crossing over happens in meiosis, not in normal mitosis.", "DNA copying already finished during S phase, before mitosis began partitioning the replicated DNA.", "Mitosis keeps the full chromosome set, while reduction to a haploid set is what meiosis does."]);
+  add(bi('b08','Proteins','dna'),
+   "What most directly specifies the amino acid order while a ribosome makes a protein?",
+   "Order of codons on mRNA",
+   ["Number of ribosomes on the message", "Number of copies of the gene", "Sequence of sugars in DNA"],
+   "The ribosome reads codons in order. More copies may change quantity without altering the sequence.",
+   ["Having more ribosomes on the message changes how much protein is made, not the order of its amino acids.", "Having more copies of the gene can raise the amount produced, but it does not change the amino acid sequence.", "The sugars in DNA are the same repeating unit along the strand, so they cannot carry the code that specifies amino acid order."]);
   add(bi('b09','Cells','cell'),"Which structure controls what enters and leaves a cell?",
    "Cell membrane",["Cytoskeleton","Nucleolus","Centriole"],
    "The selectively permeable membrane gates traffic.",
@@ -430,10 +446,12 @@
    "+1",["-1","+21","0"],
    "One more proton than electrons gives a +1 ion.",
    ["A negative charge needs extra electrons.","Charges subtract; they do not add to 21.","Equal numbers would be neutral."]);
-  add(ch('c02','Periodic table','periodic'),"Elements in the same column (group) of the periodic table tend to share which of the following?",
-   "Similar chemical behavior",["The same atomic mass","The same number of shells","Identical melting points"],
-   "Groups share valence electron counts and behavior.",
-   ["Mass increases down a group.","Shells increase down a group.","Melting points vary within a group."]);
+  add(ch('c02','Periodic table','periodic'),
+   "What feature helps explain the similar reactions of fluorine and chlorine?",
+   "Seven outer electrons",
+   ["Equal proton numbers", "Equal occupied shell counts", "Equal atomic radii"],
+   "Each neutral atom has seven valence electrons. Chlorine occupies an additional shell, so size and shell count differ.",
+   ["Fluorine and chlorine are different elements with different proton numbers, 9 and 17.", "Chlorine occupies an extra electron shell compared with fluorine, so their occupied shell counts are not equal.", "A chlorine atom is larger than a fluorine atom, so their atomic radii are not equal."]);
   add(ch('c03','Bonds','bonds'),"A covalent bond forms when atoms do which of the following?",
    "Share pairs of electrons",["Transfer electrons fully","Share protons in nuclei","Lose all their electrons"],
    "Covalent bonding is electron sharing.",
@@ -462,10 +480,12 @@
    "Deposition",["Sublimation","Condensation","Evaporation"],
    "Gas to solid without liquid is deposition.",
    ["Sublimation is solid directly to gas.","Condensation is gas to liquid.","Evaporation is liquid to gas."]);
-  add(ch('c10','Acids and bases','ph-scale'),"Which pH value describes a basic solution?",
-   "10",["2","7","5"],
-   "Above 7 is basic; 10 qualifies.",
-   ["2 is strongly acidic.","7 is neutral.","5 is acidic."]);
+  add(ch('c10','Acids and bases','ph-scale'),
+   "At 25 °C, which aqueous sample is basic?",
+   "pH 8.2",
+   ["pH 6.8", "pH 7.0", "pH 4.2"],
+   "At this temperature neutral water is near pH 7. The 6.8 sample is slightly acidic.",
+   ["A pH of 6.8 is just below neutral 7, so that sample is slightly acidic rather than basic.", "A pH of 7.0 at 25 °C is neutral, not basic.", "A pH of 4.2 is well below 7, so that sample is clearly acidic."]);
   add(ch('c11','Density','atom','density'),"A sample has mass 45 grams and volume 15 cm^3. Its density in g/cm^3 is which value?",
    "3",["675","0.33","30"],
    "45 divided by 15 is 3 g/cm^3.",
@@ -490,11 +510,12 @@
    "400x",["50x","140x","4x"],
    "Multiply the lenses: 10 x 40 = 400.",
    ["That adds the lenses instead of multiplying.","That mis-multiplies 10 and 40.","That divides objective by eyepiece."]);
-  add(sr('s04','Evidence','line-graph'),"Ice cream sales and drowning deaths both rise in summer. What is the best interpretation?",
-   "A third factor, hot weather, likely drives both",
-   ["Ice cream sales cause drowning deaths directly","Drowning deaths cause people to buy ice cream","The two numbers must have been measured wrong"],
-   "Correlation with a shared seasonal cause is not causation.",
-   ["No mechanism links sales to drowning.","The reverse claim is equally unsupported.","Real seasonal data can correlate honestly."]);
+  add(sr('s04','Evidence','line-graph'),
+   "Both lemonade sales and lake visits increase in June. Which factor could explain the increases without one causing the other?",
+   "A rise in average daytime temperatures",
+   ["A cut in lemonade ingredient costs", "An increase in the number of boat ramps", "A new design for the drink containers"],
+   "Warmer weather could independently encourage both activities. A cheaper ingredient directly concerns only one.",
+   ["Cheaper lemonade ingredients could affect lemonade sales only, so they cannot also explain the rise in lake visits.", "More boat ramps could affect lake visits only, so they cannot also explain the rise in lemonade sales.", "A new container design could affect lemonade sales only, so it cannot also explain the rise in lake visits."]);
   add(sr('s05','Tools','microscope'),"Which tool best measures the volume of a liquid precisely in a lab?",
    "Graduated cylinder",["Beaker markings","Balance pan","Thermometer"],
    "Graduated cylinders are made for precise liquid volume.",
@@ -539,11 +560,11 @@
    "Each is singular, so the verb is was.",
    ["Were agrees with samples, not with each.","Are is plural for a singular subject.","Have is plural; each takes has or was."]);
   add(E('e05','english',KL,'Clarity','grammar','Grammar'),
-   "Which revision is clearest?",
-   "The nurse gave the patient his discharge papers.",
-   ["He gave him his papers after he signed them.","Papers were given by someone to someone else.","His discharge papers, the nurse gave the patient."],
-   "Named actors remove pronoun confusion.",
-   ["Three unclear pronouns hide who did what.","Someone twice says almost nothing.","The inverted order is awkward and unclear."]);
+   "Noah signed his own form before giving it to Luis. Which wording makes the signer clearest?",
+   "Noah signed his form and handed it to Luis.",
+   ["Noah gave Luis the form after he signed it.", "After he signed, Luis got the form from Noah.", "Luis took the form from Noah once he signed."],
+   "Noah is the stated subject of both actions. In “after he signed it,” the pronoun could refer to either man.",
+   ["In this wording the pronoun in 'after he signed it' could point to either Noah or Luis, so the signer stays unclear.", "This wording puts Luis as the main subject after 'he signed,' so it reads as though Luis did the signing instead of Noah.", "In this wording 'once he signed' could refer to Luis, who is named first, so it does not clearly credit Noah with signing."]);
   add(E('e06','english',KL,'Audience','passage','Grammar'),
    "A discharge sheet for patients should use which style?",
    "Plain words and short, direct steps",
@@ -551,11 +572,11 @@
    "Patients need usable instructions, not jargon.",
    ["Jargon blocks the intended audience.","Unexplained abbreviations invite errors.","Legal style buries the steps."]);
   add(E('e07','english',KL,'Paragraph organization','passage','Grammar'),
-   "A paragraph argues that handwashing prevents infection. Which sentence does not belong?",
-   "The hospital cafeteria added a salad bar in June.",
-   ["Soap and friction remove transient microbes.","Units that audit hygiene regularly see fewer infections.","Twenty seconds covers all hand surfaces well."],
-   "The cafeteria sentence is unrelated to the claim.",
-   ["Microbe removal directly supports the claim.","Audit results are supporting evidence.","Technique detail belongs in the paragraph."]);
+   "Which sentence would distract from a paragraph about how handwashing removes material from skin?",
+   "The ward buys soap in bulk.",
+   ["Soap helps lift oils from the hands.", "Rubbing loosens material on the skin.", "Rinsing carries loosened material away."],
+   "Bulk purchasing concerns supply management. The other statements describe parts of the washing process.",
+   ["This sentence stays on topic because lifting oils off the hands is part of how handwashing removes material from skin.", "This sentence stays on topic because loosening material on the skin is a step in the washing process being described.", "This sentence stays on topic because rinsing away loosened material is the final step of the removal process."]);
   add(E('e08','english',KL,'Transitions','grammar','Grammar'),
    "Choose the best transition: The dose was doubled; ___, the patient was monitored closely.",
    "therefore",["in contrast","for example","meanwhile in 1990"],

@@ -232,7 +232,7 @@ for (const url of ['https://help.atitesting.com/do-i-need-to-bring-a-calculator/
 {
   const math = DATA.questions.filter(x => x.category === 'math');
   const covered = math.filter(x => C.formulaFor(DATA, x));
-  ok(math.length === 55 && covered.length === 55,
+  ok(math.length === 62 && covered.length === 62,
      'math formula coverage ' + covered.length + '/' + math.length);
   const calcScience = ['chemistry-10','chemistry-16','chemistry-21','chemistry-24',
                        'reasoning-03','physics-01','physics-02','physics-08',
@@ -242,7 +242,7 @@ for (const url of ['https://help.atitesting.com/do-i-need-to-bring-a-calculator/
     ok(!!(x && C.formulaFor(DATA, x)), 'calculation formula: ' + id);
   }
   const mapped = DATA.questions.filter(x => x.formulaId);
-  ok(mapped.length === 65, '65 questions carry a formula, got ' + mapped.length);
+  ok(mapped.length === 72, '72 questions carry a formula, got ' + mapped.length);
   ok(mapped.every(x => C.formulaFor(DATA, x)), 'every formulaId resolves');
   ok(DATA.formulas.every(f => mapped.some(x => x.formulaId === f.id)),
      'no orphan formula in the sheet');
@@ -295,7 +295,7 @@ for (const url of ['https://help.atitesting.com/do-i-need-to-bring-a-calculator/
   for (const url of ['https://nursing-and-health-professions.uiw.edu/admissions/undergraduate-programs/nursing.html',
                      'https://absn.uiw.edu/admissions/requirements/'])
     ok((DATA.sources || []).some(s => s.url === url), 'UIW source cited verbatim: ' + url);
-  ok(!!C.examOf(DATA, 'HESI') && DATA.questions.filter(x => x.exam.includes('HESI')).length === 241,
+  ok(!!C.examOf(DATA, 'HESI') && DATA.questions.filter(x => x.exam.includes('HESI')).length === 259,
      'full HESI mode kept');
 }
 
@@ -303,12 +303,12 @@ for (const url of ['https://help.atitesting.com/do-i-need-to-bring-a-calculator/
 /* ---- worked solutions: every calculation, arithmetic verified ---- */
 {
   const math = DATA.questions.filter(x => x.category === 'math');
-  ok(math.length === 55 && math.every(x => x.solution),
+  ok(math.length === 62 && math.every(x => x.solution),
      'math worked-solution coverage ' + math.filter(x => x.solution).length + '/' + math.length);
   const mapped = DATA.questions.filter(x => x.formulaId);
-  ok(mapped.length === 65 && mapped.every(x => x.solution),
+  ok(mapped.length === 72 && mapped.every(x => x.solution),
      'all 65 formula questions carry a worked solution');
-  ok(DATA.questions.filter(x => x.solution).length === 65,
+  ok(DATA.questions.filter(x => x.solution).length === 72,
      'no solution on a non-calculation question');
   let pairs = 0, steps = 0;
   const SAFE = /^[0-9.+\-*/() ]+$|Math\.sqrt/;

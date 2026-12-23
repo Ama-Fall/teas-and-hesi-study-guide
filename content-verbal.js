@@ -13,20 +13,20 @@
    ],
    "teasSection": "Reading",
    "hesiSection": "Reading Comprehension",
-   "q": "A community clinic moved its vaccine refrigerator away from a sunny wall, added a twice-daily temperature log, and trained a backup staff member for weekends. Within two months, temperature alarms fell from nine to one.\n\nWhat is the main idea?",
+   "q": "A community clinic moved its vaccine refrigerator away from a sunny wall, added a twice-daily temperature log, and trained a backup staff member for weekends. Within two months, temperature alarms fell from nine to one. Which headline best fits the whole report?",
    "choices": [
-    "A sunny wall is the only cause of vaccine alarms",
-    "Small system changes improved vaccine storage",
-    "Weekend staff should replace weekday clinic workers",
-    "Temperature logs make refrigerators run much colder"
+    "New weekend coverage replaces daily logging",
+    "Alarms decline after several storage changes",
+    "Clinic isolates sunlight as source of alarms",
+    "Temperature checks increase after alarms rise"
    ],
    "answer": 1,
-   "why": "All three changes together precede the drop in alarms.",
+   "why": "The report links a package of changes to fewer alarms. It never isolates the effect of sunlight.",
    "wrong": [
-    "Sunlight was only one factor the clinic addressed.",
+    "The report says a backup staff member was trained and daily logging was added, not that weekend coverage replaced daily logging.",
     null,
-    "The passage adds backup coverage; it does not replace staff.",
-    "A log records temperature rather than lowering it."
+    "The report never isolates sunlight as the source, because several storage changes were made at the same time.",
+    "This reverses the report's outcome: alarms fell from nine to one after the changes, rather than checks increasing after alarms rose."
    ],
    "visual": "passage"
   },
@@ -216,20 +216,20 @@
    ],
    "teasSection": "Reading",
    "hesiSection": "Reading Comprehension",
-   "q": "The campus food pantry is open Tuesday and Thursday from 10 a.m. to 2 p.m. Students may visit once each week and should bring a student ID; no appointment is needed.\n\nWhat must a student bring?",
+   "q": "The campus food pantry is open Tuesday and Thursday from 10 a.m. to 2 p.m. Students may visit once each week and should bring a student ID. No appointment is needed. Which visit follows all the guidance?",
    "choices": [
-    "A written appointment slip",
-    "Proof of a weekly work schedule",
-    "A student identification card",
-    "A bag purchased at the pantry"
+    "Tuesday at 9 a.m. with ID, first visit this week",
+    "Thursday at noon with ID, first visit this week",
+    "Thursday at noon with ID after a Tuesday visit",
+    "Tuesday at 3 p.m. with ID and a reservation"
    ],
-   "answer": 2,
-   "why": "The notice specifically asks for a student ID.",
+   "answer": 1,
+   "why": "Noon Thursday is within opening hours and the student has not used the weekly visit. A reservation cannot extend those hours.",
    "wrong": [
-    "It says no appointment is needed.",
-    "Work schedules are not mentioned.",
+    "Tuesday at 9 a.m. is before the 10 a.m. opening time, even though the ID and first-visit parts are fine.",
     null,
-    "No purchase requirement appears."
+    "Visiting again on Thursday after a Tuesday visit breaks the once-each-week rule.",
+    "Tuesday at 3 p.m. is after the 2 p.m. closing time, and a reservation cannot extend the pantry's hours."
    ],
    "visual": "passage"
   },
@@ -303,20 +303,20 @@
    ],
    "teasSection": "Reading",
    "hesiSection": "Reading Comprehension",
-   "q": "A line graph of a pond's oxygen shows a rise each afternoon and a fall before dawn. The pattern repeats for seven days, with the lowest point after the cloudiest day.\n\nWhat pattern does the graph show?",
+   "q": "A line graph of a pond's oxygen shows a rise each afternoon and a fall before dawn. The pattern repeats for seven days, with the lowest point after the cloudiest day. Which observation can be reported without assigning a cause?",
    "choices": [
-    "Oxygen follows a daily cycle affected by cloudy conditions",
-    "Oxygen rises continuously throughout the entire week",
-    "Clouds cause oxygen to disappear completely from the pond water",
-    "Dawn is when oxygen reaches its highest daily level"
+    "The weekly low followed the cloudiest day",
+    "Each cloudy day lowered the next peak",
+    "Afternoon levels fell before the daily rise",
+    "The lowest reading occurred during the clouds"
    ],
    "answer": 0,
-   "why": "Daily rises and falls repeat, and clouds coincide with the low.",
+   "why": "The timing of the minimum is stated. One low after a cloudy day cannot establish a rule for every cloudy day.",
    "wrong": [
     null,
-    "It falls before dawn each day.",
-    "Lowest does not mean absent.",
-    "Before dawn is the falling, low part of the cycle."
+    "One weekly low after the cloudiest day cannot establish a rule that each cloudy day lowered the next peak.",
+    "This reverses the stated pattern, which is a rise each afternoon and a fall before dawn, not a fall in the afternoon before the rise.",
+    "The text says the lowest point came after the cloudiest day, not that the lowest reading occurred during the clouds."
    ],
    "visual": "passage"
   },
@@ -477,20 +477,20 @@
    ],
    "teasSection": "Reading",
    "hesiSection": "Reading Comprehension",
-   "q": "A trail map legend says a dashed line is unpaved, a triangle marks a steep climb, and a blue dot marks drinking water. Route C is solid, has no triangles, and passes two blue dots.\n\nRoute C is best described as:",
+   "q": "A trail key assigns solid lines to pavement and dashes to gravel. Each triangle indicates a steep grade, each dot a fountain. A solid path passes two dots and one triangle. Which route description fits?",
    "choices": [
-    "Unpaved, steep in two places, and without drinking water",
-    "Paved, without marked steep climbs, with two water stops",
-    "Paved only near water and steep along most of its length",
-    "A dashed route intended mainly for experienced climbers"
+    "Pavement, one fountain, two steep grades",
+    "Pavement, two fountains, one steep grade",
+    "Gravel, two fountains, one steep grade",
+    "Gravel, one fountain, two steep grades"
    ],
    "answer": 1,
-   "why": "Solid means not dashed/unpaved, no triangles means no steep marks, dots are water.",
+   "why": "The solid line fixes the surface. Swapping dots and triangles would reverse the two counts.",
    "wrong": [
-    "It reverses every symbol.",
+    "This swaps the symbols: the two dots are two fountains and the one triangle is one steep grade, not the reverse.",
     null,
-    "The map gives no such partial paving or steepness.",
-    "Route C is solid, not dashed."
+    "Dashes indicate gravel, but this path is a solid line, which the key assigns to pavement.",
+    "This gets both things wrong: a solid line means pavement, and the counts are two fountains and one steep grade, not one and two."
    ],
    "visual": "passage"
   },
@@ -883,20 +883,20 @@
    ],
    "teasSection": "Reading",
    "hesiSection": "Reading Comprehension",
-   "q": "A writer argues that because one student improved after using flashcards, every nursing student should abandon all other study methods.\n\nWhat is the chief weakness?",
+   "q": "A writer argues that because one student improved after using flashcards, every nursing student should abandon all other study methods. What change would most directly limit the claim to the evidence given?",
    "choices": [
-    "One case cannot support a universal recommendation",
-    "Flashcards are never useful for nursing students in any subject",
-    "The student may have enjoyed using flashcards",
-    "Study methods cannot be compared in any way"
+    "Rank the cards above the student’s earlier methods",
+    "Recommend the cards to all students in that course",
+    "Conclude the cards caused the student’s gain",
+    "Report that one user improved after trying the cards"
    ],
-   "answer": 0,
-   "why": "The evidence is a single anecdote for a sweeping claim.",
+   "answer": 3,
+   "why": "One change over time can be reported. Neither causation nor superiority to other methods was tested.",
    "wrong": [
-    null,
-    "The passage shows they helped one student.",
-    "Enjoyment is not the logical flaw.",
-    "Methods can be compared with better evidence."
+    "Ranking the cards above the student's earlier methods claims a superiority that was never tested.",
+    "Recommending the cards to all students in the course still generalizes far beyond the single student in the evidence.",
+    "Concluding the cards caused the gain goes beyond one improvement after using them, since causation was not tested.",
+    null
    ],
    "visual": "inference"
   },
@@ -1057,20 +1057,20 @@
    ],
    "teasSection": "Reading",
    "hesiSection": "Reading Comprehension",
-   "q": "A label says a cleaner must stay wet for three minutes. A schedule gives staff one minute between patients unless a second room is opened.\n\nWhat must change to follow the label?",
+   "q": "A label requires three wet minutes. The surface in Room A is wetted at 9:10. Room B has already been cleaned. Which plan meets the rule for A while keeping a 9:11 appointment?",
    "choices": [
-    "Spray the cleaner from much farther away each time",
-    "Allow more time or open another room",
-    "Use the cleaner only on dry surfaces",
-    "Shorten the wet time to one minute"
+    "Use A at 9:12 after two minutes of wet contact",
+    "Use A at 9:11 and finish the interval after the visit",
+    "Use B at 9:11 and keep A wet through 9:13",
+    "Use B at 9:11 and dry A immediately afterward"
    ],
-   "answer": 1,
-   "why": "Three minutes cannot fit a one-minute gap in one room.",
+   "answer": 2,
+   "why": "The uninterrupted interval ends at 9:13. Using B preserves the appointment only if A still gets the full interval.",
    "wrong": [
-    "Distance does not change contact time.",
+    "Using Room A at 9:12 gives only two minutes of wet contact, short of the required three minutes.",
+    "Using Room A at 9:11 interrupts the wet interval, and finishing it after the visit does not make three uninterrupted wet minutes.",
     null,
-    "It must stay wet.",
-    "That would violate the label."
+    "Drying Room A right after 9:11 cuts its wet time to about one minute, failing the three-minute rule."
    ],
    "visual": "passage"
   },
@@ -1115,20 +1115,20 @@
    ],
    "teasSection": "Reading",
    "hesiSection": "Reading Comprehension",
-   "q": "A survey of gym members finds most exercise four times weekly. A writer concludes most adults in the city do the same.\n\nWhy is the conclusion flawed?",
+   "q": "A survey of gym members finds most exercise four times weekly. A writer concludes most adults in the city do the same. What is the main threat to the citywide estimate?",
    "choices": [
-    "Gym members are not representative of all adults",
-    "Surveys can never measure exercise habits in any adult population",
-    "Four times weekly is impossible for adults",
-    "City residents never join local gyms"
+    "The survey leaves out nonmembers",
+    "Weekly visits may differ from daily visits",
+    "The survey lacks a before-and-after measure",
+    "The results are expressed as a majority"
    ],
    "answer": 0,
-   "why": "The sample is self-selected and likely more active.",
+   "why": "The sampling frame omits nonmembers. Before-and-after data would address change, a different question.",
    "wrong": [
     null,
-    "Surveys can measure habits if sampled well.",
-    "It is clearly possible.",
-    "Members surveyed prove otherwise."
+    "Whether visits are counted weekly or daily is not the main problem; the threat is that the sample covers only gym members.",
+    "A before-and-after measure would address change over time, a different question from estimating how much the city's adults exercise.",
+    "Expressing the results as a majority is just reporting a proportion; it does not itself bias the citywide estimate."
    ],
    "visual": "inference"
   },
@@ -1144,20 +1144,20 @@
    ],
    "teasSection": "Reading",
    "hesiSection": "Reading Comprehension",
-   "q": "A chart shows applications rising each year, while an article notes seats stayed at sixty. Together, what do they show?",
+   "q": "A chart shows applications rising from 75 to 90 as a notice confirms 60 available seats in both years. What changed?",
    "choices": [
-    "More seats were added every year",
-    "Applications fell as seats increased",
-    "Admission likely became more competitive",
-    "Every applicant was eventually admitted"
+    "The number of students enrolled rose by 15",
+    "There were more applications per seat",
+    "The college admitted 15 fewer students",
+    "The college offered more seats per applicant"
    ],
-   "answer": 2,
-   "why": "More applicants for fixed seats means more competition.",
+   "answer": 1,
+   "why": "Applications per seat rose from 1.25 to 1.50. Available seats alone do not tell us enrollment.",
    "wrong": [
-    "Seats stayed at sixty.",
-    "Applications rose.",
+    "This confuses applications, which rose from 75 to 90, with enrollment, which the seat count alone does not reveal.",
     null,
-    "Fixed seats rule that out if applicants exceed them; at least it is unsupported."
+    "No admission numbers are given, and applications rose rather than fell, so a drop of 15 admissions cannot be concluded.",
+    "Seats stayed at 60 while applications rose, so seats per applicant fell, not rose."
    ],
    "visual": "passage"
   },
@@ -1231,20 +1231,20 @@
    ],
    "teasSection": "Reading",
    "hesiSection": "Reading Comprehension",
-   "q": "A graph shows library e-book loans doubling in five years. A librarian notes print loans fell only slightly, so total borrowing grew.\n\nWhich statement fits both sources?",
+   "q": "A graph shows library e-book loans doubling in five years. A librarian notes print loans fell only slightly, so total borrowing grew. What follows from the two loan trends and the increase in total loans?",
    "choices": [
-    "Digital growth added to, rather than replaced, most borrowing",
-    "Print borrowing disappeared within five years",
-    "Total borrowing fell sharply because e-book loans doubled over five years",
-    "E-book loans stayed flat while print rose"
+    "The number of individual borrowers doubled",
+    "The digital gain exceeded the print loss",
+    "Most print borrowers switched to digital books",
+    "Digital loans overtook print loans in total"
    ],
-   "answer": 0,
-   "why": "E-books doubled, print dipped slightly, total grew.",
+   "answer": 1,
+   "why": "Net growth requires a gain larger than the loss. Doubling from a small base need not put digital ahead of print.",
    "wrong": [
+    "This confuses e-book loans doubling with the number of individual borrowers doubling, which the loan trends do not show.",
     null,
-    "Print fell only slightly.",
-    "Total grew.",
-    "Both trends are reversed."
+    "This claims most print borrowers switched, but borrower behavior is not shown and print loans fell only slightly.",
+    "Doubling from an unknown, possibly small base does not prove digital loans overtook print loans in total."
    ],
    "visual": "passage"
   },
@@ -1478,20 +1478,20 @@
     "TEAS"
    ],
    "teasSection": "English & Language Usage",
-   "q": "Which sentence needs no additional comma?",
+   "q": "Only one of several tutors runs the workshop. Which sentence identifies that tutor using an essential clause?",
    "choices": [
-    "The student, who won the award spoke first.",
-    "My sister who lives in Austin, called me.",
-    "The student who won the award spoke first.",
-    "The book which I borrowed, is due today."
+    "The tutor who runs the workshop called.",
+    "The tutor, who runs the workshop called.",
+    "The tutor, who runs the workshop, called.",
+    "The tutor who runs the workshop, called."
    ],
-   "answer": 2,
-   "why": "The restrictive clause who won the award takes no commas.",
+   "answer": 0,
+   "why": "The clause tells which tutor, so it stays attached. Two commas would make it incidental.",
    "wrong": [
-    "A lone comma breaks the clause.",
-    "The comma separates subject and verb.",
     null,
-    "The comma separates subject and verb."
+    "This sets the clause off with an opening comma but never closes it, leaving the punctuation incomplete.",
+    "The two commas treat the clause as incidental, but the stem says the clause is essential because it tells which tutor.",
+    "The comma before called wrongly separates the subject from its verb and punctuates the essential clause incorrectly."
    ],
    "visual": "punctuation"
   },
@@ -2477,20 +2477,20 @@
     "HESI"
    ],
    "hesiSection": "Vocabulary",
-   "q": "An \"abrupt\" change is one that is:",
+   "q": "Which aspect of a change is specified by “abrupt”?",
    "choices": [
-    "Slow over many weeks",
-    "Sudden and unexpected",
-    "Planned far in advance",
-    "Barely noticeable at all"
+    "Long duration",
+    "Large magnitude",
+    "Frequent recurrence",
+    "Sudden onset"
    ],
-   "answer": 1,
-   "why": "Abrupt means sudden.",
+   "answer": 3,
+   "why": "Abrupt describes how quickly change begins. Even a small change can happen suddenly.",
    "wrong": [
-    "Slow change is gradual.",
-    null,
-    "Planning does not define abrupt.",
-    "Abrupt changes are noticeable."
+    "Long duration describes how long something lasts, but an abrupt change can be brief because abrupt refers to its sudden start.",
+    "Large magnitude describes how big a change is, but even a small change can be abrupt if it begins suddenly.",
+    "Frequent recurrence describes how often something happens, not how suddenly a change begins.",
+    null
    ],
    "visual": "vocab-cards"
   },
@@ -2504,20 +2504,20 @@
     "HESI"
    ],
    "hesiSection": "Vocabulary",
-   "q": "To \"void\" means to:",
+   "q": "A nurse records the amount a patient voided. What was measured?",
    "choices": [
-    "Skip a meal",
-    "Cancel a visit",
-    "Lower the bed",
-    "Empty the bladder"
+    "Fluid consumed",
+    "Urine passed",
+    "Fluid infused",
+    "Urine retained"
    ],
-   "answer": 3,
-   "why": "In healthcare void means urinate.",
+   "answer": 1,
+   "why": "Here void means urinate. Retained urine remains in the bladder.",
    "wrong": [
-    "Skipping food is fasting.",
-    "Canceling is a general sense, not clinical voiding.",
-    "Bed position is unrelated.",
-    null
+    "Fluid consumed is intake, while the amount voided is urine passed out of the body.",
+    null,
+    "Fluid infused is fluid given into the body, such as intravenously, not urine that was passed.",
+    "Urine retained remains in the bladder, which is the opposite of urine that was voided."
    ],
    "visual": "vocab-cards"
   },
@@ -3098,20 +3098,20 @@
     "HESI"
    ],
    "hesiSection": "Grammar",
-   "q": "Which sentence is correct?",
+   "q": "The writer means “influence,” then “result.” Choose both forms. Sleep may ＿＿＿ attention. Its ＿＿＿ can vary.",
    "choices": [
-    "The medicine may effect your appetite.",
-    "The affect of medicine is appetite loss.",
-    "The medicine may affect your appetite.",
-    "Your appetite may be effected by medicine."
+    "affect / effect",
+    "effect / effect",
+    "effect / affect",
+    "affect / affect"
    ],
-   "answer": 2,
-   "why": "Affect is the verb meaning influence.",
+   "answer": 0,
+   "why": "Affect means influence here. The verb effect means bring about, and the noun effect means result.",
    "wrong": [
-    "Effect is usually the noun result.",
-    "Affect is wrong as the noun here.",
     null,
-    "Effected means brought about, not influenced here."
+    "The first blank needs the verb affect meaning influence, not effect, which as a verb means bring about.",
+    "Both forms are swapped: the first blank needs affect for influence and the second needs the noun effect for result.",
+    "The second blank needs the noun effect meaning result, not affect, which is the verb meaning influence."
    ],
    "visual": "grammar"
   },
@@ -3465,8 +3465,344 @@
     "Has been is singular."
    ],
    "visual": "grammar"
+  },
+  {
+   "id": "astra-teas-01",
+   "category": "reading",
+   "subcategory": "Key Ideas and Details",
+   "topic": "Summarizing evidence",
+   "level": "intermediate",
+   "exam": [
+    "TEAS",
+    "HESI"
+   ],
+   "teasSection": "Reading",
+   "hesiSection": "Reading Comprehension",
+   "q": "A neighborhood archive invited residents to label unidentified street photographs. Volunteers identified 82 locations in a month. Staff verified 61 using old maps and left the other labels in pencil until they could check them. Which headline most accurately summarizes the project?",
+   "choices": [
+    "Maps confirm all but 61 proposed street locations",
+    "Archive accepts 82 labels after checking old maps",
+    "Residents suggest locations, staff confirm most",
+    "Volunteers identify 61 locations in one month"
+   ],
+   "answer": 2,
+   "why": "Residents proposed 82 and staff confirmed 61, more than half. Saying 61 were identified confuses the verified subset with the full set of suggestions.",
+   "wrong": [
+    "This flips the numbers, because staff confirmed 61, not all but 61, and the other 21 stayed unverified.",
+    "This says all 82 were accepted after checking, but only 61 were verified and the rest were left in pencil unchecked.",
+    null,
+    "This mistakes the 61 staff-verified locations for the total volunteers identified, which was 82."
+   ],
+   "visual": "passage"
+  },
+  {
+   "id": "astra-teas-02",
+   "category": "reading",
+   "subcategory": "Key Ideas and Details",
+   "topic": "Applying instructions",
+   "level": "intermediate",
+   "exam": [
+    "TEAS",
+    "HESI"
+   ],
+   "teasSection": "Reading",
+   "hesiSection": "Reading Comprehension",
+   "q": "A testing center assigns seats in order of arrival. A candidate must check in at least 15 minutes before the assigned start. Anyone checking in after that cutoff can take a vacant seat in the following session. A candidate assigned to 1 p.m. checks in at 12:48. Which outcome does the notice support?",
+   "choices": [
+    "The first seat in the next session by priority",
+    "A seat at 1 p.m. if another candidate is absent",
+    "A seat at 1 p.m. because testing has not begun",
+    "A seat in the following session if space permits"
+   ],
+   "answer": 3,
+   "why": "The cutoff was 12:45. Arriving before 1 p.m. still misses check-in. The next session depends on availability and carries no promised priority.",
+   "wrong": [
+    "The notice gives no priority or guaranteed first seat in the next session, only a vacant seat there.",
+    "Checking in at 12:48 misses the 12:45 cutoff, so an absent candidate does not restore a 1 p.m. seat.",
+    "The rule is based on the 15-minute check-in cutoff, not the 1 p.m. start, and 12:48 is after that cutoff.",
+    null
+   ],
+   "visual": "passage"
+  },
+  {
+   "id": "astra-teas-03",
+   "category": "reading",
+   "subcategory": "Integration of Knowledge & Ideas",
+   "topic": "Reconciling sources",
+   "level": "intermediate",
+   "exam": [
+    "TEAS",
+    "HESI"
+   ],
+   "teasSection": "Reading",
+   "hesiSection": "Reading Comprehension",
+   "q": "A repair shop reports that 84 of 100 orders were ready by the promised date. In a survey of 40 customers, 30 said they had picked up their orders by that date. Which distinction matters most before comparing the results?",
+   "choices": [
+    "The results could be expressed as percentages",
+    "The survey describes a majority using counts",
+    "An order may be ready before it is picked up",
+    "The shop recorded more than twice as many orders"
+   ],
+   "answer": 2,
+   "why": "An order can be ready before the customer collects it. Different sample sizes deserve attention, but even equal group sizes would leave two different outcomes.",
+   "wrong": [
+    "Converting counts to percentages does not fix that ready and picked up are different outcomes being compared.",
+    "That only describes how the survey result is reported, not the key difference between readiness and pickup.",
+    null,
+    "The different sample sizes matter less because even with equal sizes, ready by the date and picked up by the date are not the same event."
+   ],
+   "visual": "passage"
+  },
+  {
+   "id": "astra-teas-04",
+   "category": "reading",
+   "subcategory": "Craft & Structure",
+   "topic": "Inferring a word’s meaning",
+   "level": "intermediate",
+   "exam": [
+    "TEAS",
+    "HESI"
+   ],
+   "teasSection": "Reading",
+   "hesiSection": "Reading Comprehension",
+   "q": "When the donor withdrew the promised lumber, the crew had to improvise. It built the stage from sturdy packing crates already in the hall. Which meaning best fits “improvise”?",
+   "choices": [
+    "Devise a solution with available materials",
+    "Work faster to meet a revised deadline",
+    "Make a permanent change to the design",
+    "Estimate a project’s cost before starting"
+   ],
+   "answer": 0,
+   "why": "The crew adapted to an unexpected shortage using available crates. Speed may be useful, but the account gives no new deadline.",
+   "wrong": [
+    null,
+    "Nothing in the account mentions a new deadline or needing speed; the crew's problem was missing lumber, not time.",
+    "Using crates already in the hall was a workaround for the missing lumber, not a stated permanent redesign.",
+    "The crew built a substitute stage from available crates, so estimating cost before starting does not describe improvising here."
+   ],
+   "visual": "passage"
+  },
+  {
+   "id": "astra-teas-05",
+   "category": "reading",
+   "subcategory": "Integration of Knowledge & Ideas",
+   "topic": "Evaluating a claim",
+   "level": "intermediate",
+   "exam": [
+    "TEAS",
+    "HESI"
+   ],
+   "teasSection": "Reading",
+   "hesiSection": "Reading Comprehension",
+   "q": "A coordinator says a peer-mentoring program raised pass rates because 88% of participants passed, compared with 71% of nonparticipants. Students chose whether to enroll. Which added finding most weakens a causal interpretation?",
+   "choices": [
+    "The groups took the same proctored final exam",
+    "Participants had stronger scores before joining",
+    "The two groups included several age ranges",
+    "Participants met with mentors most weeks"
+   ],
+   "answer": 1,
+   "why": "A preexisting performance advantage could help explain the difference. A common final assessment improves comparability but does not address self-selection.",
+   "wrong": [
+    "A common exam makes the groups more comparable, so it does not weaken the claim that mentoring caused the gap.",
+    null,
+    "Having varied ages in both groups does not by itself explain why participants passed at a higher rate.",
+    "Regular meetings show participants actually received mentoring, which supports rather than weakens the program explanation."
+   ],
+   "visual": "passage"
+  },
+  {
+   "id": "astra-teas-06",
+   "category": "reading",
+   "subcategory": "Craft & Structure",
+   "topic": "Author’s purpose",
+   "level": "intermediate",
+   "exam": [
+    "TEAS",
+    "HESI"
+   ],
+   "teasSection": "Reading",
+   "hesiSection": "Reading Comprehension",
+   "q": "An editorial says, “A bicycle rack costs less than a parking space. Still, a rack outside a locked gate does little for someone leaving a night class. Count the racks students can reach when they need them.” Why does the writer mention the locked gate?",
+   "choices": [
+    "To explain the main expense of evening classes",
+    "To question whether racks cost less than parking",
+    "To recommend a new location for every bicycle rack",
+    "To show why hours matter when measuring access"
+   ],
+   "answer": 3,
+   "why": "The gate illustrates how a rack can exist yet be unusable. The writer accepts the cost comparison and questions what a simple count measures.",
+   "wrong": [
+    "The gate example is about reaching a rack at night, not about what evening classes cost.",
+    "The writer accepts that a rack costs less than a parking space and questions access, not that cost comparison.",
+    "The writer does not call for moving every rack, only for counting racks students can actually reach when needed.",
+    null
+   ],
+   "visual": "passage"
+  },
+  {
+   "id": "astra-teas-20",
+   "category": "english",
+   "subcategory": "Conventions of Standard English",
+   "topic": "Agreement",
+   "level": "intermediate",
+   "exam": [
+    "TEAS"
+   ],
+   "teasSection": "English & Language Usage",
+   "q": "Which sentence follows standard subject–verb agreement?",
+   "choices": [
+    "The rooms on the missing list needs checking.",
+    "The list of rooms near the stairs is missing.",
+    "The lists of rooms near the stairs is missing.",
+    "The list of rooms near the stairs are missing."
+   ],
+   "answer": 1,
+   "why": "The subject “list” is singular and takes “is.” The nearby plural “rooms” belongs to a prepositional phrase and cannot make “list” plural.",
+   "wrong": [
+    "The plural subject 'rooms' cannot take the singular verb 'needs'; it would need 'need'.",
+    null,
+    "The subject 'lists' is plural, so the singular verb 'is' does not agree with it.",
+    "The subject 'list' is singular despite the nearby plural 'rooms,' so the plural verb 'are' is wrong."
+   ],
+   "visual": "grammar"
+  },
+  {
+   "id": "astra-teas-21",
+   "category": "english",
+   "subcategory": "Conventions of Standard English",
+   "topic": "Pronoun clarity",
+   "level": "intermediate",
+   "exam": [
+    "TEAS"
+   ],
+   "teasSection": "English & Language Usage",
+   "q": "Ava asked Lin to check a chart because Lin had noticed a mismatch. Which version preserves who noticed it and who should check?",
+   "choices": [
+    "Lin asked Ava to check the chart after Lin spotted a mismatch.",
+    "After she spotted a mismatch, Ava asked Lin to check the chart.",
+    "Ava spotted a mismatch, so she asked Lin to check the chart.",
+    "Lin noticed the mismatch, so Ava asked Lin to check the chart."
+   ],
+   "answer": 3,
+   "why": "Naming Lin as the observer and the person asked preserves both roles. Putting Lin in the role of requester reverses the direction of the request.",
+   "wrong": [
+    "This reverses the request, making Lin the asker instead of Ava, even though Lin still spots the mismatch.",
+    "The pronoun 'she' here points to Ava as the one who spotted it, but the original says Lin, not Ava, noticed the mismatch.",
+    "This credits Ava with spotting the mismatch, but the original says Lin noticed it.",
+    null
+   ],
+   "visual": "grammar"
+  },
+  {
+   "id": "astra-teas-22",
+   "category": "english",
+   "subcategory": "Conventions of Standard English",
+   "topic": "Punctuation",
+   "level": "intermediate",
+   "exam": [
+    "TEAS"
+   ],
+   "teasSection": "English & Language Usage",
+   "q": "Which sentence uses a conjunctive adverb correctly to join two independent clauses in one sentence?",
+   "choices": [
+    "The room was small; however, it held the entire team.",
+    "The room was small however; it held the entire team.",
+    "The room was small; however it held the entire team.",
+    "The room was small, however, it held the entire team."
+   ],
+   "answer": 0,
+   "why": "A semicolon separates the complete clauses, and a comma follows introductory “however.” A comma before “however” alone leaves a comma splice.",
+   "wrong": [
+    null,
+    "Here 'however' is placed before the semicolon, so the semicolon does not separate the two clauses with 'however' introducing the second.",
+    "A comma must follow introductory 'however' after the semicolon, and this version omits it.",
+    "Using only a comma before 'however' to join two independent clauses creates a comma splice; a semicolon is needed."
+   ],
+   "visual": "grammar"
+  },
+  {
+   "id": "astra-teas-23",
+   "category": "english",
+   "subcategory": "Conventions of Standard English",
+   "topic": "Revision",
+   "level": "intermediate",
+   "exam": [
+    "TEAS"
+   ],
+   "teasSection": "English & Language Usage",
+   "q": "A report must state who completed the count and when, in active voice. Which sentence meets both requirements?",
+   "choices": [
+    "The night crew completed the kit count at dawn.",
+    "The night crew finished counting the kits.",
+    "At dawn, the kits were counted by the night crew.",
+    "At dawn, the count of the kits was complete."
+   ],
+   "answer": 0,
+   "why": "The crew performs the action, and “at dawn” gives the time. The wording “were counted” contains both facts but uses the passive voice.",
+   "wrong": [
+    null,
+    "This is active and names the crew, but it omits when the count was completed, which the report requires.",
+    "This gives who and when, but 'were counted' is passive voice, not the required active voice.",
+    "This gives the time but does not state who completed the count, and 'was complete' does not name the crew acting."
+   ],
+   "visual": "grammar"
+  },
+  {
+   "id": "astra-teas-24",
+   "category": "english",
+   "subcategory": "Knowledge of Language",
+   "topic": "Paragraph organization",
+   "level": "intermediate",
+   "exam": [
+    "TEAS"
+   ],
+   "teasSection": "English & Language Usage",
+   "q": "A paragraph opens with “The old system routed every call to one desk.” It ends with “After the change, callers reached the right office more quickly.” Which sentence best connects them?",
+   "choices": [
+    "Several offices received a high volume of calls each morning.",
+    "The original desk stood near the main entrance to the building.",
+    "A new phone menu directed callers to the office they selected.",
+    "Staff measured average wait times during the previous year."
+   ],
+   "answer": 2,
+   "why": "The menu explains what changed and why routing improved. Measuring wait times provides context but leaves “the change” unidentified.",
+   "wrong": [
+    "Call volume does not explain what changed in routing between the old single desk and the faster result.",
+    "The desk's location does not connect the old routing system to why callers later reached the right office faster.",
+    null,
+    "Measuring wait times gives context but never identifies the change that improved routing."
+   ],
+   "visual": "grammar"
+  },
+  {
+   "id": "astra-teas-25",
+   "category": "english",
+   "subcategory": "Conventions of Standard English",
+   "topic": "Precision",
+   "level": "intermediate",
+   "exam": [
+    "TEAS"
+   ],
+   "teasSection": "English & Language Usage",
+   "q": "A writer wants to say that both reviewers independently reached the same conclusion. Which wording preserves both facts?",
+   "choices": [
+    "The reviewers discussed a common finding.",
+    "Working separately, both reviewers agreed.",
+    "The reviewers submitted separate reports.",
+    "Working together, the reviewers agreed."
+   ],
+   "answer": 1,
+   "why": "Working separately conveys independence, and agreement conveys the result. Separate reports can contain different conclusions.",
+   "wrong": [
+    "Discussing together does not show they worked independently, and a common finding is vaguer than reaching the same conclusion separately.",
+    null,
+    "Separate reports could contain different conclusions, so this shows separate paperwork but not agreement.",
+    "This states agreement but contradicts independence, because they are described as working together, not separately."
+   ],
+   "visual": "grammar"
   }
- ],
+],
  "flashcards": [
   {
    "id": "card-reading-01",

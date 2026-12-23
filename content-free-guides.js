@@ -32,17 +32,17 @@
 
   /* READING: text features, misleading graphics, sources, rhetoric */
   add(R('r01',KI,'Text features'),
-   "A student needs every page where a textbook discusses the kidneys, including pages outside the urinary chapter.\n\nWhich text feature should the student use first?",
-   "The index at the back",
-   ["The glossary of terms","The preface by the author","The table of contents"],
-   "An index lists topics alphabetically with every page where each appears. Strategy: contents shows chapters, an index finds a topic anywhere.",
-   ["A glossary defines words; it does not track every discussion.","A preface explains the book's purpose, not page locations.","Contents lists chapter starts, so scattered mentions are missed."]);
+   "A student wants to locate discussions of the kidneys scattered across several chapters. Which feature offers the best starting point?",
+   "Subject index",
+   ["Chapter outline", "Glossary entry", "List of illustrations"],
+   "An index directs readers to selected pages by topic. A glossary mainly defines terms, and an index may omit passing mentions.",
+   ["A chapter outline only shows how one chapter is organized, so it cannot locate kidney discussions scattered across several chapters.", "A glossary entry defines the term for the kidneys but does not point to the pages where they are discussed throughout the book.", "A list of illustrations locates pictures, not the written discussions of the kidneys spread across chapters."]);
   add(R('r02',KI,'Footnotes'),
-   "A report states that clinic visits rose 18 percent. A footnote adds: '2024 figures exclude the mobile clinic, which opened in 2025.'\n\nWhy does the footnote matter?",
-   "The years are not counted the same way",
-   ["The mobile clinic caused every added visit","Clinic visits really fell during both years","Percentages can never be used in reports"],
-   "Adding a new clinic to only one year can inflate the rise.",
-   ["The note warns about counting; it does not prove the whole cause.","Nothing says visits fell.","Percentages are fine when the groups match."]);
+   "A clinic network reports 18% more visits in 2025 than in 2024. A mobile unit joined in 2025. What comparison would best isolate growth at continuing sites?",
+   "Visits at the same locations in both years",
+   ["Combined visits per employee in the network", "Total network visits in each calendar year", "Mobile visits as a fraction of 2025 visits"],
+   "Holding locations fixed removes the new unit from both totals. Network totals mix expansion with changes at existing sites.",
+   ["Visits per employee mixes in staffing changes and still counts the new mobile unit, so it does not isolate growth at continuing sites.", "Total network visits include the mobile unit that joined in 2025, so the comparison mixes expansion with growth at existing sites.", "The mobile unit's share of 2025 visits only describes that one year and never compares the same continuing sites across both years."]);
   add(R('r03',IK,'Misleading graphics','bar-graph'),
    "A bar graph compares scores of 92 and 95, but its vertical axis starts at 90. The second bar looks several times taller than the first.\n\nWhat is the best criticism?",
    "The cut axis exaggerates a small gap",
@@ -50,21 +50,22 @@
    "Starting at 90 hides most of each bar. Trap check: read the axis before the bar heights.",
    ["Bars can compare scores when the scale is honest.","95 is still higher than 92.","Three points is a real, modest difference."]);
   add(R('r04',IK,'Primary sources'),
-   "Which source is a primary source about a hospital's opening day in 1962?",
-   "A nurse's diary written that week",
-   ["A textbook chapter printed in 2020","An encyclopedia summary of hospitals","A documentary narrated last year"],
-   "A primary source comes directly from the time or a participant.",
-   ["A later textbook interprets earlier records.","An encyclopedia is a later summary.","A recent documentary is built from other sources."]);
+   "Decades later, which source gives a firsthand account of a hospital opening?",
+   "An interview with the nurse who admitted the first patient",
+   ["A historian’s analysis of the opening-day photographs", "An anniversary article summarizing that nurse’s interview", "A reference entry compiled from the first year’s papers"],
+   "A participant can give firsthand evidence decades later. The article interprets the interview for readers.",
+   ["A historian analyzing photographs is giving a secondhand interpretation, not a firsthand account from someone who was there.", "An anniversary article summarizing the nurse's interview is a secondhand retelling, not the nurse's own firsthand account.", "A reference entry compiled from old papers is a secondary summary, not an account by a participant in the opening."]);
   add(R('r05',IK,'Research types'),
    "Researchers interview 24 patients about what made discharge instructions confusing, then group the answers into themes. They report no scores.\n\nThis study is mainly which type?",
    "Qualitative",["Quantitative","Experimental","Longitudinal"],
    "Interviews and themes are qualitative. Hook: quality of experience, not quantity.",
    ["Quantitative work centers on numerical measurement.","Nothing was manipulated against a control.","No group was followed across time."]);
   add(R('r06',CS,'Rhetorical appeals'),
-   "A speaker begins: 'In twenty years as a respiratory therapist, I have trained hundreds of students to check oxygen equipment.'\n\nThe sentence mainly builds which appeal?",
-   "Credibility",["Emotion","Logic","Humor"],
-   "Experience and training establish the speaker's credibility, or ethos.",
-   ["No feelings are being stirred yet.","No evidence or reasoning chain is given.","The sentence is not trying to be funny."]);
+   "A presenter opens by mentioning twenty years of respiratory care and hundreds of students taught. What is the main purpose of that opening?",
+   "Establish the speaker’s relevant experience",
+   ["Compare the quality of two training methods", "Estimate the size of the current audience", "Demonstrate the success of a technique"],
+   "The experience lends credibility. Training many people does not by itself show how effective a particular technique was.",
+   ["The opening never compares two training methods, so comparing their quality cannot be its purpose.", "Twenty years of experience and hundreds of students say nothing about how many people are in the current audience.", "Teaching hundreds of students shows experience, but it does not by itself demonstrate that a particular technique succeeded."]);
   add(R('r07',CS,'Figurative language'),
    "After the storm, the clinic's generator was a heartbeat in the dark building.\n\nThe phrase 'a heartbeat' is an example of which device?",
    "Metaphor",["Simile","Alliteration","Hyperbole"],
@@ -82,11 +83,11 @@
    "The exception controls: sooner if airflow drops. Circle words like unless, except and sooner.",
    ["Three months is the normal limit, not a reason to ignore the exception.","The label expressly forbids running it unfiltered.","Rinsing is weekly."]);
   add(R('r10',IK,'Claim and counterclaim'),
-   "A writer argues that evening classes help working students. She then admits evening sections cost more to staff, but shows enrollment covered the cost.\n\nThe admission about staffing cost is which of the following?",
-   "A counterclaim she answers",
-   ["Her main claim about students","A summary of the whole piece","An unrelated personal anecdote"],
-   "She raises the opposing point, then responds with enrollment evidence.",
-   ["Her claim is that evening classes help.","One objection is not the whole summary.","Staffing cost is directly relevant."]);
+   "A writer argues that evening classes help working students. She then admits evening sections cost more to staff, but shows enrollment covered the cost. What role does the cost information play in the argument?",
+   "It acknowledges a concern the writer then addresses",
+   ["It establishes the main reason enrollment increased", "It supplies evidence about students’ working hours", "It limits the recommendation to a specific budget"],
+   "The writer grants that staffing costs rise before showing how enrollment revenue covered them. Cost alone cannot explain enrollment.",
+   ["The cost information does not explain why enrollment increased; it is the enrollment itself that is then shown to have covered the cost.", "Higher staffing costs for evening sections provide no evidence about the hours students spend working.", "The writer does not restrict the recommendation to a specific budget; she answers the cost concern by showing enrollment covered it."]);
   add(R('r11',KI,'Summary scope'),
    "A passage explains three causes of medication errors: look-alike labels, interruptions, and unclear abbreviations. It ends with safeguards for each cause.\n\nWhich summary has the right scope?",
    "Three causes of errors and safeguards for each",
@@ -102,10 +103,11 @@
 
   /* MATH: reverse percents, dimensional analysis, graph choice, traps */
   add(M('m01',NA,'Reverse percent','percent-grid','percent-whole'),
-   "18 is 15 percent of what number?",
-   "120",["33","83","270"],
-   "The whole is unknown: 18 divided by 0.15 is 120.",
-   ["That adds 18 and 15.","That divides the percent by the part.","That multiplies 18 by 15."]);
+   "A box has 27 blue pens, representing 18% of its contents. How many pens are there?",
+   "150",
+   ["123", "180", "135"],
+   "Divide 27 by 0.18 to get 150. The other 123 pens are only the nonblue group.",
+   ["This is the count of non-blue pens, 150 − 27, not the total number of pens in the box.", "If there were 180 pens, 27 blue pens would be 15 percent of them, not 18 percent.", "If there were 135 pens, 27 blue pens would be 20 percent of them, not 18 percent."]);
   add(M('m02',NA,'Original price','percent-grid','percent-whole'),
    "After a 20 percent discount, a monitor costs $64. What was the original price?",
    "$80",["$76.80","$84","$51.20"],
@@ -168,30 +170,34 @@
    "20 ounces for $5 is $0.25 per ounce, lower than the others.",
    ["That is $0.30 per ounce.","That is $0.35 per ounce.","That is $0.30 per ounce."]);
   add(M('m14',NA,'Fraction of a remainder','fraction-bar','remainder-fraction'),
-   "A cart holds 240 gloves. One fourth are used Monday. One third of the remainder are used Tuesday. How many remain?",
-   "120",["100","140","80"],
-   "After Monday 180 remain; one third of 180 is 60, leaving 120.",
-   ["That takes both fractions from the original 240.","That uses too little on Tuesday.","That removes half of the remainder."]);
+   "A pantry uses one quarter of 320 cans and then half the remainder. How many are left?",
+   "120",
+   ["160", "240", "80"],
+   "After 80 are used, 240 remain. Half of 240 is 120. Taking both fractions of 320 would leave 80.",
+   ["This takes half of the original 320 cans, ignoring that a quarter was already used before the halving.", "This is the amount left after using one quarter of 320, before half of that remainder is used.", "This applies both fractions to the original 320, instead of taking the second half from the 240 that remained."]);
   add(M('m15',MD,'Dimensional analysis','conversions','gallons-cups'),
-   "How many cups are in 3 gallons?",
-   "48 cups",["12 cups","24 cups","36 cups"],
-   "3 gallons x 4 quarts x 4 cups = 48 cups.",
-   ["That is the number of quarts.","That stops one conversion short.","That uses 12 cups per gallon."]);
+   "How many US cups make 2.5 US gallons?",
+   "40 cups",
+   ["10 cups", "20 cups", "32 cups"],
+   "Each gallon contains 16 cups, giving 40. The value 20 counts pints.",
+   ["This counts quarts, since 2.5 gallons is 10 quarts, but each quart still holds 4 cups.", "This counts pints, since 2.5 gallons is 20 pints, and each pint is 2 cups.", "This is the number of cups in exactly 2 gallons, leaving out the 8 cups in the extra half gallon."]);
   add(M('m16',NA,'At least','equation-balance','at-least'),
    "A clinic needs at least 150 masks. It has 42. Masks come in packs of 12. What is the fewest packs to buy?",
    "9",["8","12.5","13"],
    "108 more are needed, and 108 divided by 12 is exactly 9 packs.",
    ["8 packs gives only 138 total.","Packs must be whole, and 42 masks are already on hand.","That ignores the masks already in stock and rounds up."]);
   add(M('m17',NA,'Average speed','line-graph','speed'),
-   "A driver goes 60 miles in 1 hour, then returns the same 60 miles in 1.5 hours. What is the average speed for the whole trip?",
-   "48 mph",["50 mph","45 mph","60 mph"],
-   "Total distance 120 miles divided by total time 2.5 hours is 48. Never average the two speeds.",
-   ["That averages 60 and 40, the trap.","That uses the wrong total time.","That is only the outbound speed."]);
+   "A runner travels 6 miles in one hour and 6 miles in two hours. What is the average speed over the trip?",
+   "4 mph",
+   ["6 mph", "4.5 mph", "3 mph"],
+   "Twelve miles in three hours gives 4 mph. The simple mean of the two speeds, 4.5, gives the legs equal time weights when their durations differ.",
+   ["This is only the speed of the first leg, 6 miles in one hour, and ignores the slower second leg.", "This is the simple mean of the two leg speeds, 6 and 3, which wrongly gives both legs equal time weight even though they lasted one and two hours.", "This is only the speed of the second leg, 6 miles in two hours, and ignores the faster first leg."]);
   add(M('m18',NA,'Exponent quotient','equation-balance','exponent-quotient'),
-   "What is 3^5 divided by 3^2?",
-   "27",["9","81","3"],
-   "Same base: subtract exponents, 3^3 = 27.",
-   ["That is 3^2.","That is 3^4.","That divides the exponents."]);
+   "Evaluate 2⁶ ÷ 2³.",
+   "8",
+   ["64", "16", "4"],
+   "Cancel three factors of two to leave 2³ = 8. Dividing exponents instead gives 2² = 4.",
+   ["This is just 2⁶, the numerator on its own, without dividing by 2³.", "This leaves four factors of two, but dividing by 2³ cancels three of the six factors, leaving only three.", "This divides the exponents, 6 ÷ 3 = 2, giving 2², instead of subtracting them to get 2³."]);
   add(M('m19',NA,'Absolute value','number-line','absolute-value'),
    "What is |-8| + |3 - 10|?",
    "15",["-15","1","21"],
@@ -233,11 +239,12 @@
    "Contract",["Relax and fill","Close their valves only","Receive atrial blood"],
    "The top number is systolic pressure during ventricular contraction.",
    ["Relaxation gives the lower diastolic number.","Valve closure alone is not the pressure peak.","Filling occurs during diastole."]);
-  add(ap('a08','Breathing control','lungs'),"Which chemical change most strongly drives faster breathing in a healthy person?",
-   "Rising carbon dioxide",
-   ["Rising blood glucose","Falling body temperature","Rising oxygen saturation"],
-   "Medullary sensors respond chiefly to carbon dioxide and the acidity it creates.",
-   ["Glucose is regulated mainly by hormones.","Cooling does not drive ventilation this way.","More oxygen does not demand faster breathing."]);
+  add(ap('a08','Breathing control','lungs'),
+   "In a healthy person at rest, what change usually increases ventilatory drive through central chemoreceptors?",
+   "Rising arterial carbon dioxide",
+   ["Rising cerebrospinal fluid pH", "Falling arterial carbon dioxide", "Rising arterial oxygen content"],
+   "Rising CO₂ lowers pH near the receptors and increases respiratory drive. A rise in pH usually has the opposite effect.",
+   ["A rise in cerebrospinal fluid pH is the opposite signal, since central chemoreceptors increase drive when pH falls.", "Falling arterial carbon dioxide raises pH near the receptors and lowers ventilatory drive instead of increasing it.", "Central chemoreceptors respond mainly to carbon dioxide and the resulting pH change, not to a rise in arterial oxygen content."]);
   add(ap('a09','Digestive enzymes','digestive'),"Which enzyme begins starch digestion in the mouth?",
    "Amylase",["Lipase","Pepsin","Lactase"],
    "Salivary amylase starts breaking starch into smaller sugars.",
@@ -268,26 +275,29 @@
 
   /* BIOLOGY */
   var bi=function(id,t,v,f){return S(id,'biology','Biology',t,v,'Biology',f);};
-  add(bi('b01','Cell transport','cell'),"Moving ions against their concentration gradient requires which of the following?",
-   "ATP and a membrane protein",
-   ["No energy at all","Only an open channel","A hypertonic bath"],
-   "Active transport spends ATP to move substances uphill.",
-   ["Uphill movement is not passive.","Channels allow downhill movement.","Tonicity describes water movement, not ion pumping."]);
-  add(bi('b02','Cells','cell'),"Proteins meant for secretion are first built at ribosomes attached to which structure?",
-   "Rough endoplasmic reticulum",
-   ["Smooth endoplasmic reticulum","Lysosome","Centriole"],
-   "Rough endoplasmic reticulum is rough because ribosomes coat it.",
-   ["Smooth endoplasmic reticulum makes lipids and detoxifies.","Lysosomes digest materials.","Centrioles help organize division."]);
+  add(bi('b01','Cell transport','cell'),
+   "Which mechanism can move one solute against its electrochemical gradient without directly hydrolyzing ATP at that carrier?",
+   "Coupling to downhill ion flow",
+   ["Facilitated diffusion by a carrier", "Passage through an open channel", "Simple diffusion through lipid"],
+   "Secondary active transport uses energy stored in another gradient. Facilitated diffusion alone remains downhill.",
+   ["Facilitated diffusion through a carrier still moves a solute downhill only, so it cannot push one against its gradient.", "Passage through an open channel is passive and downhill, so it cannot move a solute against its gradient.", "Simple diffusion through lipid is also downhill only and supplies no energy to move a solute against its gradient."]);
+  add(bi('b02','Cells','cell'),
+   "After a secretory signal sequence directs a translating ribosome to a membrane, where does the growing protein typically enter?",
+   "Rough ER lumen",
+   ["Mitochondrial matrix", "Golgi cisterna", "Lysosome lumen"],
+   "Translation begins on a cytosolic ribosome, then the emerging chain enters the ER. Golgi processing usually comes later.",
+   ["The mitochondrial matrix receives proteins targeted to mitochondria, not chains carrying a secretory signal sequence.", "The Golgi processes proteins later, after they have first entered the rough ER, so it is not the entry point.", "The lysosome is a later destination for some proteins, not the compartment a translating secretory chain first enters."]);
   add(bi('b03','Genetic material','dna'),"Which pairing correctly contrasts RNA with DNA?",
    "RNA uses uracil; DNA uses thymine",
    ["RNA is double; DNA is single","RNA has deoxyribose; DNA has ribose","RNA stores genes; DNA carries messages"],
    "Uracil replaces thymine in RNA.",
    ["DNA is usually double-stranded.","The sugars are reversed in that choice.","DNA stores genes; messenger RNA carries copies."]);
-  add(bi('b04','Enzymes','cell'),"Heating an enzyme far above its best temperature usually does which of the following?",
-   "Changes its shape and activity",
-   ["Makes it a different gene","Adds more substrate","Turns it into ATP"],
-   "Denaturing distorts the active site, so substrate no longer fits well.",
-   ["Heat does not rewrite a gene into an enzyme.","Substrate amount is separate.","Enzymes are proteins, not ATP."]);
+  add(bi('b04','Enzymes','cell'),
+   "Why might a protein enzyme lose activity when heated well above its optimum?",
+   "The active site loses its shape",
+   ["The protein gains more binding sites", "The activation barrier falls further", "The substrate concentration rises"],
+   "Heat can disrupt the folded protein. Lowering the barrier would generally speed the reaction.",
+   ["Heating past the optimum disrupts the folded protein rather than giving it extra binding sites.", "Lowering the activation barrier would generally speed a reaction up, not cause the loss of activity described.", "Heating the enzyme does not raise the substrate concentration, so that cannot explain the lost activity."]);
   add(bi('b05','Inheritance','genetics'),"A red flower crossed with a white flower gives all pink offspring. This pattern is which of the following?",
    "Incomplete dominance",
    ["Complete dominance","Sex linkage","Polyploidy"],
@@ -317,10 +327,12 @@
    "An anion",["A cation","An isotope","A neutron"],
    "Extra electrons make a negative anion. Hook: a cation is pawsitive; an anion is negative.",
    ["Cations lose electrons and are positive.","Isotopes differ in neutrons.","A neutron is a particle, not an ion."]);
-  add(ch('c03','Periodic table','periodic'),"Elements in group 1 of the periodic table generally have how many valence electrons?",
-   "One",["Two","Seven","Eight"],
-   "Group 1 atoms have one outer electron, which they lose readily.",
-   ["Two is group 2.","Seven describes halogens in group 17.","Eight is a full outer shell for noble gases."]);
+  add(ch('c03','Periodic table','periodic'),
+   "What do neutral lithium, sodium and potassium atoms have in common?",
+   "One valence electron",
+   ["Two occupied shells", "Seven valence electrons", "A complete valence shell"],
+   "Each alkali metal has a single outer electron. The number of occupied shells increases down this group.",
+   ["The occupied shell count grows down the group, from two for lithium to three for sodium and four for potassium.", "These alkali metals each have one valence electron, not seven, which is the count for halogens.", "A single outer electron means the valence shell is far from complete, not complete."]);
   add(ch('c04','Periodic table','periodic'),"Noble gases are unreactive mainly because they have which feature?",
    "A full outer electron shell",
    ["No electrons at all","Only one proton each","The largest nuclei known"],
@@ -345,10 +357,12 @@
    ["No motion at all","Fixed crystal positions","Stronger bonds to a container"],
    "Compression mainly removes empty space between gas particles.",
    ["Gas particles move rapidly.","Fixed positions describe many solids.","Container bonds do not explain compressibility."]);
-  add(ch('c09','Balancing','bonds','coefficient'),"Which coefficients balance H2 + O2 -> H2O?",
-   "2, 1, 2",["1, 1, 1","2, 2, 2","1, 2, 1"],
-   "2H2 + O2 -> 2H2O gives four hydrogen and two oxygen atoms on each side.",
-   ["That leaves an oxygen atom unmatched.","That gives four oxygens on the left and two on the right.","That badly unbalances both elements."]);
+  add(ch('c09','Balancing','bonds','coefficient'),
+   "Choose the smallest whole-number coefficients for N₂ + H₂ → NH₃.",
+   "1, 3, 2",
+   ["1, 2, 2", "2, 3, 2", "2, 6, 4"],
+   "Two ammonia molecules require two nitrogen and six hydrogen atoms. The 2, 6, 4 set balances but is twice the minimum.",
+   ["These coefficients give only 4 hydrogen atoms on the left but 6 in the two ammonia molecules on the right.", "These coefficients give 4 nitrogen atoms on the left but only 2 on the right, so nitrogen is unbalanced.", "These coefficients do balance the atoms, but every one is twice the smallest possible value."]);
   add(ch('c10','Acids and bases','ph-scale'),"Blue litmus paper turns red in a sample. The sample is most likely which of the following?",
    "Acidic",["Basic","Neutral","Saturated"],
    "Acids turn blue litmus red.",
@@ -500,7 +514,10 @@
 
   /* New formula and method cards, shown beside the problems. */
   var F = [
-    ['percent-whole','Percents','Finding the whole','Whole = part ÷ (p/100)','Use when the percent and part are known. After a discount, p is the percent still paid.'],
+    ['exponent-quotient','Fractions and numbers','Dividing powers, same base','aᵐ / aⁿ = aᵐ⁻ⁿ for a ≠ 0','Same base, so exponents subtract.'],
+    ['gallons-cups','Conversions','Gallons, quarts and cups','cups = US gallons × 4 quarts/gallon × 4 cups/quart','Chain the conversions so units cancel.'],
+    ['remainder-fraction','Fractions and numbers','Fraction of a remainder','remainder = starting count × (1 − first fraction) × (1 − second fraction)','Remainder means the second fraction has a smaller whole.'],
+    ['percent-whole','Percents','Finding the whole','whole = part/(percent/100)','Use when the percent and part are known. After a discount, p is the percent still paid.'],
     ['miles-feet','Conversions','Miles and feet','1 mile = 5,280 feet','Miles to feet: multiply. Feet to miles: divide.'],
     ['like-terms','Algebra','Combining like terms','Add coefficients only when the variable parts match exactly.','Constants combine with constants, never with x terms.'],
     ['variables-both-sides','Algebra','Variables on both sides','Move variable terms to one side and constants to the other, then divide.','Undo each move on both sides so the equation stays balanced.'],
@@ -510,10 +527,7 @@
     ['mean-missing','Data and graphs','Missing mean value','Needed total = target mean × count; missing = needed total − known sum','Build the whole total first.'],
     ['graph-choice','Data and graphs','Choosing a graph','Touching bars count number intervals. Joined points show change over time. Slices show parts of a whole. Paired dots compare two variables.','Match the graph to the kind of data, not the topic.'],
     ['unit-rate','Ratios, rates and proportions','Unit price','Unit price = total price ÷ number of units','Lower price for one unit is the better buy.'],
-    ['remainder-fraction','Fractions and numbers','Fraction of a remainder','Subtract the first part, then take the next fraction of what is left.','Remainder means the second fraction has a smaller whole.'],
-    ['gallons-cups','Conversions','Gallons, quarts and cups','1 gallon = 4 quarts, and 1 quart = 4 cups','Chain the conversions so units cancel.'],
     ['at-least','Algebra','At least problems','Find what is still needed, divide by pack size, and round up if any remainder remains.','Rounding down leaves you short.'],
-    ['exponent-quotient','Fractions and numbers','Dividing powers, same base','a^m ÷ a^n = a^(m − n)','Same base, so exponents subtract.'],
     ['absolute-value','Fractions and numbers','Absolute value','|x| is the distance of x from zero.','Work inside the bars first, then take the distance.'],
     ['atomic-mass','Science calculations','Neutrons from mass number','Neutrons = mass number − atomic number','Atomic number is protons. Mass number is protons plus neutrons.']
   ];
@@ -527,30 +541,30 @@
   function sol(ask,setup,steps,check,remember){return{ask:ask,setup:setup,steps:steps,check:check,remember:remember,verify:[]};}
   var SOL = {
     'x-m01': sol('Percent increase from 80 to 92.','(92 - 80) / 80 x 100',['Change is 12.','12 / 80 = 0.15.','0.15 x 100 = 15 percent.'],'80 x 1.15 = 92.','Divide by the original.'),
-    'x-m02': sol('Solve 4x - 7 = 21.','4x = 21 + 7',['Add 7 to both sides: 4x = 28.','Divide by 4.','x = 7.'],'4(7) - 7 = 21.','Undo subtraction before division.'),
+    'x-m02': sol("Solve 4x − 9 = 23.","x = (c + b)/a for ax − b = c",["Add 9 and divide 32 by 4. Ignoring the subtraction gives 23/4 = 5.75."],'',''),
     'x-m03': sol('Scale 3 grams in 250 mL to 1,000 mL.','3/250 = x/1000',['1,000 is 4 times 250.','Multiply salt by 4.','x = 12 grams.'],'12/1000 simplifies to 3/250.','Same strength, same ratio.'),
-    'x-m04': sol('Subtract 1/4 from 7/10.','14/20 - 5/20',['Common denominator 20.','7/10 = 14/20 and 1/4 = 5/20.','14 - 5 = 9, so 9/20.'],'9/20 + 5/20 = 14/20.','Common denominator first.'),
+    'x-m04': sol("Compute 4/5 − 1/3.","a/b − c/d = (ad − bc)/(bd)",["Use 12/15 − 5/15 = 7/15. The 11/15 error leaves the numerator of the second term unscaled."],'',''),
     'x-m05': sol('Split 35 in a 3 to 2 ratio.','35 / (3 + 2) = 7 per part',['Five parts total.','Each part is 7.','Laptops are 3 x 7 = 21.'],'21 + 14 = 35.','Add ratio parts first.'),
     'x-m06': sol('Solve -3x > 12.','x < 12 / -3',['Divide by -3.','Dividing by a negative flips the sign.','x < -4.'],'Try -5: 15 > 12.','Negative division flips inequalities.'),
-    'x-m07': sol('Evaluate 6 + 4 x 3^2 - 5.','6 + 4(9) - 5',['Exponent first: 9.','Multiply: 36.','6 + 36 - 5 = 37.'],'37 + 5 - 6 = 36.','Exponents before multiplication.'),
+    'x-m07': sol("Evaluate 8 + 3 × 4² − 6.","a + b × c² − d = a + b × c × c − d",["Square first to get 16, then compute 8 + 48 − 6. The value 26 uses 4 × 2 in place of 4²."],'',''),
     'x-m08': sol('35 percent of 240.','0.35 x 240',['35 percent is 0.35.','0.35 x 240 = 84.'],'84 / 240 = 0.35.','Percent of means multiply.'),
     'x-m09': sol('Order negatives, 1/3 and 0.8.','-1.5, -0.25, 0.33, 0.8',['Convert 1/3 to about 0.33.','Negatives come first, farther from zero first.','Then positives in size order.'],'Read left to right on a number line.','More negative means smaller.'),
     'x-m10': sol('Discount then tax on $60.','60 x 0.75 x 1.08',['Sale price is $45.','Tax is 8 percent of 45, or $3.60.','Total is $48.60.'],'48.60 / 1.08 = 45.','Tax the sale price.'),
     'x-m11': sol('Estimate 49.7 x 6.1.','50 x 6',['Round 49.7 to 50.','Round 6.1 to 6.','Estimate 300.'],'Exact value is near 303.','Friendly numbers, not wild ones.'),
     'x-m12': sol('Speed for 54 km in 2.25 hours.','54 / 2.25',['Distance divided by time.','54 / 2.25 = 24 km/h.'],'24 x 2.25 = 54.','Speed is distance over time.'),
     'x-m13': sol('Mean of five scores.','430 / 5',['Sum is 430.','Divide by 5 scores.','Mean is 86.'],'86 x 5 = 430.','Mean uses every value.'),
-    'x-m14': sol('Median of six values.','(7 + 12) / 2',['Sort: 5, 5, 7, 12, 19, 21.','Middle pair is 7 and 12.','Average them: 9.5.'],'Three values sit on each side.','Sort before finding the middle.'),
+    'x-m14': sol("Find the median of 5, 8, 12, 4, 19 and 24.","even median = sum of middle two sorted values / 2",["The sorted middle pair is 8 and 12. Its average is 10. The sum 72 divided by 6 gives the mean, 12."],'',''),
     'x-m15': sol('2.75 liters to milliliters.','2.75 x 1,000',['One liter is 1,000 mL.','2.75 x 1,000 = 2,750 mL.'],'2,750 / 1,000 = 2.75.','Smaller unit, larger number.'),
     'x-m16': sol('Circle area, radius 5.','3.14 x 5^2',['Square the radius: 25.','3.14 x 25 = 78.5 square cm.'],'78.5 / 3.14 = 25.','Area squares the radius.'),
     'x-m17': sol('Hypotenuse with legs 9 and 12.','9^2 + 12^2 = c^2',['81 + 144 = 225.','Square root of 225 is 15.'],'15^2 = 225.','Right triangles only.'),
-    'x-m18': sol('Afternoon minus night admissions.','47 - 15',['Read only the two named shifts.','47 - 15 = 32.'],'32 + 15 = 47.','How many more means subtract.'),
-    'x-m19': sol('Direction of a rising scatterplot.','x rises, y rises',['Points climb to the right.','Both variables increase together.','That is a positive association.'],'A falling cloud would be negative.','Direction is the trend, not one point.'),
+    'x-m18': sol("Morning traffic was 38 visitors, afternoon 51 and evening 27. How many more arrived in the afternoon than evening?","difference = larger count − smaller count",["Subtract 27 from 51. Comparing afternoon with morning instead gives 13."],'',''),
+    'x-m19': sol("A line fitting a scatterplot passes through (2,66) and (6,78). What is the predicted change per extra hour studied?","slope = change in score / change in hours",["The expected rise of 12 spans four hours, so the gain per hour is 3. Twelve is the full rise."],'',''),
     'x-m20': sol('0.4 grams to milligrams.','0.4 x 1,000',['One gram is 1,000 mg.','0.4 x 1,000 = 400 mg.'],'400 / 1,000 = 0.4.','Move the decimal three places.'),
     'x-m21': sol('Box volume 8 by 5 by 4.','8 x 5 x 4',['Base is 40.','Times height 4 is 160 cubic cm.'],'160 / 4 = 40.','Volume uses three dimensions.'),
     'x-m22': sol('30 Celsius to Fahrenheit.','30 x 9/5 + 32',['30 x 1.8 = 54.','Add 32.','86 degrees Fahrenheit.'],'(86 - 32) x 5/9 = 30.','Multiply first, add 32 last.'),
-    'x-m23': sol('Range of the temperatures.','80 - 61',['Highest is 80.','Lowest is 61.','Range is 19.'],'61 + 19 = 80.','Range is spread, not maximum.'),
+    'x-m23': sol("Find the range of 43, 57, 48, 61 and 51.","range = maximum − minimum",["Subtract 43 from 61. The value 13 uses 48 in place of the minimum."],'',''),
     'x-m24': sol('Evaluate 3x - 2 at x = 6.','3(6) - 2',['Multiply first: 18.','Subtract 2.','y = 16.'],'16 + 2 = 18 = 3(6).','Substitute, then order of operations.'),
-    'y-m01': sol('18 is 15 percent of an unknown whole.','18 / 0.15',['Part divided by percent as a decimal.','18 / 0.15 = 120.'],'15 percent of 120 is 18.','Unknown whole means divide.'),
+    'y-m01': sol("A box has 27 blue pens, representing 18% of its contents. How many pens are there?","whole = part/(percent/100)",["Divide 27 by 0.18 to get 150. The other 123 pens are only the nonblue group."],'',''),
     'y-m02': sol('Original price when $64 remains after 20 percent off.','64 / 0.80',['You pay 80 percent.','64 / 0.80 = 80.'],'20 percent of 80 is 16; 80 - 16 = 64.','Divide by the percent still paid.'),
     'y-m03': sol('Meal plus 15 percent tip.','46 + 0.15(46)',['Tip is $6.90.','Add the meal.','Total $52.90.'],'52.90 / 1.15 = 46.','Total means add the tip back.'),
     'y-m04': sol('2.5 miles in feet.','2.5 x 5,280',['2 miles is 10,560 feet.','Half a mile is 2,640.','Total 13,200 feet.'],'13,200 / 5,280 = 2.5.','One mile is 5,280 feet.'),
@@ -563,11 +577,11 @@
     'y-m11': sol('Fifth score for a mean of 84.','84 x 5 - 331',['Needed total is 420.','Known sum is 331.','Missing score is 89.'],'331 + 89 = 420.','Build the total first.'),
     'y-m12': sol('Graph for score ranges.','Counts across touching ranges',['Data are grouped in number intervals.','Intervals touch each other.','That is a histogram.'],'Time would call for a line instead.','Match graph to data type.'),
     'y-m13': sol('Compare unit prices.','5.00 / 20 = 0.25',['20 ounces costs $0.25 each.','The others cost $0.30 or $0.35 each.','The 20-ounce pack wins.'],'0.25 x 20 = 5.00.','Price divided by units.'),
-    'y-m14': sol('Fraction of a remainder.','240 - 60 - 60',['Monday uses 60, leaving 180.','Tuesday uses one third of 180, or 60.','120 remain.'],'120 + 60 + 60 = 240.','The remainder is the new whole.'),
-    'y-m15': sol('3 gallons to cups.','3 x 4 x 4',['3 gallons is 12 quarts.','12 quarts is 48 cups.'],'48 / 16 = 3 gallons.','Chain units so they cancel.'),
+    'y-m14': sol("A pantry uses one quarter of 320 cans and then half the remainder. How many are left?","remainder = starting count × (1 − first fraction) × (1 − second fraction)",["After 80 are used, 240 remain. Half of 240 is 120. Taking both fractions of 320 would leave 80."],'',''),
+    'y-m15': sol("How many US cups make 2.5 US gallons?","cups = US gallons × 4 quarts/gallon × 4 cups/quart",["Each gallon contains 16 cups, giving 40. The value 20 counts pints."],'',''),
     'y-m16': sol('Packs needed to reach at least 150.','(150 - 42) / 12',['Need 108 more.','108 / 12 = 9 packs.'],'42 + 108 = 150.','Subtract stock first; round up if needed.'),
-    'y-m17': sol('Whole-trip average speed.','120 / 2.5',['Distance totals 120 miles.','Time totals 2.5 hours.','48 mph.'],'48 x 2.5 = 120.','Never average two speeds.'),
-    'y-m18': sol('Divide powers of 3.','3^(5 - 2) = 3^3',['Same base, subtract exponents.','3^3 = 27.'],'27 x 9 = 243 = 3^5.','Quotient subtracts exponents.'),
+    'y-m17': sol("A runner travels 6 miles in one hour and 6 miles in two hours. What is the average speed over the trip?","average speed = total distance / total elapsed time",["Twelve miles in three hours gives 4 mph. The simple mean of the two speeds, 4.5, gives the legs equal time weights when their durations differ."],'',''),
+    'y-m18': sol("Evaluate 2⁶ ÷ 2³.","aᵐ / aⁿ = aᵐ⁻ⁿ for a ≠ 0",["Cancel three factors of two to leave 2³ = 8. Dividing exponents instead gives 2² = 4."],'',''),
     'y-m19': sol('Absolute values.','8 + 7',['|-8| = 8.','3 - 10 = -7, whose distance is 7.','Total 15.'],'Both distances are positive.','Inside the bars first.'),
     'y-m20': sol('Evening students in a circle graph.','0.22 x 300',['Named parts total 78 percent.','Evening is 22 percent.','22 percent of 300 is 66.'],'66 / 300 = 0.22.','Percent left, then people.')
   };

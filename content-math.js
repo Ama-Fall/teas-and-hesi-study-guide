@@ -314,20 +314,20 @@
    "teasObjective": "M.1.2",
    "hesiSection": "Mathematics",
    "hesiTopic": "Decimals",
-   "q": "What is 7.2 ÷ 0.09?",
+   "q": "What is 6.3 divided by 0.07?",
    "choices": [
-    "8",
-    "80",
-    "800",
-    "0.8"
+    "90",
+    "900",
+    "0.9",
+    "9"
    ],
-   "answer": 1,
-   "why": "Multiply both numbers by 100: 720 ÷ 9 = 80.",
+   "answer": 0,
+   "why": "Multiplying both numbers by 100 gives 630 ÷ 7. Using 63 ÷ 7 changes the dividend by only a factor of ten.",
    "wrong": [
-    "That shifts the decimal points one place instead of two.",
     null,
-    "That shifts the decimal points one place too far.",
-    "Dividing by a number smaller than 1 makes the result larger than 7.2."
+    "900 is ten times too large, as if the problem had been scaled up to 6,300 ÷ 7.",
+    "0.9 moves the decimal the wrong way and makes the result far smaller than dividing 6.3 by a number less than 1 should give.",
+    "9 comes from calculating 63 ÷ 7 without correctly scaling both numbers, as in 630 ÷ 7, for the divisor 0.07."
    ],
    "visual": "number-line"
   },
@@ -374,20 +374,20 @@
    "teasObjective": "M.1.2",
    "hesiSection": "Mathematics",
    "hesiTopic": "Basic algebra",
-   "q": "What is 2³ × 2⁴?",
+   "q": "Find 3² × 3³.",
    "choices": [
-    "64",
-    "128",
-    "32",
-    "14"
+    "36",
+    "243",
+    "729",
+    "15"
    ],
    "answer": 1,
-   "why": "Add exponents with the same base: 2³⁺⁴ = 2⁷ = 128.",
+   "why": "Add exponents to get 3⁵ = 243. Multiplying the exponents would give 3⁶ = 729.",
    "wrong": [
-    "That is 2⁶, one factor of 2 short.",
+    "36 comes from adding the two values, 9 + 27, instead of multiplying 3² by 3³.",
     null,
-    "That is 2⁵, as if the exponents were not both counted.",
-    "That multiplies the exponents and the base instead of adding exponents."
+    "729 comes from multiplying the exponents, 2 × 3, to get 3⁶ instead of adding them to get 3⁵.",
+    "15 comes from adding the exponents and multiplying by the base, instead of raising 3 to the sum of the exponents."
    ],
    "visual": null
   },
@@ -404,20 +404,20 @@
    "teasObjective": "M.1.2",
    "hesiSection": "Mathematics",
    "hesiTopic": "Basic algebra",
-   "q": "What is √144 + 3²?",
+   "q": "Evaluate √169 + 4².",
    "choices": [
-    "21",
-    "15",
-    "27",
-    "153"
+    "29",
+    "17",
+    "3",
+    "185"
    ],
    "answer": 0,
-   "why": "√144 is 12 and 3² is 9, so the sum is 21.",
+   "why": "The principal root is 13, giving 13 + 16 = 29. Choosing −13 would produce 3.",
    "wrong": [
     null,
-    "That adds 12 + 3 and skips squaring the 3.",
-    "That uses 18 for √144 instead of 12.",
-    "That adds 144 + 9 without taking the square root."
+    "17 comes from adding 13 and 4, forgetting to square the 4 to get 16.",
+    "3 comes from using −13 for the square root, but the principal root √169 is the nonnegative 13.",
+    "185 comes from adding 169 itself to 16, instead of adding its square root, 13, to 16."
    ],
    "visual": null
   },
@@ -674,20 +674,20 @@
    "teasObjective": "M.1.4",
    "hesiSection": "Mathematics",
    "hesiTopic": "Basic algebra",
-   "q": "Solve x/4 + 3 = 11.",
+   "q": "Solve x/5 + 2 = 9.",
    "choices": [
-    "x = 32",
-    "x = 2.75",
-    "x = 56",
-    "x = 14"
+    "35",
+    "43",
+    "7",
+    "55"
    ],
    "answer": 0,
-   "why": "Subtract 3 to get x/4 = 8, then multiply by 4: x = 32.",
+   "why": "Subtract 2, then multiply 7 by 5. Doing 9 × 5 − 2 gives 43 because it fails to scale the added 2.",
    "wrong": [
     null,
-    "That divides 11 by 4 and ignores the + 3.",
-    "That adds 3 to 11 before multiplying by 4.",
-    "That undoes the operations in the wrong order."
+    "43 comes from doing 9 × 5 − 2, multiplying before subtracting the 2 so the added 2 is never scaled correctly.",
+    "7 is only 9 − 2; it stops before multiplying by 5 to undo the division by 5.",
+    "55 comes from doing (9 + 2) × 5, adding the 2 instead of subtracting it before multiplying."
    ],
    "visual": "equation-balance"
   },
@@ -821,20 +821,20 @@
    "teasObjective": "M.1.8",
    "hesiSection": "Mathematics",
    "hesiTopic": "Ratios and proportions",
-   "q": "A practice proportion says 250 units are in 5 mL of liquid. How many milliliters contain 375 units at the same strength?",
+   "q": "Five liters of paint cover 60 m². At this rate what volume covers 75 m²?",
    "choices": [
-    "3.3 mL",
-    "7.5 mL",
-    "15 mL",
-    "6.25 mL"
+    "5.75 L",
+    "6.25 L",
+    "4.00 L",
+    "7.50 L"
    ],
    "answer": 1,
-   "why": "375 is 1.5 times 250, so the volume is 1.5 × 5 mL = 7.5 mL.",
+   "why": "Use 5 × 75/60 = 6.25 L. Reversing the area ratio gives 4 L even though the area increased.",
    "wrong": [
-    "That flips the proportion and divides 250 by 375.",
+    "5.75 L adds only 0.75 L, but the extra 15 m² at 12 m² per liter needs another 1.25 L of paint.",
     null,
-    "15 mL would contain 750 units, twice as many.",
-    "That adds 1.25 mL instead of scaling by 375 ÷ 250 = 1.5."
+    "4.00 L reverses the area ratio, 5 × 60/75, and gives less paint even though the area to cover increased.",
+    "7.50 L overstates the paint needed, as if the rate were only 10 m² per liter instead of 12 m² per liter."
    ],
    "visual": "conversions"
   },
@@ -1088,20 +1088,20 @@
    ],
    "teasSection": "Math",
    "teasObjective": "M.2.2",
-   "q": "What is the median of 4, 8, 3, 11, 8, and 15?",
+   "q": "Find the median of 9, 2, 16, 4, 7 and 10.",
    "choices": [
-    "8",
-    "8.17",
-    "9.5",
-    "11"
+    "9",
+    "10",
+    "7",
+    "8"
    ],
-   "answer": 0,
-   "why": "Sorted, the values are 3, 4, 8, 8, 11, 15. The two middle values are both 8.",
+   "answer": 3,
+   "why": "Order the data as 2, 4, 7, 9, 10, 16. Average 7 and 9. The unsorted central pair would give 10.",
    "wrong": [
-    null,
-    "That is about the mean, not the median.",
-    "That averages 8 and 11 without sorting the list first.",
-    "11 is in the upper half once the values are sorted."
+    "9 is one of the two middle values, but with an even count the median is the average of 7 and 9, not 9 alone.",
+    "10 comes from averaging the unsorted middle pair, 16 and 4, instead of ordering the data first.",
+    "7 is the other middle value on its own, but the median here is the average of 7 and 9.",
+    null
    ],
    "visual": "number-line"
   },
@@ -1169,19 +1169,19 @@
    ],
    "teasSection": "Math",
    "teasObjective": "M.2.2",
-   "q": "A value of 100 is added to a data set of numbers near 10. Which measure changes the most?",
+   "q": "The set 8, 9, 10, 10, 13 gains a value of 40. How much does the mean increase?",
    "choices": [
-    "The median",
-    "The mode",
-    "The minimum",
-    "The mean"
+    "15",
+    "6",
+    "30",
+    "5"
    ],
    "answer": 3,
-   "why": "The mean uses every value in the total, so a large outlier pulls it up the most.",
+   "why": "The mean goes from 50/5 to 90/6. The new mean is 15 but the increase is only 5.",
    "wrong": [
-    "The median shifts only slightly because it depends on position.",
-    "One new value usually does not change the most frequent value.",
-    "Adding a large value does not change the smallest value.",
+    "15 is the new mean itself, 90/6, not the increase from the old mean of 10.",
+    "6 is the new count of values in the set, not the change in the mean.",
+    "30 is the gap between the added value 40 and the old mean 10, not the change after that value is averaged over six values.",
     null
    ],
    "visual": "bar-graph"
@@ -1520,20 +1520,20 @@
    ],
    "hesiSection": "Mathematics",
    "hesiTopic": "Roman numerals",
-   "q": "What number is the Roman numeral XCIV?",
+   "q": "What value does XLIX represent?",
    "choices": [
-    "84",
-    "104",
-    "114",
-    "94"
+    "51",
+    "71",
+    "49",
+    "69"
    ],
-   "answer": 3,
-   "why": "XC is 100 − 10 = 90 and IV is 4, so XCIV is 94.",
+   "answer": 2,
+   "why": "XL gives 40 and IX gives 9. Adding I to X instead produces 51. Reading both pairs as additions yields 71.",
    "wrong": [
-    "XC is 90, not 80.",
-    "That adds the X to C instead of subtracting it.",
-    "That reads both XC and IV as additions.",
-    null
+    "51 treats IX as an addition, 40 + 11, instead of using the subtractive pair IX = 9.",
+    "71 reads both pairs as additions, giving 60 + 11, instead of applying subtraction in both XL and IX.",
+    null,
+    "69 treats XL as an addition, 50 + 10, plus 9, instead of using the subtractive pair XL = 40."
    ],
    "visual": null
   },
@@ -1574,24 +1574,234 @@
    ],
    "hesiSection": "Mathematics",
    "hesiTopic": "Military time",
-   "q": "Write 8:45 p.m. in military (24-hour) time.",
+   "q": "Which two four-digit times represent 12:20 p.m. and 12:20 a.m., in that order?",
    "choices": [
-    "0845",
-    "1945",
-    "2045",
-    "2145"
+    "1220 and 0020",
+    "1220 and 2420",
+    "0020 and 1220",
+    "2420 and 0020"
    ],
-   "answer": 2,
-   "why": "For afternoon times add 12 to the hour: 8 + 12 = 20, so 2045.",
+   "answer": 0,
+   "why": "Noon uses hour 12 and midnight uses hour 00. Reversing them swaps the two halves of the day.",
    "wrong": [
-    "That is 8:45 in the morning.",
-    "That adds 11 hours instead of 12.",
     null,
-    "That adds 13 hours instead of 12."
+    "2420 is not how 12:20 a.m. is written; midnight uses hour 00, giving 0020.",
+    "This reverses the requested order, giving the a.m. time first and the p.m. time second.",
+    "2420 is not a valid way to write noon here, which is 1220, and this pair also puts the times in the wrong order."
    ],
    "visual": null
+  },
+  {
+   "id": "astra-teas-07",
+   "category": "math",
+   "subcategory": "Number & Algebra",
+   "topic": "Successive percent changes",
+   "level": "intermediate",
+   "exam": [
+    "TEAS",
+    "HESI"
+   ],
+   "teasSection": "Math",
+   "hesiSection": "Mathematics",
+   "q": "A supply room starts with 240 labels. Staff use 25% of them, then receive a shipment equal to 20% of the remaining stock. How many labels are now on hand?",
+   "choices": [
+    "228",
+    "216",
+    "192",
+    "204"
+   ],
+   "answer": 1,
+   "why": "After use, 180 remain. The shipment adds 36 for a total of 216. Subtracting a net 5% gives 228 because it applies both percentages to 240.",
+   "wrong": [
+    "This subtracts a net 5% from the original 240, but the 20% shipment applies only to the 180 left after use.",
+    null,
+    "This undercounts the shipment, because 20% of the remaining 180 is 36, bringing the total to 216, not 192.",
+    "This adds only 24 labels, but 20% of the 180 remaining labels is 36, for a total of 216."
+   ],
+   "visual": "conversions",
+   "formulaId": "astra-f-astra-teas-07"
+  },
+  {
+   "id": "astra-teas-08",
+   "category": "math",
+   "subcategory": "Measurement & Data",
+   "topic": "Unit conversion and rate",
+   "level": "intermediate",
+   "exam": [
+    "TEAS",
+    "HESI"
+   ],
+   "teasSection": "Math",
+   "hesiSection": "Mathematics",
+   "q": "A dispenser fills 18 bottles with 250 mL each in 3 minutes 45 seconds. At a steady rate, how many liters does it dispense per minute?",
+   "choices": [
+    "1.20 L/min",
+    "1.30 L/min",
+    "0.83 L/min",
+    "1.50 L/min"
+   ],
+   "answer": 0,
+   "why": "The volume is 4.5 L and the time is 3.75 minutes. Dividing gives 1.20 L/min. Using 3.45 minutes gives about 1.30 because it treats seconds as hundredths.",
+   "wrong": [
+    null,
+    "This uses 3.45 minutes for 3 minutes 45 seconds, treating 45 seconds as hundredths instead of 45/60 of a minute.",
+    "This divides the time by the volume instead of volume by time, giving the reciprocal rate.",
+    "This comes from using 3 minutes flat and ignoring the extra 45 seconds, overstating the rate."
+   ],
+   "visual": "conversions",
+   "formulaId": "astra-f-astra-teas-08"
+  },
+  {
+   "id": "astra-teas-09",
+   "category": "math",
+   "subcategory": "Measurement & Data",
+   "topic": "Weighted average",
+   "level": "intermediate",
+   "exam": [
+    "TEAS",
+    "HESI"
+   ],
+   "teasSection": "Math",
+   "hesiSection": "Mathematics",
+   "q": "One class of 12 students averaged 80 on a quiz. A second class of 18 students averaged 90 on the same quiz. What was the combined mean?",
+   "choices": [
+    "88",
+    "85",
+    "84",
+    "86"
+   ],
+   "answer": 3,
+   "why": "The point totals are 960 and 1,620. Divide their sum by 30 to get 86. The simple average of 85 would give the smaller class too much weight.",
+   "wrong": [
+    "This gives too much weight to the larger class's 90 without using the exact point totals of 960 and 1,620 over 30 students.",
+    "This is the simple average of 80 and 90, which wrongly treats the classes of 12 and 18 as equal in size.",
+    "This underweights the larger class; weighting 960 and 1,620 points by 30 students gives 86, not 84.",
+    null
+   ],
+   "visual": "conversions",
+   "formulaId": "astra-f-astra-teas-09"
+  },
+  {
+   "id": "astra-teas-10",
+   "category": "math",
+   "subcategory": "Number & Algebra",
+   "topic": "Comparing linear costs",
+   "level": "intermediate",
+   "exam": [
+    "TEAS",
+    "HESI"
+   ],
+   "teasSection": "Math",
+   "hesiSection": "Mathematics",
+   "q": "Plan L charges $18 plus $2 per visit. Plan M charges $6 plus $5 per visit. What is the smallest whole number of visits for which L costs less than M?",
+   "choices": [
+    "4 visits",
+    "6 visits",
+    "5 visits",
+    "3 visits"
+   ],
+   "answer": 2,
+   "why": "The two costs are equal at four visits, both $26. At five, L costs $28 and M costs $31. Four is the break-even point, so it does not satisfy “less than.”",
+   "wrong": [
+    "At 4 visits both plans cost $26, so L is equal to M, not less than M.",
+    "L is already cheaper at 5 visits, so 6 is not the smallest number that satisfies the condition.",
+    null,
+    "At 3 visits L costs $24 and M costs $21, so L is still more expensive there."
+   ],
+   "visual": "conversions",
+   "formulaId": "astra-f-astra-teas-10"
+  },
+  {
+   "id": "astra-teas-11",
+   "category": "math",
+   "subcategory": "Measurement & Data",
+   "topic": "Area and scale",
+   "level": "intermediate",
+   "exam": [
+    "TEAS",
+    "HESI"
+   ],
+   "teasSection": "Math",
+   "hesiSection": "Mathematics",
+   "q": "A floor plan uses 1 cm for every 2 m. A rectangular room measures 4.5 cm by 3 cm on the plan. What is the actual floor area?",
+   "choices": [
+    "27 m²",
+    "30 m²",
+    "54 m²",
+    "13.5 m²"
+   ],
+   "answer": 2,
+   "why": "The real sides are 9 m and 6 m, giving 54 m². Multiplying the drawing area by two just once gives 27, missing the scale factor on the other side.",
+   "wrong": [
+    "This multiplies the drawing area of 13.5 by the scale factor only once, but both length and width must be scaled.",
+    "This does not scale both sides to 9 m and 6 m, whose product is 54 m², not 30 m².",
+    null,
+    "This is just the area on the paper, 4.5 × 3, with no conversion to actual meters at all."
+   ],
+   "visual": "conversions",
+   "formulaId": "astra-f-astra-teas-11"
+  },
+  {
+   "id": "astra-teas-12",
+   "category": "math",
+   "subcategory": "Measurement & Data",
+   "topic": "Probability without replacement",
+   "level": "intermediate",
+   "exam": [
+    "TEAS",
+    "HESI"
+   ],
+   "teasSection": "Math",
+   "hesiSection": "Mathematics",
+   "q": "A drawer contains five blue and three gray folders. Two are chosen at random without replacement. What is the probability that both are gray?",
+   "choices": [
+    "9/64",
+    "3/28",
+    "3/8",
+    "1/4"
+   ],
+   "answer": 1,
+   "why": "The first chance is 3/8 and the next is 2/7. Their product is 6/56, or 3/28. The answer 9/64 repeats 3/8 as if the first folder had been returned.",
+   "wrong": [
+    "This squares 3/8 as if the first folder were replaced, but without replacement the second chance drops to 2/7.",
+    null,
+    "This is only the probability that the first folder is gray, ignoring the second draw needed for both to be gray.",
+    "This does not use the actual counts of 3 gray out of 8 then 2 gray out of 7, which multiply to 3/28."
+   ],
+   "visual": "conversions",
+   "formulaId": "astra-f-astra-teas-12"
+  },
+  {
+   "id": "astra-teas-13",
+   "category": "math",
+   "subcategory": "Number & Algebra",
+   "topic": "Ratio and rounding",
+   "level": "intermediate",
+   "exam": [
+    "TEAS",
+    "HESI"
+   ],
+   "teasSection": "Math",
+   "hesiSection": "Mathematics",
+   "q": "A display requires blue and white tiles in a 3 to 5 ratio. For 144 tiles total, the store sells white tiles in packs of eight. How many full packs of white tiles must be purchased?",
+   "choices": [
+    "12 packs",
+    "9 packs",
+    "18 packs",
+    "11 packs"
+   ],
+   "answer": 0,
+   "why": "White tiles account for 5/8 of 144, or 90. Eleven packs supply only 88, so round up to 12. Eighteen packs would supply the entire display in white.",
+   "wrong": [
+    null,
+    "Nine packs supply only 72 white tiles, but the ratio requires 90 white tiles out of 144.",
+    "Eighteen packs supply 144 tiles, as if the whole display were white, instead of the 90 white tiles required.",
+    "Eleven packs supply 88 white tiles, two short of the 90 needed, so you must round up to 12 packs."
+   ],
+   "visual": "conversions",
+   "formulaId": "astra-f-astra-teas-13"
   }
- ],
+],
  "flashcards": [
   {
    "id": "math-card-01",

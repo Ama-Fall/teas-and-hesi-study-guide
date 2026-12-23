@@ -8,33 +8,33 @@
 const TEAS_CONTENT_SCIENCE = {
   "questions": [
     {
-      "id": "ap-01",
-      "category": "ap",
-      "subcategory": "Human Anatomy & Physiology",
-      "topic": "General orientation",
-      "teasSection": "Science",
-      "hesiSection": "Anatomy and Physiology",
-      "level": "basics",
-      "exam": [
-        "TEAS",
-        "HESI"
-      ],
-      "q": "Compared with the wrist, the elbow is ______ to the shoulder.",
-      "choices": [
-        "Distal",
-        "Proximal",
-        "Superficial",
-        "Lateral"
-      ],
-      "answer": 1,
-      "why": "Proximal means closer to the trunk or point of attachment, and the elbow is closer to the shoulder than the wrist is.",
-      "wrong": [
-        "Distal means farther from the trunk; that describes the wrist relative to the elbow.",
-        null,
-        "Superficial describes closeness to the body surface, not distance along a limb.",
-        "Lateral means away from the midline, which does not compare elbow and wrist along the arm."
-      ],
-      "visual": "skeleton"
+     "id": "ap-01",
+     "category": "ap",
+     "subcategory": "Human Anatomy & Physiology",
+     "topic": "General orientation",
+     "teasSection": "Science",
+     "hesiSection": "Anatomy and Physiology",
+     "level": "basics",
+     "exam": [
+      "TEAS",
+      "HESI"
+     ],
+     "q": "Which term describes the elbow relative to the wrist along the same limb?",
+     "choices": [
+      "Distal",
+      "Medial",
+      "Superficial",
+      "Proximal"
+     ],
+     "answer": 3,
+     "why": "The elbow is nearer the limb’s attachment. Distal describes the wrist relative to the elbow.",
+     "wrong": [
+      "Distal means farther from the limb's attachment, which describes the wrist relative to the elbow, not the elbow relative to the wrist.",
+      "Medial means closer to the body's midline, not nearer to a limb's point of attachment.",
+      "Superficial describes depth closer to the body surface, not position along a limb.",
+      null
+     ],
+     "visual": "skeleton"
     },
     {
       "id": "ap-02",
@@ -733,33 +733,33 @@ const TEAS_CONTENT_SCIENCE = {
       "visual": "brain-neuron"
     },
     {
-      "id": "ap-26",
-      "category": "ap",
-      "subcategory": "Human Anatomy & Physiology",
-      "topic": "Muscular system",
-      "teasSection": "Science",
-      "hesiSection": "Anatomy and Physiology",
-      "level": "intermediate",
-      "exam": [
-        "TEAS",
-        "HESI"
-      ],
-      "q": "The repeating contractile unit of a muscle fiber is the what?",
-      "choices": [
-        "Sarcomere",
-        "Fascicle",
-        "Tendon",
-        "Motor unit"
-      ],
-      "answer": 0,
-      "why": "Sarcomeres, bounded by Z discs, shorten as filaments slide.",
-      "wrong": [
-        null,
-        "A fascicle is a bundle of whole muscle fibers.",
-        "A tendon connects muscle to bone.",
-        "A motor unit is one motor neuron plus the fibers it controls."
-      ],
-      "visual": "muscle"
+     "id": "ap-26",
+     "category": "ap",
+     "subcategory": "Human Anatomy & Physiology",
+     "topic": "Muscular system",
+     "teasSection": "Science",
+     "hesiSection": "Anatomy and Physiology",
+     "level": "intermediate",
+     "exam": [
+      "TEAS",
+      "HESI"
+     ],
+     "q": "Which structure in skeletal muscle extends from one Z disc to the next?",
+     "choices": [
+      "Fascicle",
+      "Sarcomere",
+      "Motor unit",
+      "Myofibril"
+     ],
+     "answer": 1,
+     "why": "One sarcomere occupies this interval. A myofibril contains a series of these units.",
+     "wrong": [
+      "A fascicle is a bundle of muscle fibers, much larger than the segment between two Z discs.",
+      null,
+      "A motor unit is a motor neuron plus the fibers it controls, not a structural segment between Z discs.",
+      "A myofibril is a long rod containing many sarcomeres in series, not just the one unit from one Z disc to the next."
+     ],
+     "visual": "muscle"
     },
     {
       "id": "ap-27",
@@ -820,33 +820,33 @@ const TEAS_CONTENT_SCIENCE = {
       "visual": "muscle"
     },
     {
-      "id": "ap-29",
-      "category": "ap",
-      "subcategory": "Human Anatomy & Physiology",
-      "topic": "Muscular system",
-      "teasSection": "Science",
-      "hesiSection": "Anatomy and Physiology",
-      "level": "basics",
-      "exam": [
-        "TEAS",
-        "HESI"
-      ],
-      "q": "When the biceps brachii flexes the elbow, the triceps brachii acts as the what?",
-      "choices": [
-        "Antagonist",
-        "Fixator only",
-        "Synergist",
-        "Prime mover"
-      ],
-      "answer": 0,
-      "why": "The triceps produces the opposite action, extension, so it must relax during flexion.",
-      "wrong": [
-        null,
-        "A fixator stabilizes a joint; the key relationship here is opposition.",
-        "A synergist would assist flexion rather than oppose it.",
-        "The biceps is the prime mover for this flexion."
-      ],
-      "visual": "muscle"
+     "id": "ap-29",
+     "category": "ap",
+     "subcategory": "Human Anatomy & Physiology",
+     "topic": "Muscular system",
+     "teasSection": "Science",
+     "hesiSection": "Anatomy and Physiology",
+     "level": "basics",
+     "exam": [
+      "TEAS",
+      "HESI"
+     ],
+     "q": "The triceps produces elbow extension. What is its mechanical role relative to elbow flexion during a curl?",
+     "choices": [
+      "Prime mover",
+      "Flexion synergist",
+      "Neutralizer of supination",
+      "Antagonist"
+     ],
+     "answer": 3,
+     "why": "Its extension torque opposes flexion. It can still activate for control without becoming a flexion synergist.",
+     "wrong": [
+      "The prime mover for a curl produces flexion, while the triceps produces the opposite movement, extension.",
+      "A flexion synergist helps the flexors, but the triceps opposes flexion rather than assisting it.",
+      "A neutralizer cancels an unwanted motion such as supination, but the triceps is described here by its opposing extension torque, not by canceling supination.",
+      null
+     ],
+     "visual": "muscle"
     },
     {
       "id": "ap-30",
@@ -965,33 +965,33 @@ const TEAS_CONTENT_SCIENCE = {
       "visual": "skeleton"
     },
     {
-      "id": "ap-34",
-      "category": "ap",
-      "subcategory": "Human Anatomy & Physiology",
-      "topic": "Skeletal system",
-      "teasSection": "Science",
-      "hesiSection": "Anatomy and Physiology",
-      "level": "basics",
-      "exam": [
-        "TEAS",
-        "HESI"
-      ],
-      "q": "In adults, red bone marrow mainly does what?",
-      "choices": [
-        "Stores most body fat",
-        "Makes bile pigments",
-        "Makes blood cells",
-        "Filters lymph fluid"
-      ],
-      "answer": 2,
-      "why": "Red marrow is the site of red cell, white cell, and platelet production.",
-      "wrong": [
-        "Yellow marrow is the fatty marrow.",
-        "Bile is made in the liver.",
-        null,
-        "Lymph nodes filter lymph."
-      ],
-      "visual": "skeleton"
+     "id": "ap-34",
+     "category": "ap",
+     "subcategory": "Human Anatomy & Physiology",
+     "topic": "Skeletal system",
+     "teasSection": "Science",
+     "hesiSection": "Anatomy and Physiology",
+     "level": "basics",
+     "exam": [
+      "TEAS",
+      "HESI"
+     ],
+     "q": "What distinguishes adult red marrow from yellow marrow?",
+     "choices": [
+      "Predominant storage of fat",
+      "Blood cell production",
+      "Deposition of bone mineral",
+      "Formation of joint fluid"
+     ],
+     "answer": 1,
+     "why": "Red marrow supports blood cell formation. Fat storage predominates in yellow marrow.",
+     "wrong": [
+      "Predominant fat storage is what yellow marrow does, not what distinguishes red marrow.",
+      null,
+      "Depositing bone mineral is the work of bone-forming cells in bone tissue, not red marrow's blood-forming role.",
+      "Joint fluid is formed by synovial membranes in joints, not by red marrow."
+     ],
+     "visual": "skeleton"
     },
     {
       "id": "ap-35",
@@ -1168,33 +1168,33 @@ const TEAS_CONTENT_SCIENCE = {
       "visual": "endocrine"
     },
     {
-      "id": "ap-41",
-      "category": "ap",
-      "subcategory": "Human Anatomy & Physiology",
-      "topic": "Urinary system",
-      "teasSection": "Science",
-      "hesiSection": "Anatomy and Physiology",
-      "level": "basics",
-      "exam": [
-        "TEAS",
-        "HESI"
-      ],
-      "q": "The filtering unit of the kidney is the what?",
-      "choices": [
-        "Alveolus",
-        "Nephron",
-        "Glomerulus alone",
-        "Villus"
-      ],
-      "answer": 1,
-      "why": "Each nephron filters blood and then adjusts the filtrate into urine.",
-      "wrong": [
-        "Alveoli are lung air sacs for gas exchange.",
-        null,
-        "The glomerulus is only the capillary tuft within a nephron.",
-        "Villi absorb nutrients in the small intestine."
-      ],
-      "visual": "kidney"
+     "id": "ap-41",
+     "category": "ap",
+     "subcategory": "Human Anatomy & Physiology",
+     "topic": "Urinary system",
+     "teasSection": "Science",
+     "hesiSection": "Anatomy and Physiology",
+     "level": "basics",
+     "exam": [
+      "TEAS",
+      "HESI"
+     ],
+     "q": "Which kidney unit includes both a renal corpuscle and a tubule?",
+     "choices": [
+      "Nephron",
+      "Renal pyramid",
+      "Glomerulus",
+      "Collecting duct"
+     ],
+     "answer": 0,
+     "why": "A nephron filters plasma and modifies filtrate. A glomerulus is only the vascular tuft.",
+     "wrong": [
+      null,
+      "A renal pyramid is a cone of medullary tissue made of many tubules and ducts, not a single unit with its own renal corpuscle and tubule.",
+      "The glomerulus is only the capillary tuft inside the renal corpuscle, so it lacks the tubule part of the unit.",
+      "A collecting duct receives filtrate from many nephrons but has no renal corpuscle of its own."
+     ],
+     "visual": "kidney"
     },
     {
       "id": "ap-42",
@@ -1516,33 +1516,33 @@ const TEAS_CONTENT_SCIENCE = {
       "visual": "cell"
     },
     {
-      "id": "biology-03",
-      "category": "biology",
-      "subcategory": "Biology",
-      "topic": "Cell structure and function",
-      "teasSection": "Science",
-      "hesiSection": "Biology",
-      "level": "basics",
-      "exam": [
-        "TEAS",
-        "HESI"
-      ],
-      "q": "A bacterial cell differs from a human cell because the bacterium has no what?",
-      "choices": [
-        "Membrane-bound nucleus",
-        "Ribosomes",
-        "DNA",
-        "Cell membrane"
-      ],
-      "answer": 0,
-      "why": "Bacteria are prokaryotes, so their DNA is not enclosed in a nucleus.",
-      "wrong": [
-        null,
-        "Bacteria have ribosomes and make their own proteins.",
-        "Bacteria carry DNA, usually a single circular chromosome.",
-        "All cells, including bacteria, have a cell membrane."
-      ],
-      "visual": "microscope"
+     "id": "biology-03",
+     "category": "biology",
+     "subcategory": "Biology",
+     "topic": "Cell structure and function",
+     "teasSection": "Science",
+     "hesiSection": "Biology",
+     "level": "basics",
+     "exam": [
+      "TEAS",
+      "HESI"
+     ],
+     "q": "Which structure would a typical human liver cell possess that a bacterium lacks?",
+     "choices": [
+      "A ribosomal subunit",
+      "A nuclear envelope",
+      "A DNA chromosome",
+      "A plasma membrane"
+     ],
+     "answer": 1,
+     "why": "A nuclear envelope encloses the liver cell’s nuclear DNA. Both cells use ribosomes.",
+     "wrong": [
+      "Bacteria also have ribosomes, so a ribosomal subunit is not something a bacterium lacks.",
+      null,
+      "Bacteria also have a DNA chromosome, just not one enclosed inside a nucleus.",
+      "Bacteria also have a plasma membrane surrounding their cell."
+     ],
+     "visual": "microscope"
     },
     {
       "id": "biology-04",
@@ -1632,33 +1632,33 @@ const TEAS_CONTENT_SCIENCE = {
       "visual": "cell"
     },
     {
-      "id": "biology-07",
-      "category": "biology",
-      "subcategory": "Biology",
-      "topic": "Cell structure and function",
-      "teasSection": "Science",
-      "hesiSection": "Biology",
-      "level": "intermediate",
-      "exam": [
-        "TEAS",
-        "HESI"
-      ],
-      "q": "Meiosis differs from mitosis because meiosis produces cells that are what?",
-      "choices": [
-        "Haploid and genetically varied",
-        "Without any DNA",
-        "Twice the parent size",
-        "Diploid and identical"
-      ],
-      "answer": 0,
-      "why": "Meiosis halves the chromosome number and shuffles genes, making varied gametes.",
-      "wrong": [
-        null,
-        "Gametes carry one full set of chromosomes.",
-        "Meiosis makes four smaller cells, not oversized ones.",
-        "Mitosis makes diploid daughter cells identical to the parent."
-      ],
-      "visual": "mitosis"
+     "id": "biology-07",
+     "category": "biology",
+     "subcategory": "Biology",
+     "topic": "Cell structure and function",
+     "teasSection": "Science",
+     "hesiSection": "Biology",
+     "level": "intermediate",
+     "exam": [
+      "TEAS",
+      "HESI"
+     ],
+     "q": "A diploid germ cell has 24 chromosomes. How many chromosomes are in a normal product after meiosis II?",
+     "choices": [
+      "24",
+      "48",
+      "6",
+      "12"
+     ],
+     "answer": 3,
+     "why": "One reduction division halves 24 to 12. The second separates chromatids without halving that count again. Mitosis normally preserves the starting chromosome count.",
+     "wrong": [
+      "24 is the starting diploid count, which meiosis halves rather than preserves as mitosis does.",
+      "48 would double the starting count, but meiosis reduces chromosome number in its products rather than duplicating it.",
+      "6 halves the count twice, but only the first meiotic division is reductional; meiosis II separates chromatids without halving the count again.",
+      null
+     ],
+     "visual": "mitosis"
     },
     {
       "id": "biology-08",
@@ -1777,33 +1777,33 @@ const TEAS_CONTENT_SCIENCE = {
       "visual": "cell"
     },
     {
-      "id": "biology-12",
-      "category": "biology",
-      "subcategory": "Biology",
-      "topic": "Genetic material and proteins",
-      "teasSection": "Science",
-      "hesiSection": "Biology",
-      "level": "intermediate",
-      "exam": [
-        "TEAS",
-        "HESI"
-      ],
-      "q": "Transcription copies a gene’s DNA sequence into which molecule?",
-      "choices": [
-        "Messenger RNA",
-        "Transfer DNA",
-        "A protein directly",
-        "A chromosome"
-      ],
-      "answer": 0,
-      "why": "RNA polymerase builds mRNA from a DNA template.",
-      "wrong": [
-        null,
-        "There is no transfer DNA in gene expression.",
-        "Protein is built later, during translation at a ribosome.",
-        "Chromosomes are packaged DNA, not a transcript."
-      ],
-      "visual": "dna"
+     "id": "biology-12",
+     "category": "biology",
+     "subcategory": "Biology",
+     "topic": "Genetic material and proteins",
+     "teasSection": "Science",
+     "hesiSection": "Biology",
+     "level": "intermediate",
+     "exam": [
+      "TEAS",
+      "HESI"
+     ],
+     "q": "Which RNA carries the coding instructions for a protein from a eukaryotic nucleus to ribosomes?",
+     "choices": [
+      "Messenger RNA",
+      "Small nuclear RNA",
+      "Transfer RNA",
+      "Ribosomal RNA"
+     ],
+     "answer": 0,
+     "why": "Messenger RNA contains the codons. Transfer RNA supplies the amino acids during translation.",
+     "wrong": [
+      null,
+      "Small nuclear RNA helps process RNA inside the nucleus; it does not carry the protein code to ribosomes.",
+      "Transfer RNA carries amino acids to the ribosome during translation, not the coding instructions from the nucleus.",
+      "Ribosomal RNA is part of the ribosome itself, not the message that travels from the nucleus to the ribosome."
+     ],
+     "visual": "dna"
     },
     {
       "id": "biology-13",
@@ -1835,33 +1835,33 @@ const TEAS_CONTENT_SCIENCE = {
       "visual": "dna"
     },
     {
-      "id": "biology-14",
-      "category": "biology",
-      "subcategory": "Biology",
-      "topic": "Genetic material and proteins",
-      "teasSection": "Science",
-      "hesiSection": "Biology",
-      "level": "intermediate",
-      "exam": [
-        "TEAS",
-        "HESI"
-      ],
-      "q": "If one DNA strand reads A-T-C-G, the matching strand reads what?",
-      "choices": [
-        "T-U-G-C",
-        "A-T-C-G",
-        "T-A-G-C",
-        "U-A-G-C"
-      ],
-      "answer": 2,
-      "why": "A pairs with T and C pairs with G along the two strands.",
-      "wrong": [
-        "DNA contains thymine rather than uracil, and T pairs with A.",
-        "The strands are complementary, not identical copies.",
-        null,
-        "Uracil replaces thymine in RNA, not in DNA."
-      ],
-      "visual": "dna"
+     "id": "biology-14",
+     "category": "biology",
+     "subcategory": "Biology",
+     "topic": "Genetic material and proteins",
+     "teasSection": "Science",
+     "hesiSection": "Biology",
+     "level": "intermediate",
+     "exam": [
+      "TEAS",
+      "HESI"
+     ],
+     "q": "A DNA strand runs 5′-AGTC-3′. What is its complement written in the 5′ to 3′ direction?",
+     "choices": [
+      "5′-TCAG-3′",
+      "5′-GACT-3′",
+      "5′-CTGA-3′",
+      "5′-AGTC-3′"
+     ],
+     "answer": 1,
+     "why": "The aligned complement runs 3′-TCAG-5′. Reversing that order gives GACT in the requested direction.",
+     "wrong": [
+      "TCAG is the aligned complement, but it runs 3′ to 5′, so it must be reversed to give the answer in the requested 5′ to 3′ direction.",
+      null,
+      "CTGA is neither the aligned complement TCAG nor its reverse GACT, so its base order does not pair correctly with the original strand.",
+      "AGTC simply repeats the original strand instead of using complementary base pairing."
+     ],
+     "visual": "dna"
     },
     {
       "id": "biology-15",
@@ -1980,33 +1980,33 @@ const TEAS_CONTENT_SCIENCE = {
       "visual": "genetics"
     },
     {
-      "id": "biology-19",
-      "category": "biology",
-      "subcategory": "Biology",
-      "topic": "Mendel’s laws of inheritance",
-      "teasSection": "Science",
-      "hesiSection": "Biology",
-      "level": "basics",
-      "exam": [
-        "TEAS",
-        "HESI"
-      ],
-      "q": "A recessive trait usually appears only when a person has what?",
-      "choices": [
-        "Three copies of every gene",
-        "No alleles for the gene",
-        "One dominant allele",
-        "Two recessive alleles"
-      ],
-      "answer": 3,
-      "why": "With no dominant allele present, the recessive trait is expressed.",
-      "wrong": [
-        "That describes a chromosome problem, not normal recessive inheritance.",
-        "Everyone carries alleles for the gene on paired chromosomes.",
-        "One dominant allele usually masks the recessive one.",
-        null
-      ],
-      "visual": "genetics"
+     "id": "biology-19",
+     "category": "biology",
+     "subcategory": "Biology",
+     "topic": "Mendel’s laws of inheritance",
+     "teasSection": "Science",
+     "hesiSection": "Biology",
+     "level": "basics",
+     "exam": [
+      "TEAS",
+      "HESI"
+     ],
+     "q": "Under complete dominance at an autosomal locus, which offspring show the recessive trait in an Aa × Aa cross?",
+     "choices": [
+      "aa only",
+      "Aa only",
+      "AA and Aa",
+      "Aa and aa"
+     ],
+     "answer": 0,
+     "why": "Only aa lacks a dominant allele. A carrier with Aa expresses the dominant phenotype.",
+     "wrong": [
+      null,
+      "Aa carries a dominant allele, so it shows the dominant trait, not the recessive trait.",
+      "Both AA and Aa have at least one dominant allele, so both show the dominant phenotype.",
+      "This wrongly includes Aa, which shows the dominant trait because its dominant allele masks the recessive one."
+     ],
+     "visual": "genetics"
     },
     {
       "id": "biology-20",
@@ -2154,33 +2154,33 @@ const TEAS_CONTENT_SCIENCE = {
       "visual": "ecology"
     },
     {
-      "id": "biology-25",
-      "category": "biology",
-      "subcategory": "Biology",
-      "topic": "Metabolism",
-      "teasSection": "Science",
-      "hesiSection": "Biology",
-      "level": "intermediate",
-      "exam": [
-        "TEAS",
-        "HESI"
-      ],
-      "q": "Aerobic cellular respiration breaks glucose down fully into carbon dioxide, water, and what?",
-      "choices": [
-        "Starch",
-        "Lactic acid only",
-        "Oxygen gas",
-        "ATP energy"
-      ],
-      "answer": 3,
-      "why": "Oxygen allows complete breakdown of glucose with a large ATP yield.",
-      "wrong": [
-        "Starch is storage; respiration breaks sugars down.",
-        "Lactic acid builds up when oxygen is scarce, in fermentation.",
-        "Respiration uses oxygen rather than releasing it.",
-        null
-      ],
-      "visual": "cell"
+     "id": "biology-25",
+     "category": "biology",
+     "subcategory": "Biology",
+     "topic": "Metabolism",
+     "teasSection": "Science",
+     "hesiSection": "Biology",
+     "level": "intermediate",
+     "exam": [
+      "TEAS",
+      "HESI"
+     ],
+     "q": "Which molecule captures usable energy released by aerobic glucose breakdown?",
+     "choices": [
+      "Oxygen",
+      "Water",
+      "ATP",
+      "Carbon dioxide"
+     ],
+     "answer": 2,
+     "why": "ATP couples energy release to cellular work. Oxygen accepts electrons, while carbon dioxide and water are end products.",
+     "wrong": [
+      "Oxygen is the final electron acceptor in aerobic breakdown, not the molecule that captures usable energy for cellular work.",
+      "Water is an end product of aerobic glucose breakdown, not its energy carrier.",
+      null,
+      "Carbon dioxide is a waste end product that is released, not the molecule that stores usable energy from the breakdown."
+     ],
+     "visual": "cell"
     },
     {
       "id": "chemistry-01",
@@ -2270,62 +2270,62 @@ const TEAS_CONTENT_SCIENCE = {
       "visual": "atom"
     },
     {
-      "id": "chemistry-04",
-      "category": "chemistry",
-      "subcategory": "Chemistry",
-      "topic": "Atomic structure",
-      "teasSection": "Science",
-      "hesiSection": "Chemistry",
-      "level": "intermediate",
-      "exam": [
-        "TEAS",
-        "HESI"
-      ],
-      "q": "Elements in the same column (group) of the periodic table tend to share what?",
-      "choices": [
-        "The same atomic mass",
-        "Similar valence electrons",
-        "The same number of neutrons",
-        "Identical melting points"
-      ],
-      "answer": 1,
-      "why": "A shared outer-electron pattern gives group members similar reactivity.",
-      "wrong": [
-        "Mass increases down a group.",
-        null,
-        "Neutron counts differ widely within a group.",
-        "Properties trend gradually; melting points are not identical."
-      ],
-      "visual": "periodic"
+     "id": "chemistry-04",
+     "category": "chemistry",
+     "subcategory": "Chemistry",
+     "topic": "Atomic structure",
+     "teasSection": "Science",
+     "hesiSection": "Chemistry",
+     "level": "intermediate",
+     "exam": [
+      "TEAS",
+      "HESI"
+     ],
+     "q": "Why do neutral sodium and potassium atoms have similar chemical behavior?",
+     "choices": [
+      "Each has one occupied shell",
+      "Each has the same nuclear charge",
+      "Each has the same shell count",
+      "Each has one valence electron"
+     ],
+     "answer": 3,
+     "why": "Both have one outer electron. Potassium occupies an additional shell, so the shell counts differ.",
+     "wrong": [
+      "Neither atom has just one occupied shell, and their similarity comes from the outer electron, not from having a single shell.",
+      "Sodium and potassium have different numbers of protons, so their nuclear charges are not the same.",
+      "Potassium occupies an additional shell compared with sodium, so their shell counts differ.",
+      null
+     ],
+     "visual": "periodic"
     },
     {
-      "id": "chemistry-05",
-      "category": "chemistry",
-      "subcategory": "Chemistry",
-      "topic": "Atomic structure",
-      "teasSection": "Science",
-      "hesiSection": "Chemistry",
-      "level": "intermediate",
-      "exam": [
-        "TEAS",
-        "HESI"
-      ],
-      "q": "Table salt forms when sodium transfers an electron to chlorine. This bond is what?",
-      "choices": [
-        "Hydrogen",
-        "Ionic",
-        "Covalent",
-        "Metallic"
-      ],
-      "answer": 1,
-      "why": "Electron transfer makes oppositely charged ions that attract each other.",
-      "wrong": [
-        "Hydrogen bonds are weak attractions between molecules.",
-        null,
-        "Covalent bonds share electrons rather than transfer them fully.",
-        "Metallic bonding holds metal atoms in a sea of electrons."
-      ],
-      "visual": "bonds"
+     "id": "chemistry-05",
+     "category": "chemistry",
+     "subcategory": "Chemistry",
+     "topic": "Atomic structure",
+     "teasSection": "Science",
+     "hesiSection": "Chemistry",
+     "level": "intermediate",
+     "exam": [
+      "TEAS",
+      "HESI"
+     ],
+     "q": "What holds neighboring sodium and chloride ions together in a salt crystal?",
+     "choices": [
+      "A mobile pool of valence electrons",
+      "Hydrogen bonding between groups",
+      "Attraction of opposite charges",
+      "A localized shared electron pair"
+     ],
+     "answer": 2,
+     "why": "Oppositely charged ions attract. A localized shared pair instead characterizes a covalent bond.",
+     "wrong": [
+      "A mobile pool of valence electrons describes metallic bonding, not the attraction holding ions together in a salt crystal.",
+      "Hydrogen bonding involves hydrogen attached to an electronegative atom, not the main force between sodium and chloride ions.",
+      null,
+      "A localized shared electron pair describes a covalent bond, where electrons are shared rather than transferred to form ions."
+     ],
+     "visual": "bonds"
     },
     {
       "id": "chemistry-06",
@@ -2587,33 +2587,33 @@ const TEAS_CONTENT_SCIENCE = {
       "visual": "experiment"
     },
     {
-      "id": "chemistry-15",
-      "category": "chemistry",
-      "subcategory": "Chemistry",
-      "topic": "Chemical reactions",
-      "teasSection": "Science",
-      "hesiSection": "Chemistry",
-      "level": "basics",
-      "exam": [
-        "TEAS",
-        "HESI"
-      ],
-      "q": "A hand warmer that gets hot as chemicals react is running which kind of reaction?",
-      "choices": [
-        "Endothermic",
-        "Exothermic",
-        "Isotonic",
-        "Reversible only"
-      ],
-      "answer": 1,
-      "why": "Exothermic reactions release heat to the surroundings.",
-      "wrong": [
-        "Endothermic reactions absorb heat and feel cool.",
-        null,
-        "Isotonic describes equal solute concentration, not heat flow.",
-        "Reversibility says nothing about whether heat is released."
-      ],
-      "visual": "energy"
+     "id": "chemistry-15",
+     "category": "chemistry",
+     "subcategory": "Chemistry",
+     "topic": "Chemical reactions",
+     "teasSection": "Science",
+     "hesiSection": "Chemistry",
+     "level": "basics",
+     "exam": [
+      "TEAS",
+      "HESI"
+     ],
+     "q": "A sealed hand warmer transfers energy to a cool hand. How is the reaction classified from the pack’s perspective?",
+     "choices": [
+      "Endothermic, heat leaves the pack",
+      "Exothermic, heat enters the pack",
+      "Endothermic, heat enters the pack",
+      "Exothermic, heat leaves the pack"
+     ],
+     "answer": 3,
+     "why": "Exothermic processes release heat. Describing heat gained by the hand changes the system being discussed.",
+     "wrong": [
+      "Endothermic means heat is absorbed, so a process cannot be endothermic while heat leaves the pack.",
+      "Exothermic is the right kind of classification, but the heat leaves the pack to warm the hand, not enters the pack.",
+      "This describes a pack absorbing heat and feeling cold, the opposite of a hand warmer releasing heat.",
+      null
+     ],
+     "visual": "energy"
     },
     {
       "id": "chemistry-16",
@@ -2790,62 +2790,62 @@ const TEAS_CONTENT_SCIENCE = {
       "visual": "experiment"
     },
     {
-      "id": "chemistry-22",
-      "category": "chemistry",
-      "subcategory": "Chemistry",
-      "topic": "Properties of solutions",
-      "teasSection": "Science",
-      "hesiSection": "Chemistry",
-      "level": "intermediate",
-      "exam": [
-        "TEAS",
-        "HESI"
-      ],
-      "q": "A saturated solution at a given temperature holds what?",
-      "choices": [
-        "Only gaseous solute",
-        "More solvent than possible",
-        "The maximum dissolved solute",
-        "No solute at all"
-      ],
-      "answer": 2,
-      "why": "No more solute will dissolve at that temperature; extra stays solid.",
-      "wrong": [
-        "Saturation applies to solids and liquids too.",
-        "Saturation is about the solute limit, not excess solvent.",
-        null,
-        "That would be pure solvent."
-      ],
-      "visual": "experiment"
+     "id": "chemistry-22",
+     "category": "chemistry",
+     "subcategory": "Chemistry",
+     "topic": "Properties of solutions",
+     "teasSection": "Science",
+     "hesiSection": "Chemistry",
+     "level": "intermediate",
+     "exam": [
+      "TEAS",
+      "HESI"
+     ],
+     "q": "At equilibrium at a fixed temperature, extra sugar remains undissolved in water. How is the liquid classified?",
+     "choices": [
+      "Unsaturated",
+      "Supersaturated",
+      "Pure solvent",
+      "Saturated"
+     ],
+     "answer": 3,
+     "why": "The dissolved concentration has reached its equilibrium limit. Supersaturation means exceeding that limit, not seeing excess crystals.",
+     "wrong": [
+      "An unsaturated solution could still dissolve more sugar, but here extra sugar remains undissolved at equilibrium.",
+      "Supersaturated means holding more dissolved sugar than the equilibrium limit, not simply having excess undissolved sugar in the liquid.",
+      "Pure solvent would contain no dissolved sugar at all, unlike this sugar solution.",
+      null
+     ],
+     "visual": "experiment"
     },
     {
-      "id": "chemistry-23",
-      "category": "chemistry",
-      "subcategory": "Chemistry",
-      "topic": "Properties of solutions",
-      "teasSection": "Science",
-      "hesiSection": "Chemistry",
-      "level": "advanced",
-      "exam": [
-        "TEAS",
-        "HESI"
-      ],
-      "q": "Oil will not dissolve well in water mainly because oil is what?",
-      "choices": [
-        "Heavier than water",
-        "Ionic",
-        "Nonpolar",
-        "Made of metal atoms"
-      ],
-      "answer": 2,
-      "why": "Water is polar, and polar solvents dissolve polar or ionic substances best.",
-      "wrong": [
-        "Oil is actually less dense, and density is not the dissolving issue.",
-        "Ionic compounds such as salt often dissolve in water.",
-        null,
-        "Oils are carbon-based molecules."
-      ],
-      "visual": "bonds"
+     "id": "chemistry-23",
+     "category": "chemistry",
+     "subcategory": "Chemistry",
+     "topic": "Properties of solutions",
+     "teasSection": "Science",
+     "hesiSection": "Chemistry",
+     "level": "advanced",
+     "exam": [
+      "TEAS",
+      "HESI"
+     ],
+     "q": "Why does a typical cooking oil mix poorly with water?",
+     "choices": [
+      "Its molecules are largely nonpolar",
+      "Its molecules readily hydrate in water",
+      "It forms extensive hydrogen bonds with water",
+      "It contains many freely moving ions"
+     ],
+     "answer": 0,
+     "why": "Nonpolar oils interact poorly with polar water. Density affects which layer floats, not the main reason two layers form.",
+     "wrong": [
+      null,
+      "If oil molecules readily hydrated in water, the oil would mix well with water instead of separating from it.",
+      "Extensive hydrogen bonds with water would help oil dissolve, but oil's nonpolar molecules do not form them extensively.",
+      "Freely moving ions would interact strongly with polar water; cooking oil is a nonpolar molecular substance, not an ionic one."
+     ],
+     "visual": "bonds"
     },
     {
       "id": "chemistry-24",
@@ -2877,60 +2877,60 @@ const TEAS_CONTENT_SCIENCE = {
       "visual": "ph-scale"
     },
     {
-      "id": "chemistry-25",
-      "category": "chemistry",
-      "subcategory": "Chemistry",
-      "topic": "Acids and bases",
-      "teasSection": "Science",
-      "hesiSection": "Chemistry",
-      "level": "basics",
-      "exam": [
-        "TEAS",
-        "HESI"
-      ],
-      "q": "Mixing an acid with a base in the right amounts produces water and a what?",
-      "choices": [
-        "Metal",
-        "Salt",
-        "Pure oxygen",
-        "Stronger acid"
-      ],
-      "answer": 1,
-      "why": "Neutralization forms water plus an ionic salt.",
-      "wrong": [
-        "No free metal is produced by simple neutralization.",
-        null,
-        "Neutralization does not release oxygen gas.",
-        "The acid is consumed, not strengthened."
-      ],
-      "visual": "ph-scale"
+     "id": "chemistry-25",
+     "category": "chemistry",
+     "subcategory": "Chemistry",
+     "topic": "Acids and bases",
+     "teasSection": "Science",
+     "hesiSection": "Chemistry",
+     "level": "basics",
+     "exam": [
+      "TEAS",
+      "HESI"
+     ],
+     "q": "Which pair of products forms when equal molar amounts of aqueous HCl and NaOH react completely?",
+     "choices": [
+      "NaCl and H₂O",
+      "NaCl and H₂",
+      "NaCl and O₂",
+      "NaOH and H₂O"
+     ],
+     "answer": 0,
+     "why": "Hydrogen and hydroxide ions form water. Sodium and chloride remain in solution. No hydrogen gas evolves.",
+     "wrong": [
+      null,
+      "No hydrogen gas evolves in this reaction; the hydrogen ions combine with hydroxide ions to make water instead.",
+      "No oxygen gas is produced in this acid-base neutralization.",
+      "NaOH is a reactant that is consumed, not a product left alongside water when equal molar amounts react completely."
+     ],
+     "visual": "ph-scale"
     },
     {
-      "id": "reasoning-01",
-      "category": "reasoning",
-      "subcategory": "Scientific Reasoning",
-      "topic": "Measurements and tools",
-      "teasSection": "Science",
-      "level": "basics",
-      "exam": [
-        "TEAS"
-      ],
-      "q": "To read liquid volume in a graduated cylinder, you read the scale at which point?",
-      "choices": [
-        "Highest splash mark",
-        "Base of the cylinder",
-        "Bottom of the meniscus",
-        "Top edge of the liquid"
-      ],
-      "answer": 2,
-      "why": "Eye level with the bottom of the curved surface gives the standard volume reading.",
-      "wrong": [
-        "Splashes are not part of the measured volume.",
-        "The base is zero reference hardware, not the liquid level.",
-        null,
-        "The raised edges read slightly high."
-      ],
-      "visual": "experiment"
+     "id": "reasoning-01",
+     "category": "reasoning",
+     "subcategory": "Scientific Reasoning",
+     "topic": "Measurements and tools",
+     "teasSection": "Science",
+     "level": "basics",
+     "exam": [
+      "TEAS"
+     ],
+     "q": "How should a reader view a clear liquid with a concave meniscus in a graduated cylinder?",
+     "choices": [
+      "From above at its lowest point",
+      "At eye level with its raised edges",
+      "At eye level with its lowest point",
+      "From below at its raised edges"
+     ],
+     "answer": 2,
+     "why": "Eye level avoids parallax. The edges of a concave meniscus sit above the intended reading.",
+     "wrong": [
+      "Viewing from above creates a parallax error, even if you aim for the lowest point of the meniscus.",
+      "The raised edges of a concave meniscus sit above the intended reading, so reading the edges overstates the volume.",
+      null,
+      "Viewing from below both creates a parallax error and uses the raised edges instead of the lowest point."
+     ],
+     "visual": "experiment"
     },
     {
       "id": "reasoning-02",
@@ -3095,31 +3095,31 @@ const TEAS_CONTENT_SCIENCE = {
       "visual": "experiment"
     },
     {
-      "id": "reasoning-08",
-      "category": "reasoning",
-      "subcategory": "Scientific Reasoning",
-      "topic": "Predicting relationships",
-      "teasSection": "Science",
-      "level": "advanced",
-      "exam": [
-        "TEAS"
-      ],
-      "q": "Enzyme activity rises with temperature up to 40°C, then falls sharply by 60°C. At 70°C the activity will most likely be what?",
-      "choices": [
-        "Higher than at 40°C",
-        "Unrelated to temperature",
-        "Exactly equal to the peak",
-        "Very low, as the enzyme denatures"
-      ],
-      "answer": 3,
-      "why": "Heat beyond the optimum unfolds the protein, destroying its active site.",
-      "wrong": [
-        "The sharp fall shows heat damage, not continued improvement.",
-        "The data show a clear temperature relationship.",
-        "Denatured enzyme cannot match peak activity.",
-        null
-      ],
-      "visual": "experiment"
+     "id": "reasoning-08",
+     "category": "reasoning",
+     "subcategory": "Scientific Reasoning",
+     "topic": "Predicting relationships",
+     "teasSection": "Science",
+     "level": "advanced",
+     "exam": [
+      "TEAS"
+     ],
+     "q": "A protein enzyme is most active at 40 °C and slows at 60 °C. Which result best supports persistent heat damage?",
+     "choices": [
+      "Activity stays low after cooling back to 40 °C",
+      "Activity returns to its peak after cooling to 40 °C",
+      "Activity rises from 30 °C to 40 °C on first heating",
+      "Activity is lower at 20 °C than at 40 °C"
+     ],
+     "answer": 0,
+     "why": "Continuing loss under restored conditions favors lasting damage. Full recovery favors a reversible effect.",
+     "wrong": [
+      null,
+      "Activity returning to its peak after cooling shows a reversible effect, not persistent heat damage.",
+      "Rising activity from 30 °C to 40 °C on first heating only shows the temperature optimum; it says nothing about damage from heating to 60 °C.",
+      "Lower activity at 20 °C than at 40 °C is a normal effect of being below the optimum, not evidence of heat damage."
+     ],
+     "visual": "experiment"
     },
     {
       "id": "reasoning-09",
@@ -3527,31 +3527,31 @@ const TEAS_CONTENT_SCIENCE = {
       "visual": "circuit"
     },
     {
-      "id": "physics-12",
-      "category": "physics",
-      "subcategory": "Physics",
-      "topic": "Heat",
-      "hesiSection": "Physics",
-      "level": "basics",
-      "exam": [
-        "HESI"
-      ],
-      "q": "A metal spoon in hot soup warms at the handle end mainly by what?",
-      "choices": [
-        "Conduction",
-        "Evaporation",
-        "Radiation only",
-        "Convection"
-      ],
-      "answer": 0,
-      "why": "Heat travels through the solid metal by particle collisions.",
-      "wrong": [
-        null,
-        "Evaporation cools a liquid surface; it does not heat a handle.",
-        "Some radiation occurs, but the solid spoon mainly conducts.",
-        "Convection moves heat in flowing liquids and gases."
-      ],
-      "visual": "energy"
+     "id": "physics-12",
+     "category": "physics",
+     "subcategory": "Physics",
+     "topic": "Heat",
+     "hesiSection": "Physics",
+     "level": "basics",
+     "exam": [
+      "HESI"
+     ],
+     "q": "Which process can transfer thermal energy along a metal handle without bulk movement of the metal?",
+     "choices": [
+      "Condensation",
+      "Conduction",
+      "Convection",
+      "Radiation"
+     ],
+     "answer": 1,
+     "why": "Conduction in a metal involves mobile electrons and lattice vibrations. Convection transfers heat through bulk fluid motion.",
+     "wrong": [
+      "Condensation is a gas turning into a liquid, not a way thermal energy travels along a metal handle.",
+      null,
+      "Convection needs bulk movement of a fluid, but the metal handle is a solid with no bulk movement.",
+      "Radiation transfers energy by electromagnetic waves without a material path, not along the metal handle itself."
+     ],
+     "visual": "energy"
     },
     {
       "id": "physics-13",
@@ -3579,8 +3579,180 @@ const TEAS_CONTENT_SCIENCE = {
         "A force along the motion would speed the box up."
       ],
       "visual": "motion"
-    }
-  ],
+    },
+  {
+   "id": "astra-teas-14",
+   "category": "ap",
+   "subcategory": "Human Anatomy & Physiology",
+   "topic": "Cardiovascular flow",
+   "level": "intermediate",
+   "exam": [
+    "TEAS",
+    "HESI"
+   ],
+   "teasSection": "Science",
+   "hesiSection": "Anatomy and Physiology",
+   "q": "An oxygen molecule moves from an air sac into lung blood and eventually reaches a muscle in the arm. Which structures does it pass through in this order before entering the aorta?",
+   "choices": [
+    "Pulmonary vein, left atrium, left ventricle",
+    "Pulmonary artery, left atrium, left ventricle",
+    "Pulmonary artery, right ventricle, left atrium",
+    "Pulmonary vein, right atrium, right ventricle"
+   ],
+   "answer": 0,
+   "why": "Pulmonary veins return oxygenated blood to the left atrium, then blood enters the left ventricle. The pulmonary artery carries blood toward the lungs, reversing the direction needed here.",
+   "wrong": [
+    null,
+    "The pulmonary artery carries blood toward the lungs, away from the air sac, so oxygenated blood returning to the heart uses the pulmonary vein instead.",
+    "This sends blood through the artery toward the lungs and through the right side, which handles deoxygenated blood returning from the body, not blood leaving the lungs.",
+    "The vein is correct, but oxygenated blood goes to the left atrium and left ventricle, not the right side that pumps to the lungs."
+   ],
+   "visual": "skeleton"
+  },
+  {
+   "id": "astra-teas-15",
+   "category": "biology",
+   "subcategory": "Biology",
+   "topic": "Investigating an enzyme",
+   "level": "intermediate",
+   "exam": [
+    "TEAS",
+    "HESI"
+   ],
+   "teasSection": "Science",
+   "hesiSection": "Biology",
+   "q": "A student compares two identical samples of an enzyme. One stays at 25 °C. The other is cooled to 5 °C and works more slowly. After both return to 25 °C, equal fresh substrate is added and their rates match. Which conclusion fits best?",
+   "choices": [
+    "Cold destroyed a fraction of the active sites",
+    "The enzyme’s optimum temperature is 25 °C",
+    "The substrate was used up faster in the cold",
+    "The cooling effect reversed in this experiment"
+   ],
+   "answer": 3,
+   "why": "Matching rates after warming support a reversible change. Two tested temperatures cannot establish the optimum, even though 25 °C gave faster activity.",
+   "wrong": [
+    "If cold had destroyed active sites, rates would not have matched after warming, but they did.",
+    "Only 5 °C and 25 °C were tested, so the experiment cannot prove 25 °C is the optimum temperature.",
+    "The cold sample worked more slowly, and equal fresh substrate was added afterward, so faster substrate use in the cold does not fit.",
+    null
+   ],
+   "visual": "cell"
+  },
+  {
+   "id": "astra-teas-16",
+   "category": "biology",
+   "subcategory": "Biology",
+   "topic": "Predicting inheritance",
+   "level": "intermediate",
+   "exam": [
+    "TEAS",
+    "HESI"
+   ],
+   "teasSection": "Science",
+   "hesiSection": "Biology",
+   "q": "An autosomal trait requires two copies of a recessive allele. Two parents each carry one copy. Their first child shows the trait. Assuming independent inheritance across births, what is the probability that their next child carries exactly one copy?",
+   "choices": [
+    "100%",
+    "50%",
+    "25%",
+    "75%"
+   ],
+   "answer": 1,
+   "why": "Each parent can pass either allele. Two of the four equally likely combinations contain exactly one recessive copy. The 25% figure applies to inheriting two copies, and the earlier birth does not change the odds.",
+   "wrong": [
+    "Each parent can pass the normal allele as well as the recessive one, so a carrier child is not certain.",
+    null,
+    "25% is the chance of inheriting two recessive copies and showing the trait, not exactly one copy.",
+    "75% combines the 50% carrier outcomes with the 25% affected outcome, but the question asks for exactly one copy only."
+   ],
+   "visual": "cell"
+  },
+  {
+   "id": "astra-teas-17",
+   "category": "chemistry",
+   "subcategory": "Chemistry",
+   "topic": "Comparing atoms and ions",
+   "level": "intermediate",
+   "exam": [
+    "TEAS",
+    "HESI"
+   ],
+   "teasSection": "Science",
+   "hesiSection": "Chemistry",
+   "q": "Ion X has 12 protons, 12 neutrons and 10 electrons. Ion Y has 12 protons, 13 neutrons and 10 electrons. How are X and Y related?",
+   "choices": [
+    "Same element and mass number, different charges",
+    "Different elements with equal positive charges",
+    "Different elements with equal mass numbers",
+    "Same element and charge, different mass numbers"
+   ],
+   "answer": 3,
+   "why": "Protons identify the element, and both ions have two more protons than electrons. The extra neutron changes mass number from 24 to 25. It does not change charge.",
+   "wrong": [
+    "Both have 10 electrons and 12 protons so their charges match, while the extra neutron in Y changes its mass number.",
+    "Both have 12 protons, so they are the same element, even though their neutron counts differ.",
+    "Twelve protons makes them the same element, and their mass numbers are 24 for X and 25 for Y, not equal.",
+    null
+   ],
+   "visual": "experiment"
+  },
+  {
+   "id": "astra-teas-18",
+   "category": "ap",
+   "subcategory": "Human Anatomy & Physiology",
+   "topic": "Digestive function",
+   "level": "intermediate",
+   "exam": [
+    "TEAS",
+    "HESI"
+   ],
+   "teasSection": "Science",
+   "hesiSection": "Anatomy and Physiology",
+   "q": "The small intestine has many folds and microscopic projections. If the projections flatten but the amount of digestive enzyme stays the same, which process is most directly reduced?",
+   "choices": [
+    "Mechanical mixing of food in the stomach",
+    "Release of digestive enzymes by the pancreas",
+    "Transfer of nutrients across the lining",
+    "Transport of bile from the gallbladder"
+   ],
+   "answer": 2,
+   "why": "Flattening reduces the surface available for absorption. Enzyme release helps break down food, but enzyme quantity is held constant in the scenario.",
+   "wrong": [
+    "The change is in the small intestine's projections, not the stomach, and flattening affects surface area rather than mixing.",
+    "Enzyme amount is stated to stay the same, and the projections affect absorption surface, not pancreatic release.",
+    null,
+    "Bile transport does not depend on intestinal projections; their flattening directly reduces the area for nutrient transfer."
+   ],
+   "visual": "skeleton"
+  },
+  {
+   "id": "astra-teas-19",
+   "category": "reasoning",
+   "subcategory": "Scientific Reasoning",
+   "topic": "Reading experimental results",
+   "level": "intermediate",
+   "exam": [
+    "TEAS"
+   ],
+   "teasSection": "Science",
+   "q": "Investigators randomly assign 60 seedlings to three soil mixes, 20 per mix. One mix produces a mean height of 12 cm, the other two 10 cm. Which additional information best helps judge whether that difference is large relative to natural variation?",
+   "choices": [
+    "Combined mean height for all three groups",
+    "Number of plants above the combined mean",
+    "Variation in height within each soil group",
+    "Difference between the extreme group means"
+   ],
+   "answer": 2,
+   "why": "Within-group spread shows whether a 2 cm gap is large relative to differences among plants. The gap between group means gives no measure of that spread.",
+   "wrong": [
+    "A combined mean across all groups does not show how widely heights varied inside each soil group.",
+    "Counting plants above the overall mean still does not measure the spread within each group that the 2 cm gap must be judged against.",
+    null,
+    "That restates the size of the gap between groups but gives no information about natural variation within groups."
+   ],
+   "visual": "experiment"
+  }
+],
   "flashcards": [
     {
       "id": "fc-ap-01",
