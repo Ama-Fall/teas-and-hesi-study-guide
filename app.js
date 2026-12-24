@@ -1996,6 +1996,14 @@
   function reducedMotion() {
     return save.reducedMotion || (root.matchMedia && root.matchMedia('(prefers-reduced-motion: reduce)').matches);
   }
+  /* Round 10: one-shot presentation classes, added only by explicit
+     action handlers below. render() never adds them, so restoring a
+     screen replays nothing, and reducedMotion() (OS or the in-app
+     toggle) suppresses every one at the source. */
+  function fx(el, cls) {
+    if (!el || reducedMotion()) return;
+    el.classList.add(cls);
+  }
   function toast(text) {
     var el = document.getElementById('toast');
     el.textContent = text; el.hidden = false;
@@ -2336,6 +2344,7 @@
        restoration in go() is a different path and stays untouched. */
     scrollByScreen.quiz = 0;
     root.scrollTo(0, 0);
+    fx(document.querySelector('.question-card'), 'r10-question-in');
     var firstQ = document.querySelector('.question');
     if (firstQ) { firstQ.setAttribute('tabindex', '-1'); firstQ.focus({ preventScroll: true }); }
   }
@@ -2602,6 +2611,11 @@
     quiz.coinsEarned += quiz.result.coins;
     quiz.earned = quiz.earned.concat(quiz.result.earned);
     persist(); render();
+    /* Round 10 feedback (220ms) and labelled-diagram reveal (200ms),
+       fired here only, on a fresh recorded answer: a restored
+       answered question re-renders without either class. */
+    fx(document.querySelector('.teaching'), 'r10-fx');
+    fx(document.querySelector('.quiz-visual.labelled'), 'r10-reveal');
     /* Land on the verdict, not past the teaching (Round 6, T2): focus
        the panel heading without scrolling, then nudge only if the
        sticky header would cover it. Second Chance returned above, so
@@ -2614,7 +2628,7 @@
       if (vTop < hh + 12) root.scrollBy(0, vTop - hh - 12);
     }
     playSound(answerSound(correct, quiz.result));
-    if (correct) celebrate();
+    if (correct) celebrate(quiz.result && quiz.result.levelUp);
   }
   function nextQuestion() {
     if (quiz.index + 1 < quiz.items.length) {
@@ -2628,7 +2642,9 @@
         quiz.message = 'Now ' + quiz.plan[quiz.planIndex].title + ', on its own clock. ' +
                        'The section behind you stays closed.';
       }
-      render(); root.scrollTo(0, 0); return;
+      render(); root.scrollTo(0, 0);
+      fx(document.querySelector('.question-card'), 'r10-question-in');
+      return;
     }
     finishQuiz();
   }
@@ -3089,11 +3105,19 @@
     return html;
   }
 
-  function celebrate() {
+  function celebrate(levelUp) {
     if (reducedMotion()) return;
     var fx = ITEM_BY_ID[save.equipped.effect] || ITEM_BY_ID[DEFAULT_EQUIPPED.effect];
     var layer = document.createElement('div');
     layer.className = 'celebration'; layer.setAttribute('aria-hidden', 'true');
+    /* Round 10 rim: 600ms ease-out, softer peak, thin rim + soft
+       inset; the level-up variant (900ms, higher peak) is chosen
+       only from the already-existing levelUp result flag, passed in
+       by the answer handler as a presentation parameter. Particle
+       fall and the 1600ms cleanup are unchanged. */
+    var rim = document.createElement('span');
+    rim.className = 'celebration-rim' + (levelUp ? ' levelup' : '');
+    layer.appendChild(rim);
     for (var i = 0; i < 34; i++) {
       var p = document.createElement('span');
       p.className = 'particle fx-' + fx.art;
@@ -3240,6 +3264,11 @@
     }
     screen = next; render();
     root.scrollTo(0, scrollByScreen[screen] || 0);
+    var appEl = document.getElementById('app');
+    if (appEl && !reducedMotion()) {
+      appEl.classList.remove('r10-screen-in'); void appEl.offsetWidth;
+      appEl.classList.add('r10-screen-in');
+    }
   }
 
   var lastTermFocus = null;
@@ -3253,6 +3282,9 @@
     document.getElementById('term-def').textContent = g.def;
     document.getElementById('term-example').textContent = g.example || '';
     document.getElementById('term-example-wrap').hidden = !g.example;
+    var termPanelEl = document.getElementById('term-panel');
+    termPanelEl.classList.remove('r10-def-in'); void termPanelEl.offsetWidth;
+    fx(termPanelEl, 'r10-def-in');
     document.getElementById('term-panel').hidden = false;
     document.getElementById('term-scrim').hidden = false;
     document.getElementById('term-close').focus();
@@ -3295,6 +3327,7 @@
       if (card && screen === 'cards') {
         if (card.dataset.swiped) { delete card.dataset.swiped; return; }
         fc.flipped = !fc.flipped; render();
+        if (fc.flipped) fx(document.querySelector('.flashcard .quiz-visual'), 'r10-reveal');
         var again = document.getElementById('flashcard');
         if (again) again.focus({ preventScroll: true });
       }
@@ -3347,6 +3380,7 @@
     else if (action === 'appearance') {
       if (!setAppearance(save, el.dataset.key, id).ok) return;
       persist(); render();
+      fx(document.querySelector('.appearance-preview'), 'r10-preview-in');
       var again = document.querySelector('[data-action="appearance"][data-key="' + el.dataset.key +
                                          '"][data-id="' + id + '"]');
       if (again) again.focus({ preventScroll: true });
@@ -3376,8 +3410,12 @@
       result = buyItem(save, id);
       toast(result.ok ? result.item.name + ' bought and worn.' : 'Not enough coins yet.');
       persist(); render(); if (result && result.ok) playSound('purchase');
+      if (result && result.ok) { fx(document.querySelector('.shop-art'), 'r10-preview-in');
+        fx(document.querySelector('.appearance-preview'), 'r10-preview-in'); }
     }
-    else if (action === 'equip') { toggleEquip(save, id); persist(); render(); }
+    else if (action === 'equip') { toggleEquip(save, id); persist(); render();
+      fx(document.querySelector('.shop-art'), 'r10-preview-in');
+      fx(document.querySelector('.appearance-preview'), 'r10-preview-in'); }
     else if (action === 'buy-power') {
       result = buyPowerUp(save, id);
       toast(result.ok ? result.item.name + ' added. You have ' + result.count + '.' : 'Not enough coins yet.');
@@ -3426,12 +3464,15 @@
       }
       else { if (td.hot < 0) { toast('Click a marker first.'); return; } td.checked = td.hot === d.correct; }
       if (td.checked) td.score++;
-      render(); playSound(td.checked ? 'correct' : 'wrong');
+      render();
+      fx(document.querySelector('article.card'), td.checked ? 'r10-fx-good' : 'r10-fx-bad');
+      playSound(td.checked ? 'correct' : 'wrong');
     }
     else if (action === 'td-next') {
       td.i++; tdResetItem();
       if (td.i >= (root.TEAS_TYPE_DRILLS || []).length) td.done = true;
-      render(); if (td.done) playSound('finish');
+      render(); if (!td.done) fx(document.querySelector('article.card'), 'r10-question-in');
+      if (td.done) playSound('finish');
     }
     else if (action === 'td-restart') { td = { i: 0, sel: [], order: [], hot: -1, draft: '', checked: null, score: 0, done: false }; render(); }
     else if (action === 'reset') {
@@ -3486,6 +3527,7 @@
     else if (e.key === 'ArrowLeft') { e.preventDefault(); fcMove(-1); }
     else if ((e.key === ' ' || e.key === 'Enter') && e.target.id === 'flashcard') {
       e.preventDefault(); fc.flipped = !fc.flipped; render();
+      if (fc.flipped) fx(document.querySelector('.flashcard .quiz-visual'), 'r10-reveal');
       var card = document.getElementById('flashcard');
       if (card) card.focus({ preventScroll: true });
     }
